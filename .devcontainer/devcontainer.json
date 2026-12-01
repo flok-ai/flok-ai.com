@@ -1,0 +1,52 @@
+{
+  "name": "flok-ai.com (Sandbox)",
+  "image": "docker.io/julieio/agent-devcontainer:v0.6.0",
+  /* Mount/sync workspace to match host path to leverage Claude memories */
+  "workspaceMount": "source=${localWorkspaceFolder},target=/Users/jng/workspace/julie-ng/ai-native-sdlc-project/flok-ai.com,type=bind",
+  "workspaceFolder": "/Users/jng/workspace/julie-ng/ai-native-sdlc-project/flok-ai.com",
+  "mounts": [
+    /* Don't sync node_modules */
+    "target=${containerWorkspaceFolder}/node_modules,type=volume",
+
+    /* Claude config dir: writable + persists credentials across rebuilds */
+    "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
+    /* Claude - layer on top of volume */
+    "source=${localEnv:HOME}/.claude/CLAUDE.md,target=/home/vscode/.claude/CLAUDE.md,type=bind,readonly",
+
+    /* Claude - container-only settings; Mac Claude doesn't read this file, so container writes (e.g. /model)
+    stay contained */
+    "source=${localEnv:HOME}/.dev/claude-settings.json,target=/home/vscode/.claude/settings.json,type=bind,consistency=cached",
+
+    /* Claude - N.B. skills are symlinks to ~/.agents/skills */
+    "source=${localEnv:HOME}/.claude/skills,target=/home/vscode/.claude/skills,type=bind,readonly",
+    /* Claude - memories */
+    "source=${localEnv:HOME}/.claude/projects,target=/home/vscode/.claude/projects,type=bind",
+
+
+    /* Claude managed settings: permissions the agent can't override or edit */
+    "source=${localEnv:HOME}/.dev/claude-code-managed-settings.json,target=/etc/claude-code/managed-settings.json,type=bind,readonly",
+
+    /* Codex - config, rules */
+    "source=${localEnv:HOME}/.codex/AGENTS.md,target=/home/vscode/.codex/AGENTS.md,type=bind,readonly",
+    "source=${localEnv:HOME}/.dev/codex.config.toml,target=/home/vscode/.codex/config.toml,type=bind,readonly",
+    "source=${localEnv:HOME}/.dev/codex.rules,target=/home/vscode/.codex/rules/default.rules,type=bind,readonly",
+
+    /* Codex - skills */
+    "source=${localEnv:HOME}/.agents/skills,target=/home/vscode/.agents/skills,type=bind,readonly",
+
+    /* Codex Auth, needs write for refresh tokens */
+    "source=${localEnv:HOME}/.codex/auth.json,target=/home/vscode/.codex/auth.json,type=bind",
+
+    /* GPG Signing Key */
+    "source=${localEnv:HOME}/.dev/julieio-agent.public.asc,target=/home/vscode/.dev/julieio-agent.public.asc,type=bind,readonly",
+    "source=${localEnv:HOME}/.dev/julieio-agent.private.asc,target=/home/vscode/.dev/julieio-agent.private.asc,type=bind,readonly",
+
+    /* Git and GitHub configuration */
+    "source=${localEnv:HOME}/.dev/.env.agent,target=/home/vscode/.dev/.env.agent,type=bind,readonly"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+  "runArgs": ["--name", "devcontainer-flok-ai.com"],
+  "postCreateCommand": "sudo chown vscode:vscode node_modules && npm ci"
+}
