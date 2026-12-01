@@ -1,0 +1,18 @@
+{
+  "name": "flok-landing-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:workflow": "node scripts/check-workflow.mjs",
+    "check:isolation": "node scripts/check-isolation.mjs",
+    "dev": "nuxt dev",
+    "build": "nuxt generate",
+    "preview": "nuxt preview",
+    "preview:build": "node scripts/build-preview.mjs",
+    "preview:local": "node scripts/serve-preview.mjs"
+  },
+  "dependencies": {
+    "nuxt": "^4.0.0",
+    "@nuxt/content": "^3.0.0"
+  }
+}
