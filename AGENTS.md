@@ -1,0 +1,29 @@
+# AGENTS.md
+
+## About this repo
+
+- The public website for flok, a portfolio project built in public. Nuxt 4 and Nuxt Content, generated as a static site.
+- **Audience:** people who want to understand flok, its ideas, how it works and where it stands, without reading the design history.
+- Read [IDE_START_HERE.md](./IDE_START_HERE.md) for setup and checks, and [HANDOFF.md](./HANDOFF.md) for the accepted design and animation behaviour. Don't change accepted visual decisions without asking.
+
+## Relationship to the flok repository
+
+- [flok-ai/flok](https://github.com/flok-ai/flok) holds the architecture, the ADRs and the project's history, including superseded decisions. It's written for building flok, not for explaining it.
+- This site **explains** flok for a public audience. It summarizes the current design and links to the flok repository for detail. It doesn't copy ADRs or hold decisions of its own. Explanations, analogies and stories that the flok docs don't contain are welcome, as long as the facts match them.
+- If the site and the flok repository disagree, ask the human developer (julie-ng) which one is current. Don't resolve it on your own.
+- Describe what's built as built, and mark planned work as planned.
+- **Planned, not built:** a scheduled check that compares this site with the flok repository and flags pages that are out of date.
+
+## Before review
+
+- Run lint, both controller checks in `scripts/` and the static build. Check any changed interaction in a browser (see [HANDOFF.md](./HANDOFF.md#verification-before-review)).
+- Deployment requires explicit release authorization.
+
+## Shared instructions
+
+Read and follow these alongside this repo’s project-specific instructions. Explicit project-specific exceptions override shared defaults; otherwise both apply.
+
+- [Working practices](./.agents/shared/working-practices.md)
+- [Communication and writing](./.agents/shared/communication.md)
+- [Cross-session memory](./.agents/shared/memory.md)
+- [Git & GitHub workflow](./.agents/shared/github-workflow.md)
