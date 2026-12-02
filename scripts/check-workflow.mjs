@@ -1,102 +1,119 @@
-// Controller tests with a small DOM adapter. These do not replace browser QA.
+// Mount the actual section in Vue with an in-memory renderer and a controlled clock.
 import assert from 'node:assert/strict';
-import { mountWorkflow } from '../app/utils/workflow.mjs';
+import { getEventListeners } from 'node:events';
+import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { createRenderer, markRaw, nextTick } from 'vue';
+import { compileScript, parse } from 'vue/compiler-sfc';
 
-class Element {
-  dataset = {};
-  hidden = false;
-  attrs = {};
-  events = new Map();
-  textContent = '';
-  innerHTML = '';
-  focused = false;
-  classList = { toggle () {} };
-  addEventListener (name, fn) {
-    if (!this.events.has(name)) {
-      this.events.set(name, new Set());
+const componentUrl = new URL('../app/features/workflow/WorkflowSection.vue', import.meta.url);
+
+const hook = registerHooks({
+  load (url, context, nextLoad) {
+    if (url !== componentUrl.href) {
+      return nextLoad(url, context);
     }
-    this.events.get(name).add(fn);
-  }
+    const filename = componentUrl.pathname;
+    const { descriptor, errors } = parse(readFileSync(componentUrl, 'utf8'), { filename });
+    assert.deepEqual(errors, []);
+    const { content } = compileScript(descriptor, {
+      id: 'workflow-check',
+      inlineTemplate: true,
+      templateOptions: { compilerOptions: { hoistStatic: false } },
+    });
+    return {
+      format: 'module-typescript',
+      source: content,
+      shortCircuit: true,
+    };
+  },
+});
+const { default: WorkflowSection } = await import(componentUrl.href);
+hook.deregister();
 
-  removeEventListener (name, fn) {
-    this.events.get(name)?.delete(fn);
-  }
+function element (tag, text = '') {
+  return markRaw({
+    tag,
+    text,
+    props: {},
+    children: [],
+    parent: null,
+  });
+}
 
-  dispatch (name) {
-    this.events.get(name)?.forEach(fn => fn());
-  }
-
-  setAttribute (name, value) {
-    this.attrs[name] = value;
-  }
-
-  focus () {
-    this.focused = true;
-  }
-
-  replaceChildren (...nodes) {
-    this.children = nodes;
+function remove (node) {
+  const parent = node.parent;
+  if (parent) {
+    parent.children.splice(parent.children.indexOf(node), 1);
+    node.parent = null;
   }
 }
 
-const savedGlobals = Object.fromEntries([
+const renderer = createRenderer({
+  createElement: tag => element(tag),
+  createText: text => element('#text', text),
+  createComment: text => element('#comment', text),
+  setText (node, text) {
+    node.text = text;
+  },
+  setElementText (node, text) {
+    node.text = text;
+    node.children = [];
+  },
+  patchProp (node, name, previous, next) {
+    node.props[name] = next;
+  },
+  insert (node, parent, anchor) {
+    remove(node);
+    const index = anchor ? parent.children.indexOf(anchor) : parent.children.length;
+    parent.children.splice(index, 0, node);
+    node.parent = parent;
+  },
+  remove,
+  parentNode: node => node.parent,
+  nextSibling: node => node.parent?.children[node.parent.children.indexOf(node) + 1],
+});
+
+function find (node, attribute) {
+  if (Object.hasOwn(node.props, attribute)) {
+    return node;
+  }
+  for (const child of node.children) {
+    const found = find(child, attribute);
+    if (found) {
+      return found;
+    }
+  }
+}
+
+const globals = [
   'window',
   'document',
   'IntersectionObserver',
   'setTimeout',
   'clearTimeout',
-].map(key => [key, globalThis[key]]));
-let timerId = 0;
-const timers = new Map();
-let observer;
-function createEnvironment (reduced = false) {
-  timers.clear();
-  const fields = Object.fromEntries([
-    'play',
-    'approve',
-    'replay',
-    'detail-kicker',
-    'detail-title',
-    'detail-body',
-    'artifact-type',
-    'artifact-id',
-    'artifact-content',
-    'artifact-footer',
-    'status',
-  ].map(name => [name, new Element()]));
-  const buttons = [
-    'Define',
-    'Build',
-    'Verify',
-    'Review',
-    'Merge',
-  ].map((name) => {
-    const button = new Element();
-    const title = new Element();
-    title.textContent = name;
-    const state = new Element();
-    button.querySelector = selector => selector === '.stage-name' ? title : state;
-    return button;
-  });
-  const board = new Element();
-  board.querySelectorAll = () => buttons;
-  board.querySelector = selector => fields[selector.slice(6, -1)];
-  const doc = new Element();
-  doc.hidden = false;
-  doc.querySelector = () => board;
-  doc.createElement = tag => ({ tag });
-  doc.createTextNode = text => ({ text });
-  const media = new Element();
-  media.matches = reduced;
+];
+
+const savedGlobals = Object.fromEntries(globals.filter(key => Object.hasOwn(globalThis, key)).map(key => [key, globalThis[key]]));
+
+async function mountWorkflow (reduced = false) {
+  const timers = new Map();
+  const doc = Object.assign(new EventTarget(), { hidden: false });
+  const motion = Object.assign(new EventTarget(), { matches: reduced });
+  let nextTimerId = 0;
+  let observer;
   globalThis.document = doc;
-  globalThis.window = { matchMedia: () => media };
+  globalThis.window = { matchMedia: () => motion };
   globalThis.IntersectionObserver = class {
     constructor (callback) {
       this.callback = callback;
       observer = this;
     }
 
-    observe () {}
+    observe (board) {
+      this.board = board;
+    }
+
     disconnect () {
       this.disconnected = true;
     }
@@ -105,83 +122,132 @@ function createEnvironment (reduced = false) {
       this.callback([{ isIntersecting: value }]);
     }
   };
-  globalThis.setTimeout = (fn) => {
-    timers.set(++timerId, fn);
-    return timerId;
+  globalThis.setTimeout = (callback, delay) => {
+    assert.equal(delay, 3600);
+    timers.set(++nextTimerId, callback);
+    return nextTimerId;
   };
   globalThis.clearTimeout = id => timers.delete(id);
-  const tick = () => {
-    const entry = timers.entries().next().value;
-    assert.ok(entry, 'expected a scheduled transition');
-    timers.delete(entry[0]);
-    entry[1]();
+
+  const root = element('root');
+  const app = renderer.createApp(WorkflowSection);
+  app.mount(root);
+  await nextTick();
+
+  const control = (attribute) => {
+    const node = find(root, attribute);
+    assert.ok(node, 'expected ' + attribute + ' in the rendered section');
+    return node;
   };
+  const board = control('data-workflow');
+  assert.ok(observer.board === board, 'observer watches the rendered board');
+  const buttons = board.children.find(child => child.props.class === 'pipeline').children.filter(child => child.tag === 'button');
+  assert.equal(buttons.length, 5);
+  const play = control('data-play');
+  const approve = control('data-approve');
+  const replay = control('data-replay');
+  replay.focus = (options) => {
+    replay.focusOptions = options;
+  };
+
   return {
-    fields,
     board,
     buttons,
+    play,
+    approve,
+    replay,
+    timers,
+    observer,
     doc,
-    media,
-    tick,
+    motion,
+    async tick () {
+      const entry = timers.entries().next().value;
+      assert.ok(entry, 'expected a scheduled transition');
+      timers.delete(entry[0]);
+      entry[1]();
+      await nextTick();
+    },
+    unmount () {
+      app.unmount();
+      assert.equal(root.children.length, 0, 'unmount removes the interactive section');
+      assert.equal(timers.size, 0, 'unmount clears scheduled work');
+      assert.equal(observer.disconnected, true);
+      assert.equal(getEventListeners(doc, 'visibilitychange').length, 0);
+      assert.equal(getEventListeners(motion, 'change').length, 0);
+    },
   };
 }
 
 try {
-  const env = createEnvironment();
-  const cleanup = mountWorkflow(document);
-  assert.equal(timers.size, 0, 'does not play before intersection');
-  observer.visible(true);
-  assert.equal(timers.size, 1);
-  env.tick();
-  assert.equal(env.board.dataset.stage, '1');
-  env.tick();
-  assert.equal(env.board.dataset.stage, '2');
-  env.tick();
-  assert.equal(env.board.dataset.stage, '3');
-  assert.equal(timers.size, 0, 'review gate does not automatically advance');
-  assert.equal(env.fields.approve.hidden, false);
-  env.fields.approve.dispatch('click');
-  assert.equal(env.board.dataset.stage, '4');
-  assert.equal(env.fields.replay.focused, true);
-  assert.equal(timers.size, 0, 'merge is the end of the demo');
-  env.fields.replay.dispatch('click');
-  assert.equal(env.board.dataset.stage, '0');
-  env.fields.play.dispatch('click');
-  assert.equal(timers.size, 0, 'pause clears scheduled work');
-  env.fields.play.dispatch('click');
-  observer.visible(false);
-  assert.equal(timers.size, 0, 'offscreen clears scheduled work');
-  observer.visible(true);
-  env.doc.hidden = true;
-  env.doc.dispatch('visibilitychange');
-  assert.equal(timers.size, 0, 'hidden tab clears scheduled work');
-  env.doc.hidden = false;
-  env.doc.dispatch('visibilitychange');
-  assert.equal(timers.size, 1);
-  env.buttons[2].dispatch('click');
-  assert.equal(env.board.dataset.stage, '2');
-  assert.equal(timers.size, 0, 'manual selection pauses playback');
-  assert.equal(env.buttons[2].attrs['aria-pressed'], 'true');
-  cleanup();
-  assert.equal(observer.disconnected, true);
-  assert.ok(env.buttons.every(button => [...button.events.values()].every(set => set.size === 0)), 'unmount removes listeners');
+  const env = await mountWorkflow();
+  assert.equal(env.timers.size, 0, 'does not play before intersection');
+  env.observer.visible(true);
+  assert.equal(env.timers.size, 1);
+  await env.tick();
+  assert.equal(env.board.props['data-stage'], 1);
+  await env.tick();
+  assert.equal(env.board.props['data-stage'], 2);
+  await env.tick();
+  assert.equal(env.board.props['data-stage'], 3);
+  assert.equal(env.timers.size, 0, 'review gate does not automatically advance');
+  assert.equal(env.approve.props.hidden, false);
+  assert.equal(env.play.props.hidden, true);
+  await env.approve.props.onClick();
+  assert.equal(env.board.props['data-stage'], 4);
+  assert.deepEqual(env.replay.focusOptions, { preventScroll: true });
+  assert.equal(env.timers.size, 0, 'merge is the end of the demo');
 
-  const reduced = createEnvironment(true);
-  const cleanupReduced = mountWorkflow(document);
-  observer.visible(true);
-  assert.equal(timers.size, 0, 'reduced motion starts paused');
-  reduced.buttons[3].dispatch('click');
-  assert.equal(reduced.fields.approve.hidden, false, 'manual controls work with reduced motion');
-  reduced.fields.replay.dispatch('click');
-  assert.equal(timers.size, 0, 'replay respects reduced motion');
-  cleanupReduced();
+  env.replay.props.onClick();
+  await nextTick();
+  assert.equal(env.board.props['data-stage'], 0);
+  env.play.props.onClick();
+  assert.equal(env.timers.size, 0, 'pause clears scheduled work');
+  env.play.props.onClick();
+  env.observer.visible(false);
+  assert.equal(env.timers.size, 0, 'offscreen clears scheduled work');
+  env.observer.visible(true);
+  env.doc.hidden = true;
+  env.doc.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(env.timers.size, 0, 'hidden tab clears scheduled work');
+  env.doc.hidden = false;
+  env.doc.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(env.timers.size, 1);
+  env.buttons[2].props.onClick();
+  await nextTick();
+  assert.equal(env.board.props['data-stage'], 2);
+  assert.equal(env.timers.size, 0, 'manual selection pauses playback');
+  assert.deepEqual(env.buttons.map(button => button.props['aria-pressed']), [
+    false,
+    false,
+    true,
+    false,
+    false,
+  ]);
+  env.play.props.onClick();
+  assert.equal(env.timers.size, 1);
+  env.unmount();
+
+  const reduced = await mountWorkflow(true);
+  reduced.observer.visible(true);
+  assert.equal(reduced.timers.size, 0, 'reduced motion starts paused');
+  reduced.buttons[3].props.onClick();
+  await nextTick();
+  assert.equal(reduced.approve.props.hidden, false, 'manual controls work with reduced motion');
+  reduced.replay.props.onClick();
+  await nextTick();
+  assert.equal(reduced.timers.size, 0, 'replay respects reduced motion');
+  reduced.play.props.onClick();
+  assert.equal(reduced.timers.size, 1, 'play is available with reduced motion');
+  reduced.motion.dispatchEvent(Object.assign(new Event('change'), { matches: true }));
+  assert.equal(reduced.timers.size, 0, 'a change to reduced motion pauses playback');
+  reduced.unmount();
   console.log('PASS: review gate, merge completion, replay, pause, visibility, stage selection, reduced motion, focus, and cleanup.');
 } finally {
-  Object.entries(savedGlobals).forEach(([key, value]) => {
-    if (value === undefined) {
-      delete globalThis[key];
+  for (const key of globals) {
+    if (Object.hasOwn(savedGlobals, key)) {
+      globalThis[key] = savedGlobals[key];
     } else {
-      globalThis[key] = value;
+      delete globalThis[key];
     }
-  });
+  }
 }
