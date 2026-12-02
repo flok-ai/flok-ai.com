@@ -14,7 +14,6 @@ path = [
   "VERIFICATION.md",
   "content/**",
   "public/images/agents/PROMPTS.md",
-  "public/images/features/PROMPTS.md",
   "public/images/logos/SOURCES.md",
 ]
 SPDX-FileCopyrightText = "2026 Julie Ng"

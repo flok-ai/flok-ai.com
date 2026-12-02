@@ -8,46 +8,37 @@ designLink:
 items:
   - category: Infrastructure
     title: Scale
-    icon: scale
     challenge: A laptop runs 4–5 sessions, and subscription-based harnesses in VMs scale per seat, not per task.
     solution: Kubernetes schedules one pod per task on node pools that can grow with demand.
   - category: Infrastructure
     title: Reliability
-    icon: reliability
     challenge: VMs and stateful runners pin each session to one machine, so a failed host takes the work down with it.
     solution: Kubernetes can reschedule work onto healthy nodes, and Argo workflows can limit retries.
   - category: Security
     title: Isolation
-    icon: isolation
     challenge: Agents read beyond the repository they work on.
     solution: Each agent task gets a fresh pod with its own workspace for the target repository.
   - category: Security
     title: Least privilege
-    icon: least-privilege
     challenge: Agents run with a developer's long-lived credentials.
     solution: A token broker issues each agent a short-lived GitHub token scoped to its role and one repository.
   - category: Data
     title: State
-    icon: state
     challenge: Retries and intermediate output flood issues and pull requests.
     solution: Flok records runs in PostgreSQL and passes artifacts between steps through object storage. Central tracking of retries and runtime is part of the design.
   - category: Interoperability
     title: Harness-agnostic
-    icon: harness-agnostic
     challenge: The platform gets locked to one coding agent.
     solution: Flok runs goose with API-backed models. The design also allows other coding agents, such as Claude Code and Codex, through the Agent Client Protocol (ACP).
   - category: Platform
     title: Extensibility
-    icon: extensibility
     challenge: Each team or client needs a different coding loop, and hard-coded pipelines get rebuilt every time.
     solution: Declarative Argo workflows define each loop in YAML from shared templates.
   - category: Governance
     title: Foundation-backed open source
-    icon: open-source
     challenge: Vendor lock-in and licensing risk.
     solution: Flok builds on projects backed by open-source foundations, including Kubernetes, Argo Workflows and goose.
   - category: FinOps
     title: Cost efficiency
-    icon: cost-efficiency
     challenge: A sub-agent that inherits a flagship model can use it even for tasks a mid-tier model could handle.
     solution: The design calls for choosing a model per task and recording token usage to estimate cost.

@@ -45,7 +45,6 @@ export default defineContentConfig({
         items: z.array(z.object({
           category: z.string(),
           title: z.string(),
-          icon: z.string().optional(),
           challenge: z.string(),
           solution: z.string(),
         })),

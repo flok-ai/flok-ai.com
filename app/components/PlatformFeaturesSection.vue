@@ -33,22 +33,10 @@ if (error.value) {
 
     <ul class="feature-cards" role="list">
       <li v-for="feature in features.items" :key="feature.title">
-        <div class="feature-heading">
-          <div>
-            <p class="feature-category">
-              {{ feature.category }}
-            </p>
-            <h3>{{ feature.title }}</h3>
-          </div>
-          <img
-            v-if="feature.icon"
-            :src="`/images/features/${feature.icon}.png`"
-            alt=""
-            width="40"
-            height="40"
-            class="feature-icon"
-          >
-        </div>
+        <p class="feature-category">
+          {{ feature.category }}
+        </p>
+        <h3>{{ feature.title }}</h3>
         <dl>
           <div>
             <dt>Challenge</dt>
@@ -88,19 +76,6 @@ if (error.value) {
   background: #faf9fd;
 }
 
-.feature-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.feature-icon {
-  flex: none;
-  image-rendering: pixelated;
-}
-
 .feature-category {
   margin: 0 0 8px;
   color: var(--teal);
@@ -110,7 +85,7 @@ if (error.value) {
 }
 
 .feature-cards h3 {
-  margin: 0;
+  margin: 0 0 18px;
   font-size: 21px;
   line-height: 1.2;
 }
