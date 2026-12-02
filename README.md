@@ -26,3 +26,9 @@ Run `npm run build` to generate the site in `.output/public/`, then `npm run pre
 - `HANDOFF.md`: integration notes, scope, and validation limits.
 
 Run `npm run check:workflow` and `npm run check:isolation` for the controller checks. See `VERIFICATION.md` for the prototype verification history.
+
+## Quality checks
+
+Run `npm run lint` for the Nuxt ESLint rules. `eslint-suppressions.json` records existing prototype formatting findings. As those findings are fixed, run `npm run lint -- --prune-suppressions` to remove stale entries.
+
+The CI workflow runs ESLint, both controller checks, and static generation. With Qlty installed, run `qlty check --all` to validate GitHub Actions workflows and `qlty smells --all` to inspect maintainability findings.

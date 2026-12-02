@@ -1,14 +1,15 @@
 export default defineNuxtConfig({
-  compatibilityDate: '2026-11-24',
-  modules: ['@nuxt/content'],
-  content: { experimental: { sqliteConnector: 'native' } },
-  css: ['~/assets/main.css'],
-  nitro: { preset: 'static', prerender: { routes: ['/'] } },
+  modules: ['@nuxt/content', '@nuxt/eslint'],
+  devtools: { enabled: false },
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
-    }
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    },
   },
-  devtools: { enabled: false }
+  css: ['~/assets/main.css'],
+  content: { experimental: { sqliteConnector: 'native' } },
+  compatibilityDate: '2026-11-24',
+  nitro: { preset: 'static', prerender: { routes: ['/'] } },
+  eslint: { config: { stylistic: true } },
 })

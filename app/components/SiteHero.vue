@@ -7,18 +7,35 @@ defineProps<{ hero: Collections['homepage']['hero'] }>()
 <template>
   <section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="square-dot"></span> {{ hero.eyebrow }}</p>
-      <h1 id="hero-title">{{ hero.heading[0] }}<br /><span>{{ hero.heading[1] }}</span></h1>
-      <p class="hero-description">{{ hero.description[0] }}<br class="desktop-break" /> {{ hero.description[1] }}<br class="desktop-break" /> {{ hero.description[2] }}</p>
+      <p class="eyebrow">
+        <span class="square-dot" /> {{ hero.eyebrow }}
+      </p>
+      <h1 id="hero-title">
+        {{ hero.heading[0] }}<br><span>{{ hero.heading[1] }}</span>
+      </h1>
+      <p class="hero-description">
+        {{ hero.description[0] }}<br class="desktop-break"> {{ hero.description[1] }}<br class="desktop-break"> {{ hero.description[2] }}
+      </p>
       <div class="hero-actions">
         <a class="button button-dark" :href="hero.workflowLink.href">{{ hero.workflowLink.label }} <span aria-hidden="true">↓</span></a>
         <a class="text-link" :href="hero.githubLink.href">{{ hero.githubLink.label }} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="hero-art" :aria-label="hero.artwork.description" role="img">
-      <img class="flock-image" src="/images/flock.png" alt="" width="1280" height="1280" fetchpriority="high" />
-      <div class="art-label art-label-top" aria-hidden="true"><span class="square-dot"></span> {{ hero.artwork.topLabel }}</div>
-      <div class="art-label art-label-bottom" aria-hidden="true">{{ hero.artwork.bottomLabel }}<span class="label-arrow">↗</span></div>
+      <img
+        class="flock-image"
+        src="/images/flock.png"
+        alt=""
+        width="1280"
+        height="1280"
+        fetchpriority="high"
+      >
+      <div class="art-label art-label-top" aria-hidden="true">
+        <span class="square-dot" /> {{ hero.artwork.topLabel }}
+      </div>
+      <div class="art-label art-label-bottom" aria-hidden="true">
+        {{ hero.artwork.bottomLabel }}<span class="label-arrow">↗</span>
+      </div>
     </div>
   </section>
 </template>

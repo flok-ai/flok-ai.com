@@ -1,0 +1,159 @@
+{
+  "app/app.vue": {
+    "@stylistic/brace-style": {
+      "count": 2
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 1
+    },
+    "import/newline-after-import": {
+      "count": 1
+    },
+    "vue/html-closing-bracket-spacing": {
+      "count": 25
+    },
+    "vue/html-self-closing": {
+      "count": 26
+    },
+    "vue/max-attributes-per-line": {
+      "count": 30
+    },
+    "vue/singleline-html-element-content-newline": {
+      "count": 164
+    }
+  },
+  "app/utils/doors.mjs": {
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "@stylistic/arrow-spacing": {
+      "count": 16
+    },
+    "@stylistic/block-spacing": {
+      "count": 39
+    },
+    "@stylistic/brace-style": {
+      "count": 63
+    },
+    "@stylistic/comma-dangle": {
+      "count": 1
+    },
+    "@stylistic/comma-spacing": {
+      "count": 460
+    },
+    "@stylistic/key-spacing": {
+      "count": 75
+    },
+    "@stylistic/keyword-spacing": {
+      "count": 46
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 64
+    },
+    "@stylistic/no-floating-decimal": {
+      "count": 12
+    },
+    "@stylistic/object-curly-spacing": {
+      "count": 62
+    },
+    "@stylistic/quotes": {
+      "count": 1
+    },
+    "@stylistic/semi": {
+      "count": 1
+    },
+    "@stylistic/semi-spacing": {
+      "count": 125
+    },
+    "@stylistic/space-before-blocks": {
+      "count": 21
+    },
+    "@stylistic/space-before-function-paren": {
+      "count": 23
+    },
+    "@stylistic/space-infix-ops": {
+      "count": 411
+    }
+  },
+  "app/utils/isolation.mjs": {
+    "@stylistic/arrow-parens": {
+      "count": 2
+    },
+    "@stylistic/brace-style": {
+      "count": 8
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 4
+    },
+    "@stylistic/space-before-function-paren": {
+      "count": 6
+    }
+  },
+  "app/utils/workflow.mjs": {
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "@stylistic/brace-style": {
+      "count": 16
+    },
+    "@stylistic/comma-dangle": {
+      "count": 1
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 7
+    },
+    "@stylistic/space-before-function-paren": {
+      "count": 3
+    }
+  },
+  "scripts/build-preview.mjs": {
+    "import/newline-after-import": {
+      "count": 1
+    }
+  },
+  "scripts/check-isolation.mjs": {
+    "@stylistic/arrow-parens": {
+      "count": 2
+    },
+    "@stylistic/brace-style": {
+      "count": 15
+    },
+    "@stylistic/comma-spacing": {
+      "count": 4
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 10
+    },
+    "@stylistic/space-before-function-paren": {
+      "count": 5
+    }
+  },
+  "scripts/check-workflow.mjs": {
+    "@stylistic/arrow-parens": {
+      "count": 2
+    },
+    "@stylistic/brace-style": {
+      "count": 23
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 13
+    },
+    "@stylistic/space-before-function-paren": {
+      "count": 12
+    }
+  },
+  "scripts/serve-preview.mjs": {
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "@stylistic/brace-style": {
+      "count": 5
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 1
+    },
+    "import/newline-after-import": {
+      "count": 1
+    }
+  }
+}

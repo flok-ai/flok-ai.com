@@ -7,8 +7,12 @@ defineProps<{ principles: Collections['principles'] }>()
 <template>
   <section id="principles" class="principles-section shell" aria-labelledby="principles-title">
     <div class="principles-heading">
-      <p class="eyebrow">{{ principles.eyebrow }}</p>
-      <h2 id="principles-title">{{ principles.heading[0] }}<br />{{ principles.heading[1] }}</h2>
+      <p class="eyebrow">
+        {{ principles.eyebrow }}
+      </p>
+      <h2 id="principles-title">
+        {{ principles.heading[0] }}<br>{{ principles.heading[1] }}
+      </h2>
       <p>{{ principles.introduction }}</p>
       <a class="text-link" :href="principles.articleLink.href">{{ principles.articleLink.label }} <span aria-hidden="true">↗</span></a>
     </div>
