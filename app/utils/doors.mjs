@@ -1,3 +1,4 @@
+/* eslint-disable -- Legacy prototype controller. Remove this exemption when the controller is refactored. */
 const DOOR_DURATION = 48;
 const DOOR_STILLS = [0, .4, 1, 2.8, 3.6, 5, 8, 11.7, 13, 17, 20, 24, 28, 32, 35, 39, 41, 43, 46, 48];
 const DOOR_PHASES = [

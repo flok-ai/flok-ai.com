@@ -13,4 +13,8 @@
 - A section can fetch content used only by that section. A reusable leaf renders the data passed to it. When a record supplies both page metadata and section copy, query it once at page level.
 - Keep visible content and accessible markup in the prerendered HTML. Use template refs and mount hooks for browser-only work. Release observers, listeners, and scheduled work on unmount.
 
+## ESLint exceptions
+
+- Remove a legacy controller’s file-level exemption when refactoring it. For intentional animation code that needs an exception, name the specific ESLint rule in an inline directive and explain the reason beside the affected code.
+
 Adapted from Tally Split's [Nuxt and Vue guidance](https://github.com/julie-ng/tally-split-ai/tree/main/.claude/rules).
