@@ -106,11 +106,6 @@
       "count": 3
     }
   },
-  "scripts/build-preview.mjs": {
-    "import/newline-after-import": {
-      "count": 1
-    }
-  },
   "scripts/check-isolation.mjs": {
     "@stylistic/arrow-parens": {
       "count": 2
@@ -140,20 +135,6 @@
     },
     "@stylistic/space-before-function-paren": {
       "count": 12
-    }
-  },
-  "scripts/serve-preview.mjs": {
-    "@stylistic/arrow-parens": {
-      "count": 1
-    },
-    "@stylistic/brace-style": {
-      "count": 5
-    },
-    "@stylistic/max-statements-per-line": {
-      "count": 1
-    },
-    "import/newline-after-import": {
-      "count": 1
     }
   }
 }
