@@ -1,3 +1,5 @@
+import { workflowSchema } from './app/features/workflow/content-schema';
+
 export default defineNuxtConfig({
   modules: ['@nuxt/content', '@nuxt/eslint'],
   devtools: { enabled: false },
@@ -19,6 +21,14 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'static',
     prerender: { routes: ['/'] },
+  },
+  hooks: {
+    'content:file:afterParse' ({ collection, content }) {
+      if (collection.name === 'workflow') {
+        // Catch invalid stage copy before prerendering the workflow board.
+        workflowSchema.parse(content);
+      }
+    },
   },
   eslint: { config: { stylistic: true } },
 });

@@ -1,12 +1,16 @@
-// Mount the actual section in Vue with an in-memory renderer and a controlled clock.
+// Mount the interactive board with the published YAML and a controlled clock.
 import assert from 'node:assert/strict';
 import { getEventListeners } from 'node:events';
 import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { createRenderer, markRaw, nextTick } from 'vue';
 import { compileScript, parse } from 'vue/compiler-sfc';
+import { parse as parseYaml } from 'yaml';
+import { workflowSchema } from '../app/features/workflow/content-schema.ts';
 
-const componentUrl = new URL('../app/features/workflow/WorkflowSection.vue', import.meta.url);
+const componentUrl = new URL('../app/features/workflow/WorkflowBoard.vue', import.meta.url);
+const yamlUrl = new URL('../content/homepage/workflow.yml', import.meta.url);
+const { stages } = workflowSchema.parse(parseYaml(readFileSync(yamlUrl, 'utf8')));
 
 const hook = registerHooks({
   load (url, context, nextLoad) {
@@ -28,7 +32,7 @@ const hook = registerHooks({
     };
   },
 });
-const { default: WorkflowSection } = await import(componentUrl.href);
+const { default: WorkflowBoard } = await import(componentUrl.href);
 hook.deregister();
 
 function element (tag, text = '') {
@@ -130,7 +134,9 @@ async function mountWorkflow (reduced = false) {
   globalThis.clearTimeout = id => timers.delete(id);
 
   const root = element('root');
-  const app = renderer.createApp(WorkflowSection);
+  // The board uses stage IDs even if the YAML keys are reordered.
+  const reorderedStages = Object.fromEntries(Object.entries(stages).reverse());
+  const app = renderer.createApp(WorkflowBoard, { stages: reorderedStages });
   app.mount(root);
   await nextTick();
 
@@ -152,6 +158,7 @@ async function mountWorkflow (reduced = false) {
 
   return {
     board,
+    control,
     buttons,
     play,
     approve,
@@ -178,22 +185,43 @@ async function mountWorkflow (reduced = false) {
   };
 }
 
+function assertStageCopy (env, id, index) {
+  const stage = stages[id];
+  const button = env.buttons[index];
+  const number = String(index + 1).padStart(2, '0');
+  assert.equal(env.board.props['data-stage'], index);
+  assert.equal(button.children.find(node => node.props.class === 'stage-number').text, `${number} / ${stage.role}`);
+  assert.equal(button.children.find(node => node.props.class === 'stage-name').text, stage.name);
+  assert.equal(button.children.find(node => node.props.class === 'stage-caption').text, stage.caption);
+  assert.equal(button.children.find(node => node.props.class === 'stage-state').text, stage.state);
+  assert.equal(env.control('data-detail-kicker').text, stage.kicker);
+  assert.equal(env.control('data-detail-title').text, stage.title);
+  assert.equal(env.control('data-detail-body').text, stage.body);
+  assert.equal(env.control('data-artifact-type').text, stage.artifact.type);
+  assert.equal(env.control('data-artifact-id').text, stage.artifact.file);
+  const artifact = env.control('data-artifact-content');
+  assert.deepEqual(artifact.children.filter(node => node.tag === '#text' && node.text).map(node => node.text), stage.artifact.lines);
+  assert.equal(env.control('data-artifact-footer').text, stage.artifact.footer);
+  assert.equal(env.control('data-status').text, `${number} / ${stage.name} · ${stage.status}`);
+}
+
 try {
   const env = await mountWorkflow();
+  assertStageCopy(env, 'define', 0);
   assert.equal(env.timers.size, 0, 'does not play before intersection');
   env.observer.visible(true);
   assert.equal(env.timers.size, 1);
   await env.tick();
-  assert.equal(env.board.props['data-stage'], 1);
+  assertStageCopy(env, 'build', 1);
   await env.tick();
-  assert.equal(env.board.props['data-stage'], 2);
+  assertStageCopy(env, 'verify', 2);
   await env.tick();
-  assert.equal(env.board.props['data-stage'], 3);
+  assertStageCopy(env, 'review', 3);
   assert.equal(env.timers.size, 0, 'review gate does not automatically advance');
   assert.equal(env.approve.props.hidden, false);
   assert.equal(env.play.props.hidden, true);
   await env.approve.props.onClick();
-  assert.equal(env.board.props['data-stage'], 4);
+  assertStageCopy(env, 'merge', 4);
   assert.deepEqual(env.replay.focusOptions, { preventScroll: true });
   assert.equal(env.timers.size, 0, 'merge is the end of the demo');
 
@@ -241,7 +269,7 @@ try {
   reduced.motion.dispatchEvent(Object.assign(new Event('change'), { matches: true }));
   assert.equal(reduced.timers.size, 0, 'a change to reduced motion pauses playback');
   reduced.unmount();
-  console.log('PASS: review gate, merge completion, replay, pause, visibility, stage selection, reduced motion, focus, and cleanup.');
+  console.log('PASS: YAML stage copy, review gate, merge completion, replay, pause, visibility, stage selection, reduced motion, focus, and cleanup.');
 } finally {
   for (const key of globals) {
     if (Object.hasOwn(savedGlobals, key)) {

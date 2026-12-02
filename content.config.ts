@@ -1,4 +1,5 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content';
+import { workflowSchema } from './app/features/workflow/content-schema';
 
 const link = z.object({
   label: z.string(),
@@ -28,6 +29,11 @@ export default defineContentConfig({
           }),
         }),
       }),
+    }),
+    workflow: defineCollection({
+      type: 'data',
+      source: 'homepage/workflow.yml',
+      schema: workflowSchema,
     }),
     principles: defineCollection({
       type: 'data',
