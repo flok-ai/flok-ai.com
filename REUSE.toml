@@ -3,6 +3,8 @@ version = 1
 [[annotations]]
 path = [
   "CITATION.cff",
+  "HANDOFF.md",
+  "IDE_START_HERE.md",
   "NOTICE",
   "README.md",
   "VERIFICATION.md",

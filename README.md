@@ -1,37 +1,54 @@
-# Flok landing page prototype
+# Flok website
 
-For the IDE implementation and repository setup, start with [IDE_START_HERE.md](IDE_START_HERE.md) and [HANDOFF.md](HANDOFF.md). They describe the current design; historical notes are archived separately.
+The landing page for [Flok](https://github.com/flok-ai/flok), an open-source software factory. It uses Nuxt 4 and Nuxt Content to generate a static site for [flok-ai.github.io](https://flok-ai.github.io/).
 
-A first visual direction for Flok: very light lavender-grey, teal, orange, pixel geese, an interactive SDLC diagram, and a scroll-animated isolation illustration. This is a local design prototype, not a deployed site or a finished content migration.
+## Local development
 
-## Nuxt development
-
-Use Node 24 LTS. Nuxt Content uses Node’s built-in SQLite connector.
+Use Node 24 LTS and npm. Nuxt Content uses Node’s built-in SQLite connector, with `better-sqlite3` available as a development fallback.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Run `npm run build` to generate the site in `.output/public/`, then `npm run preview` to serve that output. The original `flok-preview.html`, if supplied with the prototype, is the frozen design reference.
+To preview the production build locally:
 
-## Source files
+```sh
+npm run build
+npm run preview
+```
 
-- `app/app.vue`: landing-page layout, content queries, and animation lifecycle hooks.
-- `app/assets/main.css`: design tokens, desktop/mobile layouts, and motion.
-- `app/utils/workflow.mjs`: animation, visibility handling, manual stage navigation, review gate, and cleanup.
-- `public/images/flock.png`: supplied pixel goose artwork.
-- `nuxt.config.ts`: static generation and Nuxt Content module declaration.
-- `content/index.md` and `content/homepage/principles.md` supply the Hero and Principles components. Their schemas are in `content.config.ts`.
-- `HANDOFF.md`: integration notes, scope, and validation limits.
+The build produces `.output/public/`. The standalone `flok-preview.html`, when available, is a historical design reference.
 
-Run `npm run check:workflow` and `npm run check:isolation` for the controller checks. See `VERIFICATION.md` for the prototype verification history.
+## Where to make changes
+
+| Path | Purpose |
+| --- | --- |
+| [content/index.md](./content/index.md) | Hero copy, links, artwork labels, and page metadata |
+| [content/homepage/principles.md](./content/homepage/principles.md) | Principles heading, introduction, and cards |
+| [content.config.ts](./content.config.ts) | Nuxt Content collection schemas |
+| [app/components/](./app/components/) | Hero and Principles presentation |
+| [app/app.vue](./app/app.vue) | Page layout, content queries, and controller lifecycle |
+| [app/utils/](./app/utils/) | Arcade, isolation, and SDLC workflow controllers |
+| [app/assets/main.css](./app/assets/main.css) | Design tokens, layout, and motion |
+| [public/images/](./public/images/) | Artwork, logos, and attribution |
+
+[IDE_START_HERE.md](./IDE_START_HERE.md) is the maintainer quick start. [HANDOFF.md](./HANDOFF.md) records the design and interaction decisions. [VERIFICATION.md](./VERIFICATION.md) records current checks and historical prototype results.
 
 ## Quality checks
 
-Run `npm run lint` for the Nuxt ESLint rules. `eslint-suppressions.json` records existing prototype formatting findings. As those findings are fixed, run `npm run lint -- --prune-suppressions` to remove stale entries.
+```sh
+npm run lint
+npm run check:workflow
+npm run check:isolation
+npm run build
+```
 
-The CI workflow runs ESLint, both controller checks, and static generation. With Qlty installed, run `qlty check --all` to validate GitHub Actions workflows and `qlty smells --all` to inspect maintainability findings.
+[CI](./.github/workflows/ci.yml) runs these checks with Node 24 on every push and on pull requests targeting `main`. ESLint requires statement semicolons and records existing prototype formatting findings in [eslint-suppressions.json](./eslint-suppressions.json). Run `npm run lint -- --prune-suppressions` after fixing a suppressed finding. With Qlty installed, run `qlty check --all` for workflow validation and `qlty smells --all` for maintainability findings.
+
+## Deployment
+
+Nuxt deployment is pending. CI validates the static build. A future release can publish `.output/public/` at the site root after deployment is explicitly authorized.
 
 ## License
 
