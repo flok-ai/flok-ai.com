@@ -32,3 +32,11 @@ Run `npm run check:workflow` and `npm run check:isolation` for the controller ch
 Run `npm run lint` for the Nuxt ESLint rules. `eslint-suppressions.json` records existing prototype formatting findings. As those findings are fixed, run `npm run lint -- --prune-suppressions` to remove stale entries.
 
 The CI workflow runs ESLint, both controller checks, and static generation. With Qlty installed, run `qlty check --all` to validate GitHub Actions workflows and `qlty smells --all` to inspect maintainability findings.
+
+## License
+
+Website copy and documentation are licensed under [CC BY-SA 4.0](./LICENSE).
+Website source code, scripts, and supporting configuration are licensed under
+[AGPL-3.0-only](./LICENSES/AGPL-3.0-only.txt). See [REUSE.toml](./REUSE.toml) for
+file-level coverage, [NOTICE](./NOTICE) for attribution, and
+[CITATION.cff](./CITATION.cff) for citation metadata.

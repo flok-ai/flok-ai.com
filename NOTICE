@@ -1,0 +1,19 @@
+Flok website
+https://github.com/flok-ai/flok-ai.github.io
+Copyright (C) 2026 Julie Ng
+
+The website copy and documentation are licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0). See LICENSE.
+
+Attribution for reuse: "Flok website by Julie Ng
+(https://github.com/flok-ai/flok-ai.github.io), CC BY-SA 4.0", with an
+indication of any changes.
+
+The website source code, scripts, and supporting configuration are licensed
+under the GNU Affero General Public License v3.0 only (AGPL-3.0-only).
+See LICENSES/AGPL-3.0-only.txt and REUSE.toml for file-level coverage.
+
+Based on flok by Julie Ng (https://github.com/flok-ai/flok).
+
+For bundled artwork and project marks, see public/images/ATTRIBUTION.txt,
+public/images/agents/PROMPTS.md, and public/images/logos/SOURCES.md.

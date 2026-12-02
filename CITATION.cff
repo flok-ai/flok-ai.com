@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or build on this work, please cite it as below."
+title: "Flok website"
+abstract: >-
+  The website for Flok, an open-source software factory with isolated coding
+  agents, scoped credentials, and human review. See NOTICE for licensing by file.
+type: software
+authors:
+  - given-names: Julie
+    family-names: Ng
+repository-code: "https://github.com/flok-ai/flok-ai.github.io"
+url: "https://flok-ai.github.io"
+keywords:
+  - ai-agents
+  - coding-agents
+  - sdlc
+  - kubernetes
+  - argo-workflows

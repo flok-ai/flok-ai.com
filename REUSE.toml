@@ -1,0 +1,32 @@
+version = 1
+
+[[annotations]]
+path = [
+  "CITATION.cff",
+  "NOTICE",
+  "README.md",
+  "VERIFICATION.md",
+  "content/**",
+  "public/images/agents/PROMPTS.md",
+  "public/images/logos/SOURCES.md",
+]
+SPDX-FileCopyrightText = "2026 Julie Ng"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [
+  ".devcontainer/**",
+  ".github/workflows/**",
+  ".gitignore",
+  ".qlty/**",
+  "app/**",
+  "content.config.ts",
+  "eslint-suppressions.json",
+  "eslint.config.mjs",
+  "nuxt.config.ts",
+  "package-lock.json",
+  "package.json",
+  "scripts/**",
+]
+SPDX-FileCopyrightText = "2026 Julie Ng"
+SPDX-License-Identifier = "AGPL-3.0-only"
