@@ -13,10 +13,12 @@ items:
     solution: Kubernetes schedules one pod per task on node pools that can grow with demand.
   - category: Infrastructure
     title: Reliability
+    icon: reliability
     challenge: VMs and stateful runners pin each session to one machine, so a failed host takes the work down with it.
     solution: Kubernetes can reschedule work onto healthy nodes, and Argo workflows can limit retries.
   - category: Security
     title: Isolation
+    icon: isolation
     challenge: Agents read beyond the repository they work on.
     solution: Each agent task gets a fresh pod with its own workspace for the target repository.
   - category: Security
@@ -31,6 +33,7 @@ items:
     solution: Flok records runs in PostgreSQL and passes artifacts between steps through object storage. Central tracking of retries and runtime is part of the design.
   - category: Interoperability
     title: Harness-agnostic
+    icon: harness-agnostic
     challenge: The platform gets locked to one coding agent.
     solution: Flok runs goose with API-backed models. The design also allows other coding agents, such as Claude Code and Codex, through the Agent Client Protocol (ACP).
   - category: Platform

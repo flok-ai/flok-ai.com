@@ -7,3 +7,6 @@ Shared prompt: Draw one original flat 1980s arcade inventory sprite with a crisp
 - Scale uses three teal pods stepping upward, each with a pair of lavender indicators.
 - Least privilege uses a gold key with a square head cutout and notched teeth.
 - State uses a cyan and slate database cylinder with dark horizontal seams.
+- Reliability uses a clockwise teal restart arrow around a small slate pod.
+- Isolation uses a closed purple enclosure with a single gold indicator.
+- Harness-agnostic uses two compact colored plugs above one shared slate socket.
