@@ -6,6 +6,10 @@
 - **Audience:** people who want to understand flok, its ideas, how it works and where it stands, without reading the design history.
 - Read [README.md](./README.md) for setup and checks, and [HANDOFF.md](./HANDOFF.md) for the accepted design and animation behaviour. Don't change accepted visual decisions without asking.
 
+## Nuxt and Vue
+
+Read the [Nuxt and Vue conventions](./.agents/rules/nuxt-vue.md) and use the [Vue components skill](./.agents/skills/vue-components/SKILL.md) when adding or extracting a section.
+
 ## Relationship to the flok repository
 
 - [flok-ai/flok](https://github.com/flok-ai/flok) holds the architecture, the ADRs and the project's history, including superseded decisions. It's written for building flok, not for explaining it.

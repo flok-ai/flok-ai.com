@@ -1,19 +1,22 @@
 // Scroll moves the artwork only; it never changes the illustrated permissions.
-export function mountIsolation(root) {
-  const scene = root.querySelector('[data-isolation]');
-  if (!scene) return () => {};
+export function mountIsolation (scene) {
   const geese = [...scene.querySelectorAll('[data-goose]')];
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let visible = false;
   let disposed = false;
 
-  function reset() {
-    geese.forEach(goose => { goose.style.transform = ''; });
+  function reset () {
+    geese.forEach((goose) => {
+      goose.style.transform = '';
+    });
   }
-  function draw() {
+
+  function draw () {
     frame = 0;
-    if (disposed || media.matches || !visible || document.hidden) return;
+    if (disposed || media.matches || !visible || document.hidden) {
+      return;
+    }
     const rect = scene.getBoundingClientRect();
     const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
     geese.forEach((goose, index) => {
@@ -22,27 +25,47 @@ export function mountIsolation(root) {
       goose.style.transform = `translateY(${-22 * hop}px) rotate(${(index - 1) * 2 * hop}deg)`;
     });
   }
-  function schedule() {
-    if (!disposed && !frame && visible && !media.matches && !document.hidden) frame = requestAnimationFrame(draw);
+
+  function schedule () {
+    if (!disposed && !frame && visible && !media.matches && !document.hidden) {
+      frame = requestAnimationFrame(draw);
+    }
   }
-  function onMotionChange() {
-    if (media.matches) { cancelAnimationFrame(frame); frame = 0; reset(); }
-    else schedule();
+
+  function onMotionChange () {
+    if (media.matches) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      reset();
+    } else {
+      schedule();
+    }
   }
-  function onVisibilityChange() {
-    if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
-    else schedule();
+
+  function onVisibilityChange () {
+    if (document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    } else {
+      schedule();
+    }
   }
-  const observer = new IntersectionObserver(entries => {
+
+  const observer = new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
-    if (visible) schedule();
-    else { cancelAnimationFrame(frame); frame = 0; }
+    if (visible) {
+      schedule();
+    } else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
   }, { threshold: 0 });
   observer.observe(scene);
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
   document.addEventListener('visibilitychange', onVisibilityChange);
   media.addEventListener('change', onMotionChange);
+
   return () => {
     disposed = true;
     cancelAnimationFrame(frame);

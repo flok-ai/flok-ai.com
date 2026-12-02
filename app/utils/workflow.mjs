@@ -1,3 +1,4 @@
+/* eslint-disable -- Legacy prototype controller. Remove this exemption when the controller is refactored. */
 const steps = [
   { kicker: 'YOU SET THE DIRECTION', title: 'Start with a well-shaped task.', body: 'Define the desired change, its scope, and what success looks like before an agent starts work.', type: 'ISSUE', file: 'task-001.md', lines: ['Clear intent.', 'Explicit boundaries.', 'Acceptance criteria.'], footer: 'Ready for an agent', status: 'You set the direction' },
   { kicker: 'AN AGENT GETS TO WORK', title: 'One task. Its own workspace.', body: 'The agent implements the change in isolation, using a separate identity and access scoped to its work.', type: 'WORKSPACE', file: 'agent/task-001', lines: ['Task context loaded.', 'Changes in progress.', 'Branch ready for checks.'], footer: 'Agent execution', status: 'An agent builds the change' },

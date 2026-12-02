@@ -44,7 +44,7 @@ npm run check:isolation
 npm run build
 ```
 
-[CI](./.github/workflows/ci.yml) runs these checks with Node 24 on every push and on pull requests targeting `main`. ESLint requires statement semicolons and records existing prototype formatting findings in [eslint-suppressions.json](./eslint-suppressions.json). Run `npm run lint -- --prune-suppressions` after fixing a suppressed finding. With Qlty installed, run `qlty check --all` for workflow validation and `qlty smells --all` for maintainability findings.
+[CI](./.github/workflows/ci.yml) runs these checks with Node 24 on every push and on pull requests targeting `main`. ESLint requires statement semicolons. The two legacy animation controllers carry temporary exemptions at the top of their files. With Qlty installed, run `qlty check --all` for workflow validation and `qlty smells --all` for maintainability findings.
 
 ## Deployment
 

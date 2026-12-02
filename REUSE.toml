@@ -27,7 +27,6 @@ path = [
   ".qlty/**",
   "app/**",
   "content.config.ts",
-  "eslint-suppressions.json",
   "eslint.config.mjs",
   "nuxt.config.ts",
   "package-lock.json",

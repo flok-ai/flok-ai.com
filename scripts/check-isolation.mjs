@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mountIsolation } from '../app/utils/isolation.mjs';
+import { mountIsolation } from '../app/features/isolation/scroll-animation.mjs';
 
 const savedGlobals = Object.fromEntries([
   'window',
@@ -43,7 +43,6 @@ try {
   globalThis.document = {
     ...createEventTarget(),
     hidden: false,
-    querySelector: () => scene,
   };
   globalThis.requestAnimationFrame = (fn) => {
     frames.set(++frameId, fn);
@@ -66,7 +65,7 @@ try {
     frames.clear();
     entries.forEach(fn => fn());
   };
-  const cleanup = mountIsolation(document);
+  const cleanup = mountIsolation(scene);
   window.handlers.get('scroll')();
   assert.equal(frames.size, 0, 'offscreen scene does no scroll work');
   observer.fn([{ isIntersecting: true }]);
