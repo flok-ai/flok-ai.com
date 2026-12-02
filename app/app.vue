@@ -1,6 +1,6 @@
 <script setup>
-import { mountWorkflow } from './utils/workflow.mjs';
 import IsolationSection from './features/isolation/IsolationSection.vue';
+import WorkflowSection from './features/workflow/WorkflowSection.vue';
 import { mountDoors } from './utils/doors.mjs';
 
 const { data: landing, error } = await useAsyncData('landing-content', async () => {
@@ -30,12 +30,7 @@ useSeoMeta({
 
 let cleanup;
 onMounted(() => {
-  const stopWorkflow = mountWorkflow(document);
-  const stopDoors = mountDoors(document);
-  cleanup = () => {
-    stopWorkflow();
-    stopDoors();
-  };
+  cleanup = mountDoors(document);
 });
 onBeforeUnmount(() => cleanup?.());
 </script>
@@ -123,127 +118,7 @@ onBeforeUnmount(() => cleanup?.());
         </div>
       </section>
 
-      <section id="workflow" class="workflow-section shell" aria-labelledby="workflow-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">
-              02 / THE WORKFLOW
-            </p><h2 id="workflow-title">
-              A little autonomy.<br>A lot of intention.
-            </h2>
-          </div><p class="section-intro">
-            Follow one task from an idea to a reviewed change. Agents do the legwork. You decide what lands.
-          </p>
-        </div>
-        <div
-          class="workflow-board"
-          data-workflow
-          data-stage="0"
-          data-paused="false"
-        >
-          <div class="board-header">
-            <div><span class="board-dot" /><span>FROM INTENT TO CHANGE</span><span class="board-version">/ 001</span></div><span class="demo-label">ILLUSTRATIVE WORKFLOW</span>
-          </div>
-          <div class="pipeline" role="group" aria-label="Explore workflow stages">
-            <svg
-              class="pipeline-line"
-              viewBox="0 0 1000 80"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            ><path class="track" d="M90 40H910" /><path class="track-active" d="M90 40H910" /><path class="moving-packet" d="M90 40H910" /></svg>
-            <button
-              type="button"
-              class="stage is-current"
-              data-stage-button="0"
-              aria-pressed="true"
-            >
-              <span class="stage-number">01 / HUMAN</span><span class="stage-icon icon-intent" aria-hidden="true">◎</span><span class="stage-name">Define</span><span class="stage-caption">Intent + acceptance</span><span class="stage-state">IN PROGRESS</span>
-            </button>
-            <button
-              type="button"
-              class="stage"
-              data-stage-button="1"
-              aria-pressed="false"
-            >
-              <span class="stage-number">02 / AGENT</span><span class="stage-icon icon-build" aria-hidden="true">&lt;/&gt;</span><span class="stage-name">Build</span><span class="stage-caption">An isolated workspace</span><span class="stage-state">QUEUED</span>
-            </button>
-            <button
-              type="button"
-              class="stage"
-              data-stage-button="2"
-              aria-pressed="false"
-            >
-              <span class="stage-number">03 / AUTOMATION</span><span class="stage-icon icon-check" aria-hidden="true">✓</span><span class="stage-name">Verify</span><span class="stage-caption">Checks + evidence</span><span class="stage-state">QUEUED</span>
-            </button>
-            <button
-              type="button"
-              class="stage"
-              data-stage-button="3"
-              aria-pressed="false"
-            >
-              <span class="stage-number">04 / HUMAN</span><span class="stage-icon icon-review" aria-hidden="true">⊞</span><span class="stage-name">Review</span><span class="stage-caption">A deliberate checkpoint</span><span class="stage-state">QUEUED</span>
-            </button>
-            <button
-              type="button"
-              class="stage"
-              data-stage-button="4"
-              aria-pressed="false"
-            >
-              <span class="stage-number">05 / HUMAN</span><span class="stage-icon icon-merge" aria-hidden="true">↗</span><span class="stage-name">Merge</span><span class="stage-caption">An approved change</span><span class="stage-state">QUEUED</span>
-            </button>
-          </div>
-          <div class="board-detail">
-            <div class="detail-copy">
-              <p class="detail-kicker" data-detail-kicker>
-                YOU SET THE DIRECTION
-              </p><h3 data-detail-title>
-                Start with a well-shaped task.
-              </h3><p data-detail-body>
-                Define the desired change, its scope, and what success looks like before an agent starts work.
-              </p>
-            </div><div class="artifact">
-              <div class="artifact-top">
-                <span class="artifact-type" data-artifact-type>ISSUE</span><span data-artifact-id>task-001.md</span><span aria-hidden="true">↗</span>
-              </div><p class="artifact-content" data-artifact-content>
-                Clear intent.<br>Explicit boundaries.<br>Acceptance criteria.
-              </p><div class="artifact-footer">
-                <span class="square-dot" /><span data-artifact-footer>Ready for an agent</span>
-              </div>
-            </div>
-          </div>
-          <div class="board-controls">
-            <p
-              class="workflow-status"
-              data-status
-              role="status"
-              aria-live="polite"
-            >
-              01 / Define · You set the direction
-            </p><div class="control-buttons">
-              <button
-                type="button"
-                class="play-control"
-                data-play
-                aria-label="Pause animation"
-              >
-                Ⅱ <span>Pause</span>
-              </button><button type="button" class="replay-control" data-replay>
-                <span aria-hidden="true">↺</span> Replay
-              </button><button
-                type="button"
-                class="approve-control"
-                data-approve
-                hidden
-              >
-                Approve demo change <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <p class="diagram-caption">
-          <span>FIG. 01 — AUTONOMY WITH CHECKPOINTS</span><span>Click any stage to explore. The demo pauses for human review.</span>
-        </p>
-      </section>
+      <WorkflowSection />
 
       <PrinciplesSection v-if="landing" :principles="landing.principles" />
 
