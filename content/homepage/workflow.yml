@@ -1,0 +1,95 @@
+stages:
+  define:
+    name: Define
+    role: HUMAN
+    caption: Intent + acceptance
+    state: IN PROGRESS
+    kicker: YOU SET THE DIRECTION
+    title: Start with a well-shaped task.
+    body: >-
+      Define the desired change, its scope, and what success looks like before an agent starts work.
+    artifact:
+      type: ISSUE
+      file: task-001.md
+      lines:
+        - Clear intent.
+        - Explicit boundaries.
+        - Acceptance criteria.
+      footer: Ready for an agent
+    status: You set the direction
+  build:
+    name: Build
+    role: AGENT
+    caption: An isolated workspace
+    state: IN PROGRESS
+    kicker: AN AGENT GETS TO WORK
+    title: One task. Its own workspace.
+    body: >-
+      The agent implements the change in isolation, using a separate identity and access scoped to
+      its work.
+    artifact:
+      type: WORKSPACE
+      file: agent/task-001
+      lines:
+        - Task context loaded.
+        - Changes in progress.
+        - Branch ready for checks.
+      footer: Agent execution
+    status: An agent builds the change
+  verify:
+    name: Verify
+    role: AUTOMATION
+    caption: Checks + evidence
+    state: IN PROGRESS
+    kicker: BRING BACK THE EVIDENCE
+    title: Make the work inspectable.
+    body: >-
+      Automated checks and a reviewable diff provide evidence for the next decision. Failed checks
+      send the work back for revision.
+    artifact:
+      type: CHECKS
+      file: verification.txt
+      lines:
+        - Tests and build results.
+        - A reviewable diff.
+        - Notes on what changed.
+      footer: Evidence for review
+    status: Checks produce review evidence
+  review:
+    name: Review
+    role: HUMAN
+    caption: A deliberate checkpoint
+    state: NEEDS YOU
+    kicker: A HUMAN CHECKPOINT
+    title: This is where you decide.
+    body: >-
+      Inspect the change and its evidence. Request revisions or approve it. This demo waits here
+      until you choose to continue.
+    artifact:
+      type: PULL REQUEST
+      file: change-001.diff
+      lines:
+        - Change ready to inspect.
+        - Evidence attached.
+        - Human approval required.
+      footer: Waiting for your review
+    status: Waiting for human approval
+  merge:
+    name: Merge
+    role: HUMAN
+    caption: An approved change
+    state: MERGED
+    kicker: AN APPROVED CHANGE LANDS
+    title: The outcome stays yours.
+    body: >-
+      An approved change can merge through the repository’s existing controls. The next task starts
+      with what you learned.
+    artifact:
+      type: MERGED
+      file: task-001 → main
+      lines:
+        - Review complete.
+        - Change approved.
+        - Ready for the next task.
+      footer: Demo complete
+    status: Approved change merged · Demo complete

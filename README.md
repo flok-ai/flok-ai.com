@@ -26,6 +26,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 | --- | --- |
 | [content/index.md](./content/index.md) | Hero copy, links, artwork labels, and page metadata |
 | [content/homepage/principles.md](./content/homepage/principles.md) | Principles heading, introduction, and cards |
+| [content/homepage/workflow.yml](./content/homepage/workflow.yml) | Workflow stage labels, descriptions, example artifacts, and status messages |
 | [content.config.ts](./content.config.ts) | Nuxt Content collection schemas |
 | [app/components/](./app/components/) | Hero and Principles presentation |
 | [app/app.vue](./app/app.vue) | Page layout and content queries |
