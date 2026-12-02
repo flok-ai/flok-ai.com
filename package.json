@@ -12,5 +12,8 @@
   "dependencies": {
     "@nuxt/content": "^3.0.0",
     "nuxt": "^4.0.0"
+  },
+  "devDependencies": {
+    "better-sqlite3": "^13.2.0"
   }
 }
