@@ -1,7 +1,7 @@
-import stylistic from '@stylistic/eslint-plugin'
-import { globalIgnores } from 'eslint/config'
-import globals from 'globals'
-import withNuxt from './.nuxt/eslint.config.mjs'
+import stylistic from '@stylistic/eslint-plugin';
+import { globalIgnores } from 'eslint/config';
+import globals from 'globals';
+import withNuxt from './.nuxt/eslint.config.mjs';
 
 export default withNuxt(
   globalIgnores(['preview-dist/', 'flok-preview.html']),
@@ -17,6 +17,7 @@ export default withNuxt(
     },
     rules: {
       'semi': 'off',
+      '@stylistic/semi': ['error', 'always'],
       'no-prototype-builtins': 'off',
       'no-unused-vars': ['error', { args: 'none' }],
       'vue/require-default-prop': 'off',
@@ -102,4 +103,4 @@ export default withNuxt(
       'vue/multi-word-component-names': 'off',
     },
   },
-)
+);

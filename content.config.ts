@@ -1,9 +1,9 @@
-import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { defineCollection, defineContentConfig, z } from '@nuxt/content';
 
 const link = z.object({
   label: z.string(),
   href: z.string(),
-})
+});
 
 export default defineContentConfig({
   collections: {
@@ -45,4 +45,4 @@ export default defineContentConfig({
       }),
     }),
   },
-})
+});

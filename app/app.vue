@@ -1,35 +1,35 @@
 <script setup>
-import { mountWorkflow } from './utils/workflow.mjs'
-import { mountIsolation } from './utils/isolation.mjs'
-import { mountDoors } from './utils/doors.mjs'
+import { mountWorkflow } from './utils/workflow.mjs';
+import { mountIsolation } from './utils/isolation.mjs';
+import { mountDoors } from './utils/doors.mjs';
 const { data: landing, error } = await useAsyncData('landing-content', async () => {
   const [homepage, principles] = await Promise.all([
     queryCollection('homepage').path('/').first(),
     queryCollection('principles').first(),
-  ])
+  ]);
 
   if (!homepage || !principles) {
-    throw createError({ statusCode: 500, statusMessage: 'Flok landing content is missing' })
+    throw createError({ statusCode: 500, statusMessage: 'Flok landing content is missing' });
   }
 
-  return { homepage, principles }
-})
+  return { homepage, principles };
+});
 
-if (error.value) throw error.value
+if (error.value) throw error.value;
 
 useSeoMeta({
   title: () => landing.value?.homepage.title,
   description: () => landing.value?.homepage.description,
-})
+});
 
-let cleanup
+let cleanup;
 onMounted(() => {
-  const stopWorkflow = mountWorkflow(document)
-  const stopIsolation = mountIsolation(document)
-  const stopDoors = mountDoors(document)
-  cleanup = () => { stopWorkflow(); stopIsolation(); stopDoors() }
-})
-onBeforeUnmount(() => cleanup?.())
+  const stopWorkflow = mountWorkflow(document);
+  const stopIsolation = mountIsolation(document);
+  const stopDoors = mountDoors(document);
+  cleanup = () => { stopWorkflow(); stopIsolation(); stopDoors(); };
+});
+onBeforeUnmount(() => cleanup?.());
 </script>
 
 <template>

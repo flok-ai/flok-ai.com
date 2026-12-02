@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Collections } from '@nuxt/content'
+import type { Collections } from '@nuxt/content';
 
-defineProps<{ hero: Collections['homepage']['hero'] }>()
+defineProps<{ hero: Collections['homepage']['hero'] }>();
 </script>
 
 <template>

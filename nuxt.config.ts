@@ -21,4 +21,4 @@ export default defineNuxtConfig({
     prerender: { routes: ['/'] },
   },
   eslint: { config: { stylistic: true } },
-})
+});

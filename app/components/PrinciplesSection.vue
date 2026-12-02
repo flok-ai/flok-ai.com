@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Collections } from '@nuxt/content'
+import type { Collections } from '@nuxt/content';
 
-defineProps<{ principles: Collections['principles'] }>()
+defineProps<{ principles: Collections['principles'] }>();
 </script>
 
 <template>
