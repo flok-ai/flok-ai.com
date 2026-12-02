@@ -33,7 +33,7 @@ The build produces `.output/public/`.
 | [app/assets/main.css](./app/assets/main.css) | Design tokens, layout, and motion |
 | [public/images/](./public/images/) | Artwork, logos, and attribution |
 
-[HANDOFF.md](./HANDOFF.md) records the design and interaction decisions. [VERIFICATION.md](./VERIFICATION.md) records current checks and historical prototype results.
+[AGENTS.md](./AGENTS.md) records maintainer guidance for design changes and browser review.
 
 ## Quality checks
 
