@@ -7,12 +7,10 @@
     "check:isolation": "node scripts/check-isolation.mjs",
     "dev": "nuxt dev",
     "build": "nuxt generate",
-    "preview": "nuxt preview",
-    "preview:build": "node scripts/build-preview.mjs",
-    "preview:local": "node scripts/serve-preview.mjs"
+    "preview": "nuxt preview"
   },
   "dependencies": {
-    "nuxt": "^4.0.0",
-    "@nuxt/content": "^3.0.0"
+    "@nuxt/content": "^3.0.0",
+    "nuxt": "^4.0.0"
   }
 }

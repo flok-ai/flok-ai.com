@@ -2,6 +2,26 @@
 import { mountWorkflow } from './utils/workflow.mjs'
 import { mountIsolation } from './utils/isolation.mjs'
 import { mountDoors } from './utils/doors.mjs'
+const { data: landing, error } = await useAsyncData('landing-content', async () => {
+  const [homepage, principles] = await Promise.all([
+    queryCollection('homepage').path('/').first(),
+    queryCollection('principles').first(),
+  ])
+
+  if (!homepage || !principles) {
+    throw createError({ statusCode: 500, statusMessage: 'Flok landing content is missing' })
+  }
+
+  return { homepage, principles }
+})
+
+if (error.value) throw error.value
+
+useSeoMeta({
+  title: () => landing.value?.homepage.title,
+  description: () => landing.value?.homepage.description,
+})
+
 let cleanup
 onMounted(() => {
   const stopWorkflow = mountWorkflow(document)
@@ -21,19 +41,7 @@ onBeforeUnmount(() => cleanup?.())
     </header>
 
     <main id="main">
-      <section class="hero shell" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="square-dot"></span> OPEN SOURCE SOFTWARE FACTORY</p>
-          <h1 id="hero-title">Agents move.<br /><span>You steer.</span></h1>
-          <p class="hero-description">Give your coding agents room to work.<br class="desktop-break" /> Give every task a clear direction, a boundary,<br class="desktop-break" /> and a human who owns the outcome.</p>
-          <div class="hero-actions"><a class="button button-dark" href="#workflow">Follow the workflow <span aria-hidden="true">↓</span></a><a class="text-link" href="https://github.com/flok-ai">Explore on GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="hero-art" aria-label="Three pixel art geese represent a flock of independent coding agents" role="img">
-          <img class="flock-image" src="/images/flock.png" alt="" width="1280" height="1280" fetchpriority="high" />
-          <div class="art-label art-label-top" aria-hidden="true"><span class="square-dot"></span> INDEPENDENT BY DESIGN</div>
-          <div class="art-label art-label-bottom" aria-hidden="true">ONE TASK. ONE GOOSE. ONE POD.<span class="label-arrow">↗</span></div>
-        </div>
-      </section>
+      <SiteHero v-if="landing" :hero="landing.homepage.hero" />
 
       <section class="built-on-strip" aria-label="Built on open source technologies"><div class="shell built-on-inner"><span class="built-on-label">Built on</span><div class="technology-logos"><a class="technology-logo" href="https://kubernetes.io/" aria-label="Kubernetes"><img src="/images/logos/kubernetes.svg" width="34" height="34" alt="" /><span>Kubernetes</span></a><a class="technology-logo" href="https://argoproj.github.io/workflows/" aria-label="Argo Workflows"><img src="/images/logos/argo.svg" width="36" height="40" alt="" /><span>Argo Workflows</span></a><a class="technology-logo goose-technology" href="https://goose-docs.ai/" aria-label="goose"><img src="/images/logos/goose.png" width="120" height="34" alt="goose" /></a></div></div></section>
 
@@ -84,7 +92,7 @@ onBeforeUnmount(() => cleanup?.())
         <p class="diagram-caption"><span>FIG. 01 — AUTONOMY WITH CHECKPOINTS</span><span>Click any stage to explore. The demo pauses for human review.</span></p>
       </section>
 
-      <section id="principles" class="principles-section shell" aria-labelledby="principles-title"><div class="principles-heading"><p class="eyebrow">03 / THE THINKING</p><h2 id="principles-title">A flock needs<br />a flight plan.</h2><p>AI native development starts with the system around the agent.</p><a class="text-link" href="https://julie.io/blog/architecting-and-herding-coding-agents">Read the thinking <span aria-hidden="true">↗</span></a></div><div class="principles-list"><article><span class="principle-index">01</span><div><h3>Direction before delegation.</h3><p>Make the goal and acceptance criteria explicit. Small, well-defined tasks give an agent a useful place to start.</p></div><span class="principle-glyph" aria-hidden="true">↗</span></article><article><span class="principle-index">02</span><div><h3>Every agent, its own space.</h3><p>Separate identities and isolated workspaces make the boundaries part of the system.</p></div><span class="principle-glyph" aria-hidden="true">⊞</span></article><article><span class="principle-index">03</span><div><h3>Evidence before confidence.</h3><p>Bring back a change that can be inspected, tested, and reviewed. Keep a human accountable for the outcome.</p></div><span class="principle-glyph" aria-hidden="true">✓</span></article></div></section>
+      <PrinciplesSection v-if="landing" :principles="landing.principles" />
 
       <section class="closing-section shell" aria-labelledby="closing-title"><div><p class="eyebrow">STILL EXPLORING. ALWAYS BUILDING.</p><h2 id="closing-title">Come flock around.</h2><p>Follow the experiments, decisions, and work in progress.</p></div><a class="button button-dark" href="https://github.com/flok-ai">Explore Flok on GitHub <span aria-hidden="true">↗</span></a></section>
     </main>
