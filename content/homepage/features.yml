@@ -38,13 +38,16 @@ items:
     solution: Flok runs goose with API-backed models. The design also allows other coding agents, such as Claude Code and Codex, through the Agent Client Protocol (ACP).
   - category: Platform
     title: Extensibility
+    icon: extensibility
     challenge: Each team or client needs a different coding loop, and hard-coded pipelines get rebuilt every time.
     solution: Declarative Argo workflows define each loop in YAML from shared templates.
   - category: Governance
     title: Foundation-backed open source
+    icon: open-source
     challenge: Vendor lock-in and licensing risk.
     solution: Flok builds on projects backed by open-source foundations, including Kubernetes, Argo Workflows and goose.
   - category: FinOps
     title: Cost efficiency
+    icon: cost-efficiency
     challenge: A sub-agent that inherits a flagship model can use it even for tasks a mid-tier model could handle.
     solution: The design calls for choosing a model per task and recording token usage to estimate cost.
