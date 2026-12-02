@@ -1,0 +1,16 @@
+# Nuxt and Vue conventions
+
+## Components and state
+
+- Use PascalCase filenames and kebab-case prop attributes. Use typed `<script setup lang="ts">` for new Vue components and keep the repository's ESLint style.
+- A section owns its markup, local state, and lifecycle. Put section-specific helpers beside the section when they are easier to test or read separately. Put shared helpers in `app/utils/` once they have shared callers.
+- Use `app/components/` for auto-discovered Vue components. A feature with a Vue section and private modules can live together under `app/features/` and be imported explicitly.
+- Use props and events at component boundaries. Use `defineModel()` when the parent and child share a genuine two-way binding. Keep route state and metadata with the page.
+
+## Nuxt Content
+
+- Define editorial data shapes in `content.config.ts`. Query them with `useAsyncData` and `queryCollection` at the level that owns the data. Use a distinct key for each independent query.
+- A section can fetch content used only by that section. A reusable leaf renders the data passed to it. When a record supplies both page metadata and section copy, query it once at page level.
+- Keep visible content and accessible markup in the prerendered HTML. Use template refs and mount hooks for browser-only work. Release observers, listeners, and scheduled work on unmount.
+
+Adapted from Tally Split's [Nuxt and Vue guidance](https://github.com/julie-ng/tally-split-ai/tree/main/.claude/rules).

@@ -3,12 +3,6 @@
     "@stylistic/array-element-newline": {
       "count": 1
     },
-    "@stylistic/brace-style": {
-      "count": 2
-    },
-    "@stylistic/max-statements-per-line": {
-      "count": 1
-    },
     "@stylistic/object-curly-newline": {
       "count": 4
     },
@@ -18,20 +12,17 @@
     "curly": {
       "count": 1
     },
-    "import/newline-after-import": {
-      "count": 1
-    },
     "vue/html-closing-bracket-spacing": {
-      "count": 25
+      "count": 7
     },
     "vue/html-self-closing": {
-      "count": 26
+      "count": 9
     },
     "vue/max-attributes-per-line": {
-      "count": 30
+      "count": 15
     },
     "vue/singleline-html-element-content-newline": {
-      "count": 164
+      "count": 90
     }
   },
   "app/utils/doors.mjs": {
@@ -97,23 +88,6 @@
     },
     "curly": {
       "count": 40
-    }
-  },
-  "app/utils/isolation.mjs": {
-    "@stylistic/arrow-parens": {
-      "count": 2
-    },
-    "@stylistic/brace-style": {
-      "count": 10
-    },
-    "@stylistic/max-statements-per-line": {
-      "count": 4
-    },
-    "@stylistic/space-before-function-paren": {
-      "count": 6
-    },
-    "curly": {
-      "count": 6
     }
   },
   "app/utils/workflow.mjs": {

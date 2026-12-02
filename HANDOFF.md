@@ -6,7 +6,7 @@ The website is a Nuxt 4 and Nuxt Content app in `flok-ai/flok-ai.github.io`. The
 
 - [README.md](./README.md) documents setup, checks, and licensing.
 - [content/index.md](./content/index.md) and [content/homepage/principles.md](./content/homepage/principles.md) drive the Hero and Principles components through typed schemas in [content.config.ts](./content.config.ts). The remaining sections are composed in [app/app.vue](./app/app.vue). Editorial routes and migration from julie.io are deferred.
-- [app/utils/doors.mjs](./app/utils/doors.mjs) owns the arcade timeline and Canvas sprites. [isolation.mjs](./app/utils/isolation.mjs) controls the scroll-based goose hops. [workflow.mjs](./app/utils/workflow.mjs) owns the SDLC demo and human Review checkpoint. The Vue lifecycle mounts and cleans up all three.
+- [app/utils/doors.mjs](./app/utils/doors.mjs) owns the arcade timeline and Canvas sprites. [IsolationSection.vue](./app/features/isolation/IsolationSection.vue) owns the isolation illustration and its scroll animation lifecycle. [workflow.mjs](./app/utils/workflow.mjs) owns the SDLC demo and human Review checkpoint. Each controller is mounted and cleaned up through the Vue lifecycle.
 - [scripts/](./scripts/) contains the workflow and isolation controller checks. Use Nuxt for local and static previews.
 - [CI](./.github/workflows/ci.yml) installs from the npm lockfile, runs ESLint and both controller checks, and generates the Nuxt site using Node 24. [VERIFICATION.md](./VERIFICATION.md) records the checks and historical browser results.
 
