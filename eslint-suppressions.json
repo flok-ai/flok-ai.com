@@ -1,9 +1,21 @@
 {
   "app/app.vue": {
+    "@stylistic/array-element-newline": {
+      "count": 1
+    },
     "@stylistic/brace-style": {
       "count": 2
     },
     "@stylistic/max-statements-per-line": {
+      "count": 1
+    },
+    "@stylistic/object-curly-newline": {
+      "count": 4
+    },
+    "@stylistic/object-property-newline": {
+      "count": 2
+    },
+    "curly": {
       "count": 1
     },
     "import/newline-after-import": {
@@ -23,6 +35,12 @@
     }
   },
   "app/utils/doors.mjs": {
+    "@stylistic/array-bracket-newline": {
+      "count": 2
+    },
+    "@stylistic/array-element-newline": {
+      "count": 19
+    },
     "@stylistic/arrow-parens": {
       "count": 1
     },
@@ -33,7 +51,7 @@
       "count": 39
     },
     "@stylistic/brace-style": {
-      "count": 63
+      "count": 62
     },
     "@stylistic/comma-dangle": {
       "count": 1
@@ -53,8 +71,14 @@
     "@stylistic/no-floating-decimal": {
       "count": 12
     },
+    "@stylistic/object-curly-newline": {
+      "count": 56
+    },
     "@stylistic/object-curly-spacing": {
       "count": 62
+    },
+    "@stylistic/object-property-newline": {
+      "count": 66
     },
     "@stylistic/quotes": {
       "count": 1
@@ -73,6 +97,9 @@
     },
     "@stylistic/space-infix-ops": {
       "count": 411
+    },
+    "curly": {
+      "count": 40
     }
   },
   "app/utils/isolation.mjs": {
@@ -80,16 +107,25 @@
       "count": 2
     },
     "@stylistic/brace-style": {
-      "count": 8
+      "count": 10
     },
     "@stylistic/max-statements-per-line": {
       "count": 4
     },
     "@stylistic/space-before-function-paren": {
       "count": 6
+    },
+    "curly": {
+      "count": 6
     }
   },
   "app/utils/workflow.mjs": {
+    "@stylistic/array-bracket-newline": {
+      "count": 10
+    },
+    "@stylistic/array-element-newline": {
+      "count": 10
+    },
     "@stylistic/arrow-parens": {
       "count": 1
     },
@@ -102,39 +138,17 @@
     "@stylistic/max-statements-per-line": {
       "count": 7
     },
-    "@stylistic/space-before-function-paren": {
-      "count": 3
-    }
-  },
-  "scripts/check-isolation.mjs": {
-    "@stylistic/arrow-parens": {
-      "count": 2
-    },
-    "@stylistic/brace-style": {
-      "count": 15
-    },
-    "@stylistic/comma-spacing": {
-      "count": 4
-    },
-    "@stylistic/max-statements-per-line": {
+    "@stylistic/object-curly-newline": {
       "count": 10
     },
+    "@stylistic/object-property-newline": {
+      "count": 35
+    },
     "@stylistic/space-before-function-paren": {
-      "count": 5
-    }
-  },
-  "scripts/check-workflow.mjs": {
-    "@stylistic/arrow-parens": {
+      "count": 3
+    },
+    "curly": {
       "count": 2
-    },
-    "@stylistic/brace-style": {
-      "count": 23
-    },
-    "@stylistic/max-statements-per-line": {
-      "count": 13
-    },
-    "@stylistic/space-before-function-paren": {
-      "count": 12
     }
   }
 }
