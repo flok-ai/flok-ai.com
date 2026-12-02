@@ -8,6 +8,7 @@ designLink:
 items:
   - category: Infrastructure
     title: Scale
+    icon: scale
     challenge: A laptop runs 4–5 sessions, and subscription-based harnesses in VMs scale per seat, not per task.
     solution: Kubernetes schedules one pod per task on node pools that can grow with demand.
   - category: Infrastructure
@@ -20,10 +21,12 @@ items:
     solution: Each agent task gets a fresh pod with its own workspace for the target repository.
   - category: Security
     title: Least privilege
+    icon: least-privilege
     challenge: Agents run with a developer's long-lived credentials.
     solution: A token broker issues each agent a short-lived GitHub token scoped to its role and one repository.
   - category: Data
     title: State
+    icon: state
     challenge: Retries and intermediate output flood issues and pull requests.
     solution: Flok records runs in PostgreSQL and passes artifacts between steps through object storage. Central tracking of retries and runtime is part of the design.
   - category: Interoperability
