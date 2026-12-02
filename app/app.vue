@@ -73,6 +73,8 @@ useSeoMeta({
 
       <PrinciplesSection v-if="landing" :principles="landing.principles" />
 
+      <PlatformFeaturesSection />
+
       <section class="closing-section shell" aria-labelledby="closing-title">
         <div>
           <p class="eyebrow">
