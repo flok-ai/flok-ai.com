@@ -33,7 +33,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 | [app/assets/main.css](./app/assets/main.css) | Design tokens, layout, and motion |
 | [public/images/](./public/images/) | Artwork, logos, and attribution |
 
-[IDE_START_HERE.md](./IDE_START_HERE.md) is the maintainer quick start. [HANDOFF.md](./HANDOFF.md) records the design and interaction decisions. [VERIFICATION.md](./VERIFICATION.md) records current checks and historical prototype results.
+[HANDOFF.md](./HANDOFF.md) records the design and interaction decisions. [VERIFICATION.md](./VERIFICATION.md) records current checks and historical prototype results.
 
 ## Quality checks
 
