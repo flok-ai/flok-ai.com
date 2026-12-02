@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-The build produces `.output/public/`. The standalone `flok-preview.html`, when available, is a historical design reference.
+The build produces `.output/public/`.
 
 ## Where to make changes
 

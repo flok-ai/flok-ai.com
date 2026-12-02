@@ -1,6 +1,6 @@
 # Flok website handoff
 
-The website is a Nuxt 4 and Nuxt Content app in `flok-ai/flok-ai.github.io`. The current source is the working design and interaction reference. The standalone preview from the desktop prototype is an archival snapshot.
+The website is a Nuxt 4 and Nuxt Content app in `flok-ai/flok-ai.github.io`. The current source is the working design and interaction reference.
 
 ## Current implementation
 

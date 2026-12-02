@@ -1,10 +1,8 @@
 import stylistic from '@stylistic/eslint-plugin';
-import { globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import withNuxt from './.nuxt/eslint.config.mjs';
 
 export default withNuxt(
-  globalIgnores(['preview-dist/', 'flok-preview.html']),
   {
     plugins: {
       '@stylistic': stylistic,
