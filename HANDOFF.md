@@ -6,7 +6,7 @@ The website is a Nuxt 4 and Nuxt Content app in `flok-ai/flok-ai.github.io`. The
 
 - [README.md](./README.md) documents setup, checks, and licensing.
 - [content/index.md](./content/index.md) and [content/homepage/principles.md](./content/homepage/principles.md) drive the Hero and Principles components through typed schemas in [content.config.ts](./content.config.ts). The remaining sections are composed in [app/app.vue](./app/app.vue). Editorial routes and migration from julie.io are deferred.
-- [app/utils/doors.mjs](./app/utils/doors.mjs) owns the arcade timeline and Canvas sprites. [IsolationSection.vue](./app/features/isolation/IsolationSection.vue) owns the isolation illustration and its scroll animation lifecycle. [WorkflowSection.vue](./app/features/workflow/WorkflowSection.vue) owns the SDLC demo, human Review checkpoint, and playback lifecycle.
+- [ArcadeSection.vue](./app/features/arcade/ArcadeSection.vue) owns the arcade playback and controls. Its [timeline](./app/features/arcade/timeline.ts) and [Canvas renderer](./app/features/arcade/room-canvas.ts) live beside it. [IsolationSection.vue](./app/features/isolation/IsolationSection.vue) owns the isolation illustration and its scroll animation lifecycle. [WorkflowSection.vue](./app/features/workflow/WorkflowSection.vue) owns the SDLC demo, human Review checkpoint, and playback lifecycle.
 - [scripts/](./scripts/) contains the workflow and isolation controller checks. Use Nuxt for local and static previews.
 - [CI](./.github/workflows/ci.yml) installs from the npm lockfile, runs ESLint and both controller checks, and generates the Nuxt site using Node 24. [VERIFICATION.md](./VERIFICATION.md) records the checks and historical browser results.
 
@@ -23,7 +23,7 @@ The Nuxt build targets the site root at `https://flok-ai.github.io/` and emits `
 - “Built on” strip: Kubernetes, Argo Workflows and goose logos.
 - Keep the original three-agent isolation illustration as WIP, in addition to the arcade scene. Planner purple, coder teal, proposed reviewer pink. Do not silently remove it.
 - Keep the SDLC workflow, principles and existing links. This is a landing page, not a complete content migration.
-- The accepted newer goose design is the native Canvas sprite in doors.mjs: small head, long slender upright neck, compact trailing body, orange beak/feet, pale narrow underside. Prefer it for the arcade scene over the older duck-like sprite. The header and raster hero/isolation artwork are separate assets and have not all been replaced with this silhouette.
+- The accepted newer goose design is the native Canvas sprite in room-canvas.ts: small head, long slender upright neck, compact trailing body, orange beak/feet, pale narrow underside. Prefer it for the arcade scene over the older duck-like sprite. The header and raster hero/isolation artwork are separate assets and have not all been replaced with this silhouette.
 
 ## Arcade scene: current accepted behavior
 

@@ -28,9 +28,8 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 | [content/homepage/principles.md](./content/homepage/principles.md) | Principles heading, introduction, and cards |
 | [content.config.ts](./content.config.ts) | Nuxt Content collection schemas |
 | [app/components/](./app/components/) | Hero and Principles presentation |
-| [app/app.vue](./app/app.vue) | Page layout, content queries, and controller lifecycle |
-| [app/features/](./app/features/) | Isolation and SDLC workflow sections and their animation lifecycles |
-| [app/utils/](./app/utils/) | Arcade animation controller |
+| [app/app.vue](./app/app.vue) | Page layout and content queries |
+| [app/features/](./app/features/) | Isolation, Arcade, and SDLC workflow sections and their animation lifecycles |
 | [app/assets/main.css](./app/assets/main.css) | Design tokens, layout, and motion |
 | [public/images/](./public/images/) | Artwork, logos, and attribution |
 
@@ -45,7 +44,7 @@ npm run check:isolation
 npm run build
 ```
 
-[CI](./.github/workflows/ci.yml) runs these checks with Node 24 on every push and on pull requests targeting `main`. ESLint requires statement semicolons. The legacy Arcade controller carries a temporary file-level exemption. With Qlty installed, run `qlty check --all` for workflow validation and `qlty smells --all` for maintainability findings.
+[CI](./.github/workflows/ci.yml) runs these checks with Node 24 on every push and on pull requests targeting `main`. ESLint requires statement semicolons. With Qlty installed, run `qlty check --all` for workflow validation and `qlty smells --all` for maintainability findings.
 
 ## Deployment
 

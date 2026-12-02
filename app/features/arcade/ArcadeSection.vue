@@ -1,0 +1,225 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
+import { createRoomCanvas } from './room-canvas';
+import { doorFrame, duration, narration, stills } from './timeline';
+import type { ArcadeFrame } from './timeline';
+
+const scene = useTemplateRef<HTMLElement>('scene');
+const canvas = useTemplateRef<HTMLCanvasElement>('canvas');
+const paused = ref(false);
+const reducedMotion = ref(false);
+const finished = ref(false);
+const phase = ref<number>();
+const role = ref<ArcadeFrame['role']>();
+const playText = computed(() => {
+  if (finished.value) {
+    return '▶ Play again';
+  }
+  return paused.value ? '▶ Play' : 'Ⅱ Pause';
+});
+const playLabel = computed(() => {
+  if (phase.value === undefined) {
+    return 'Pause door animation';
+  }
+  return paused.value ? 'Play room animation' : 'Pause room animation';
+});
+const status = computed(() => phase.value === undefined ? '01 / Collect a role-scoped token.' : narration[phase.value]);
+
+let renderer: ReturnType<typeof createRoomCanvas>;
+let intersection: IntersectionObserver | undefined;
+let sizes: ResizeObserver | undefined;
+let media: MediaQueryList | undefined;
+let visible = false;
+let elapsed = 0;
+let frameId: number | undefined;
+let lastTime: number | undefined;
+
+function draw () {
+  const frame = doorFrame(elapsed);
+  renderer?.draw(frame);
+  phase.value = frame.phase;
+  role.value = frame.role;
+  finished.value = elapsed >= duration;
+}
+
+function resize () {
+  renderer?.resize(window.devicePixelRatio);
+  draw();
+}
+
+function canAnimate () {
+  return renderer && visible && !paused.value && !reducedMotion.value && !document.hidden && elapsed < duration;
+}
+
+function stopFrame () {
+  if (frameId !== undefined) {
+    cancelAnimationFrame(frameId);
+    frameId = undefined;
+  }
+  lastTime = undefined;
+}
+
+function schedule () {
+  if (frameId === undefined && canAnimate()) {
+    frameId = requestAnimationFrame(tick);
+  }
+}
+
+function tick (now: number) {
+  frameId = undefined;
+  if (!canAnimate()) {
+    lastTime = undefined;
+    return;
+  }
+  if (lastTime !== undefined) {
+    // Limit catch-up to avoid jumping ahead after a slow frame.
+    elapsed = Math.min(duration, elapsed + Math.min(now - lastTime, 100) / 1000);
+  }
+  lastTime = now;
+  if (elapsed >= duration) {
+    paused.value = true;
+  }
+  draw();
+  schedule();
+}
+
+function reschedule () {
+  stopFrame();
+  schedule();
+}
+
+function updatePlayback () {
+  stopFrame();
+  draw();
+  schedule();
+}
+
+function toggle () {
+  if (!renderer || reducedMotion.value) {
+    return;
+  }
+  if (finished.value) {
+    elapsed = 0;
+  }
+  paused.value = !paused.value;
+  updatePlayback();
+}
+
+function replay () {
+  if (renderer) {
+    elapsed = 0;
+    paused.value = reducedMotion.value;
+    updatePlayback();
+  }
+}
+
+function nextScene () {
+  if (renderer) {
+    paused.value = true;
+    elapsed = stills.find(time => time > elapsed + 0.01) ?? 0;
+    updatePlayback();
+  }
+}
+
+function onMotionChange () {
+  reducedMotion.value = media?.matches ?? false;
+  if (reducedMotion.value) {
+    paused.value = true;
+  }
+  updatePlayback();
+}
+
+onMounted(() => {
+  if (!scene.value || !canvas.value) {
+    return;
+  }
+  renderer = createRoomCanvas(canvas.value);
+  if (!renderer) {
+    return;
+  }
+
+  media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  reducedMotion.value = media.matches;
+  paused.value = reducedMotion.value;
+  media.addEventListener('change', onMotionChange);
+  document.addEventListener('visibilitychange', reschedule);
+
+  intersection = new IntersectionObserver(([entry]) => {
+    visible = entry?.isIntersecting ?? false;
+    reschedule();
+  }, { threshold: 0.2 });
+  sizes = new ResizeObserver(resize);
+  intersection.observe(scene.value);
+  sizes.observe(canvas.value);
+  resize();
+});
+
+onBeforeUnmount(() => {
+  stopFrame();
+  intersection?.disconnect();
+  sizes?.disconnect();
+  media?.removeEventListener('change', onMotionChange);
+  document.removeEventListener('visibilitychange', reschedule);
+  renderer = undefined;
+});
+</script>
+
+<template>
+  <section id="doors" class="doors-section shell" aria-labelledby="doors-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">
+          ANOTHER WAY TO SEE IT / EXPERIMENT 02
+        </p><h2 id="doors-title">
+          Same doors.<br><span>Different roles.</span>
+        </h2>
+      </div><p class="section-intro">
+        A key opens only the doors its role allows. The planner can read code. The coder can read, push, and write pull requests. Each collects its own key, scoped to its role and repository.
+      </p>
+    </div>
+    <div
+      ref="scene"
+      class="doors-experiment"
+      data-doors
+      :data-door-phase="phase"
+      :data-agent-role="role"
+    >
+      <div class="doors-map-viewport" tabindex="0" aria-label="Arcade room map. Scroll horizontally on small screens.">
+        <canvas
+          ref="canvas"
+          class="doors-canvas"
+          data-doors-canvas
+          role="img"
+          aria-labelledby="doors-title doors-description"
+        >Two geese exchange Kubernetes identities for separate keys and work across connected platform and GitHub rooms.</canvas>
+      </div>
+      <p id="doors-description" class="visually-hidden">
+        Purple planner and teal coder geese receive Kubernetes identities from a ceiling pipe and insert them into the Credential Exchange. The role display flashes in the agent’s color, then a separate pipe drops a matching repository-scoped key. They walk through connected Flok Platform and GitHub rooms. The planner may read repo-a but is bounced from writing code. The coder may read and write code and write pull requests in repo-a; its key is rejected at repo-b. The planner returns without a key, claims “I’m a coder,” and hears “K8s says: planner.” It exits through the bottom of the connecting corridor without new credentials. This illustrates authorization, not a live GitHub connection. Use Pause or Next scene to explore still frames.
+      </p>
+      <div class="doors-controls">
+        <p
+          class="visually-hidden"
+          data-door-status
+          role="status"
+          aria-live="polite"
+        >
+          {{ status }}
+        </p><div>
+          <button
+            type="button"
+            data-door-play
+            :aria-label="playLabel"
+            :disabled="reducedMotion"
+            @click="toggle"
+          >
+            {{ playText }}
+          </button><button type="button" data-door-next @click="nextScene">
+            Next scene →
+          </button><button type="button" data-door-replay @click="replay">
+            ↺ Replay
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
