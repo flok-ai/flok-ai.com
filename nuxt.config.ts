@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import { workflowSchema } from './app/features/workflow/content-schema';
 
 export default defineNuxtConfig({
@@ -15,13 +16,14 @@ export default defineNuxtConfig({
       ],
     },
   },
-  css: ['~/assets/main.css'],
+  css: ['~/assets/main.css', '~/assets/tailwind.css'],
   content: { experimental: { sqliteConnector: 'native' } },
   compatibilityDate: '2026-11-24',
   nitro: {
     preset: 'static',
     prerender: { routes: ['/'] },
   },
+  vite: { plugins: [tailwindcss()] },
   hooks: {
     'content:file:afterParse' ({ collection, content }) {
       if (collection.name === 'workflow') {

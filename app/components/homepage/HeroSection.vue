@@ -17,14 +17,20 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
         {{ hero.description[0] }}<br class="desktop-break"> {{ hero.description[1] }}<br class="desktop-break"> {{ hero.description[2] }}
       </p>
       <div class="hero-actions">
-        <a class="button button-dark" :href="hero.workflowLink.href">{{ hero.workflowLink.label }} <span aria-hidden="true">↓</span></a>
-        <NuxtLink
-          class="button button-outline"
-          :to="hero.githubLink.href"
-          target="_blank"
+        <UiButton as-child size="hero">
+          <a :href="hero.workflowLink.href">
+            {{ hero.workflowLink.label }} <span class="inline-flex size-5 shrink-0 items-center justify-center text-lg leading-none font-normal" aria-hidden="true">↓</span>
+          </a>
+        </UiButton>
+        <UiButton
+          as-child
+          variant="outline"
+          size="hero"
         >
-          {{ hero.githubLink.label }} <span aria-hidden="true">↗</span>
-        </NuxtLink>
+          <NuxtLink :to="hero.githubLink.href" target="_blank">
+            {{ hero.githubLink.label }} <span class="inline-flex size-5 shrink-0 items-center justify-center text-lg leading-none font-normal" aria-hidden="true">↗</span>
+          </NuxtLink>
+        </UiButton>
       </div>
     </div>
     <div class="hero-art" :aria-label="hero.artwork.description" role="img">
@@ -47,9 +53,7 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
 </template>
 
 <style scoped>
-.button-outline:hover {
-  border-color: var(--teal);
-  background: transparent;
-  color: var(--teal);
+.hero-actions {
+  flex-wrap: wrap;
 }
 </style>
