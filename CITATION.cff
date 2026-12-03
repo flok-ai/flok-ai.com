@@ -8,7 +8,7 @@ type: software
 authors:
   - given-names: Julie
     family-names: Ng
-repository-code: "https://github.com/flok-ai/flok-ai.github.io"
+repository-code: "https://github.com/flok-ai/flok-ai.com"
 url: "https://flok-ai.github.io"
 keywords:
   - ai-agents

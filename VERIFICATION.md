@@ -2,7 +2,7 @@
 
 ## Current Nuxt baseline
 
-On 2 December 2026, GitHub Actions passed a clean npm install, ESLint, the workflow and isolation controller checks, and the Nuxt static build. Local checks also confirmed that `npm run preview` serves the generated homepage and that the Nuxt CLI can load Content through the `better-sqlite3` fallback. [CI run](https://github.com/flok-ai/flok-ai.github.io/actions/runs/46820017271)
+On 2 December 2026, GitHub Actions passed a clean npm install, ESLint, the workflow and isolation controller checks, and the Nuxt static build. Local checks also confirmed that `npm run preview` serves the generated homepage and that the Nuxt CLI can load Content through the `better-sqlite3` fallback. [CI run](https://github.com/flok-ai/flok-ai.com/actions/runs/46820017271)
 
 Chromium checks on the Nuxt static build covered Arcade hydration, playback controls, keyboard access, reduced motion, and Canvas resizing at 1440 × 900 and 390 × 844. The mobile check exercised horizontal scrolling in the map. Tab visibility was simulated in the hydrated page. Nuxt deployment is pending.
 
