@@ -26,8 +26,8 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="site-wrap">
-    <a class="skip-link" href="#main">Skip to content</a>
+  <div>
+    <a class="absolute -top-[90px] left-5 z-10 bg-foreground p-4 text-white focus:top-3" href="#main">Skip to content</a>
     <SiteHeader />
 
     <main id="main">

@@ -16,7 +16,7 @@ if (error.value) {
 </script>
 
 <template>
-  <section id="workflow" class="workflow-section shell" aria-labelledby="workflow-title">
+  <section id="workflow" class="workflow-section page-shell" aria-labelledby="workflow-title">
     <div class="section-heading">
       <div>
         <p class="eyebrow">

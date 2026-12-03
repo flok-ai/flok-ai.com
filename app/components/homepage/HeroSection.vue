@@ -5,7 +5,7 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
 </script>
 
 <template>
-  <section class="hero shell" aria-labelledby="hero-title">
+  <section class="hero page-shell" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">
         <span class="square-dot" /> {{ hero.eyebrow }}

@@ -19,7 +19,7 @@ if (error.value) {
   <section
     v-if="features"
     id="features"
-    class="shell grid grid-cols-1 gap-6 md:gap-8"
+    class="page-shell grid grid-cols-1 gap-6 md:gap-8"
     aria-labelledby="features-title"
   >
     <div class="features-heading">

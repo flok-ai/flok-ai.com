@@ -1,10 +1,8 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" source(none);
 
-@source "../components/ui/UiButton.vue";
-@source "../components/ui/UiDiagramDialog.vue";
 @source "../app.vue";
-@source "../components/homepage";
+@source "../components";
 
 @theme inline {
   --color-background: var(--paper);
@@ -13,4 +11,27 @@
   --color-primary-foreground: var(--paper);
   --color-button-outline: var(--ink);
   --color-accent: var(--teal);
+  --color-accent-soft: var(--mint);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--line);
+  --color-focus: var(--orange);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+}
+
+@utility page-shell {
+  width: min(78rem, calc(100% - 7rem));
+  margin-inline: auto;
+
+  @media (width <= 1100px) {
+    width: calc(100% - 4rem);
+  }
+
+  @media (width <= 760px) {
+    width: calc(100% - 2.5rem);
+  }
+
+  @media (width <= 370px) {
+    width: calc(100% - 1.75rem);
+  }
 }

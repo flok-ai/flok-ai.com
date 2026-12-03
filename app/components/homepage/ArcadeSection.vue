@@ -165,7 +165,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="doors" class="doors-section shell" aria-labelledby="doors-title">
+  <section id="doors" class="doors-section page-shell" aria-labelledby="doors-title">
     <div class="mb-6 md:mb-8">
       <p class="eyebrow">
         JUST-IN-TIME ACCESS

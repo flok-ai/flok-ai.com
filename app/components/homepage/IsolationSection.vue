@@ -14,7 +14,7 @@ onBeforeUnmount(() => stopAnimation?.());
 </script>
 
 <template>
-  <section id="isolation" class="isolation-section shell" aria-labelledby="isolation-title">
+  <section id="isolation" class="isolation-section page-shell" aria-labelledby="isolation-title">
     <div class="section-heading isolation-heading">
       <div>
         <p class="eyebrow">
