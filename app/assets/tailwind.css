@@ -14,6 +14,8 @@
   --color-accent-soft: var(--mint);
   --color-muted-foreground: var(--muted);
   --color-border: var(--line);
+  --color-card: #faf9fd;
+  --color-card-foreground: var(--ink);
   --color-focus: var(--orange);
   --font-sans: var(--sans);
   --font-mono: var(--mono);
@@ -34,4 +36,20 @@
   @media (width <= 370px) {
     width: calc(100% - 1.75rem);
   }
+}
+
+@utility section-title {
+  @apply m-0 text-[47px] leading-[1.08] font-medium tracking-[-2px] max-[761px]:text-[37px] max-[761px]:tracking-[-1.5px];
+}
+
+@utility section-copy {
+  @apply text-[15px] leading-[1.7] text-muted-foreground;
+}
+
+@utility eyebrow {
+  @apply mt-0 mr-0 mb-7 ml-0 flex items-center gap-2.5 font-mono text-[11px] leading-normal font-semibold tracking-[1.65px] max-[761px]:mb-[23px] max-[761px]:text-[9px] max-[761px]:tracking-[1.2px];
+}
+
+@utility square-dot {
+  @apply inline-block size-[7px] shrink-0 bg-accent;
 }

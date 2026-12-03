@@ -33,7 +33,7 @@ defineProps<{
             <DialogTitle class="m-0 text-lg font-semibold tracking-normal">
               {{ title }}
             </DialogTitle>
-            <DialogDescription class="mt-2 mb-0 text-sm leading-relaxed text-[var(--muted)]">
+            <DialogDescription class="mt-2 mb-0 text-sm leading-relaxed text-muted-foreground">
               {{ description }}
             </DialogDescription>
           </div>
@@ -45,7 +45,7 @@ defineProps<{
         </div>
 
         <div
-          class="min-h-0 overflow-auto border border-solid border-[var(--line)] bg-white p-3"
+          class="min-h-0 overflow-auto border border-solid border-border bg-white p-3"
           :class="{ 'sm:flex-1 sm:overflow-hidden': fitOnDesktop }"
           tabindex="0"
           role="region"

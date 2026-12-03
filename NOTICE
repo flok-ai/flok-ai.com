@@ -35,3 +35,6 @@ The Dialog component is adapted from shadcn-vue by unovue
 The role-permissions and token-request diagrams are from flok’s GitHub token
 broker by Julie Ng (https://github.com/flok-ai/github-broker), licensed under
 AGPL-3.0-only. The sequence diagram is rendered from its Mermaid source.
+
+The Card component is adapted from shadcn-vue by unovue
+(https://www.shadcn-vue.com/docs/components/card), under the MIT license.

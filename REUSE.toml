@@ -39,7 +39,7 @@ SPDX-FileCopyrightText = "2026 Julie Ng"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
 [[annotations]]
-path = ["app/components/ui/UiButton.vue", "app/components/ui/UiDiagramDialog.vue"]
+path = ["app/components/ui/UiButton.vue", "app/components/ui/UiCard.vue", "app/components/ui/UiDiagramDialog.vue"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2023 unovue", "2026 Julie Ng"]
 SPDX-License-Identifier = "MIT"
