@@ -1,5 +1,5 @@
 <template>
-  <section class="built-on-strip" aria-label="Built on open source technologies">
+  <section class="built-on-technologies" aria-label="Built on open source technologies">
     <div class="shell built-on-inner">
       <span class="built-on-label">Built on</span><div class="technology-logos">
         <a class="technology-logo" href="https://kubernetes.io/" aria-label="Kubernetes"><img

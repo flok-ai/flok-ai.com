@@ -10,7 +10,7 @@
 @media(max-width:760px){.art-label-top{right:-5px;top:65px}.art-label-bottom{left:-6px;bottom:50px}}
 @media(max-width:370px){.art-label{font-size:7px}}
 
-.built-on-strip{border-block:1px solid var(--line);background:#ecebf2}.built-on-inner{display:flex;align-items:center;justify-content:center;gap:58px;min-height:98px;padding-block:20px}.built-on-label{font-size:13px;color:var(--muted);white-space:nowrap}.technology-logos{display:flex;align-items:center;gap:60px}.technology-logo{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:500;letter-spacing:-.4px}.technology-logo img{object-fit:contain;flex-shrink:0}.technology-logo:hover{color:var(--teal)}.goose-technology img{width:120px;height:34px}
+.built-on-technologies{border-block:1px solid var(--line);background:#ecebf2}.built-on-inner{display:flex;align-items:center;justify-content:center;gap:58px;min-height:98px;padding-block:20px}.built-on-label{font-size:13px;color:var(--muted);white-space:nowrap}.technology-logos{display:flex;align-items:center;gap:60px}.technology-logo{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:500;letter-spacing:-.4px}.technology-logo img{object-fit:contain;flex-shrink:0}.technology-logo:hover{color:var(--teal)}.goose-technology img{width:120px;height:34px}
 @media(max-width:760px){.built-on-inner{gap:22px;flex-direction:column;padding-block:22px}.technology-logos{gap:28px;justify-content:center;flex-wrap:wrap}.technology-logo{font-size:15px;gap:7px}.technology-logo img{width:28px;height:32px}.goose-technology img{width:98px;height:30px}}
 @media(max-width:370px){.technology-logos{gap:18px}.technology-logo{font-size:12px}.technology-logo img{width:24px;height:28px}.goose-technology img{width:80px;height:25px}}
 
