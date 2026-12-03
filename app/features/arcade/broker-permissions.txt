@@ -1,0 +1,25 @@
+                           Kubernetes API server
+                     signs ServiceAccount tokens
+                  │                                     │
+                  │ projected token                     │ projected token
+                  │ system:serviceaccount:              │ system:serviceaccount:
+                  │   agents:planner                    │   agents:coder
+                  │ aud: token-broker                   │ aud: token-broker
+                  ▼                                     ▼
+┌─ namespace: agents ───────────────────────────────────────────────────┐
+│ ┌─ pod: planner-… ───────────────┐   ┌─ pod: coder-… ───────────────┐ │
+│ │ serviceAccountName: planner    │   │ serviceAccountName: coder    │ │
+│ │ flok-ai.com/repo: owner/repo   │   │ flok-ai.com/repo: owner/repo │ │
+│ └───────────────┬────────────────┘   └────────────────┬─────────────┘ │
+└─────────────────┼─────────────────────────────────────┼───────────────┘
+                  │ Bearer <planner token>              │ Bearer <coder token>
+                  ▼                                     ▼
+┌─ github-broker ───────────────────────────────────────────────────────┐
+│        role from the ServiceAccount, never from the request           │
+└─────────────────┬─────────────────────────────────────┬───────────────┘
+                  ▼                                     ▼
+        GitHub token: read                    GitHub token: write
+        contents:read                         contents:write
+        issues:read                           pull_requests:write
+        owner/repo only                       issues:read
+                                              owner/repo only

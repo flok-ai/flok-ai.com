@@ -2,6 +2,7 @@
 @import "tailwindcss/utilities.css" source(none);
 
 @source "../components/ui/UiButton.vue";
+@source "../components/ui/UiDiagramDialog.vue";
 @source "../app.vue";
 @source "../components/homepage";
 

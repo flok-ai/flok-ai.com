@@ -1,0 +1,35 @@
+---
+config:
+  theme: base
+  htmlLabels: false
+  themeVariables:
+    fontFamily: Helvetica, Arial, sans-serif
+    primaryColor: '#f4f3f8'
+    primaryTextColor: '#202722'
+    primaryBorderColor: '#666570'
+    lineColor: '#202722'
+    signalColor: '#006d62'
+    noteBkgColor: '#eaf7f1'
+    noteBorderColor: '#006d62'
+  sequence:
+    useMaxWidth: false
+    mirrorActors: false
+    actorMargin: 105
+    wrap: true
+---
+sequenceDiagram
+    accTitle: GitHub token request sequence
+    accDescr: The broker verifies the planner pod against Kubernetes and requests a GitHub installation token scoped to the assigned repository and role.
+    participant Pod as planner pod
+    participant Broker as github-broker
+    participant K8s as Kubernetes API
+    participant GH as GitHub API
+    Pod->>Broker: POST /v1/github-token (bearer token, no body)
+    Broker->>K8s: TokenReview
+    K8s-->>Broker: agents/planner, pod name and UID
+    Broker->>K8s: GET pod
+    K8s-->>Broker: UID, ServiceAccount, repo annotation
+    Note over Broker,K8s: UID and ServiceAccount match?<br/>Repo allowlisted?<br/>planner → contents read, issues read
+    Broker->>GH: Installation token for one repo with role permissions
+    GH-->>Broker: token, expiry
+    Broker-->>Pod: 200 { token, expiresAt }

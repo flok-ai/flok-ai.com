@@ -221,5 +221,6 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
+    <HomepageArcadeDiagrams />
   </section>
 </template>

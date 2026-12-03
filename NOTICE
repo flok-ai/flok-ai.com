@@ -29,3 +29,9 @@ public/images/agents/PROMPTS.md, and public/images/logos/SOURCES.md.
 The Button component is adapted from shadcn-vue by unovue
 (https://www.shadcn-vue.com/docs/components/button), under the MIT license.
 See LICENSES/MIT.txt.
+
+The Dialog component is adapted from shadcn-vue by unovue
+(https://www.shadcn-vue.com/docs/components/dialog), under the MIT license.
+The role-permissions and token-request diagrams are from flok’s GitHub token
+broker by Julie Ng (https://github.com/flok-ai/github-broker), licensed under
+AGPL-3.0-only. The sequence diagram is rendered from its Mermaid source.

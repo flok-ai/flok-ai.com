@@ -33,12 +33,13 @@ path = [
   "package-lock.json",
   "package.json",
   "scripts/**",
+  "public/images/diagrams/broker-token-sequence.svg",
 ]
 SPDX-FileCopyrightText = "2026 Julie Ng"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
 [[annotations]]
-path = "app/components/ui/UiButton.vue"
+path = ["app/components/ui/UiButton.vue", "app/components/ui/UiDiagramDialog.vue"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2023 unovue", "2026 Julie Ng"]
 SPDX-License-Identifier = "MIT"
