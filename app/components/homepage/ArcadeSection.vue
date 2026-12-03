@@ -169,12 +169,12 @@ onBeforeUnmount(() => {
     <div class="section-heading">
       <div>
         <p class="eyebrow">
-          ARCADE DEMO
+          JUST-IN-TIME ACCESS
         </p><h2 id="doors-title">
-          Same doors.<br><span>Different roles.</span>
+          Same repositories.<br><span>Different permissions.</span>
         </h2>
       </div><p class="section-intro">
-        A key opens only the doors its role allows. The planner can read code. The coder can read, push, and write pull requests. Each collects its own key, scoped to its role and repository.
+        Each agent gets a short-lived GitHub token when its task starts, scoped to its role and one repository. The planner can read code. The coder can also push changes and open pull requests.
       </p>
     </div>
     <div
