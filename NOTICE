@@ -15,5 +15,13 @@ See LICENSES/AGPL-3.0-only.txt and REUSE.toml for file-level coverage.
 
 Based on flok by Julie Ng (https://github.com/flok-ai/flok).
 
+The high-level architecture diagram is adapted from "flok" by Julie Ng
+(https://github.com/flok-ai/flok/blob/main/images/architecture.svg),
+CC BY-SA 4.0. The diagram retains the published julie.io geometry and colors.
+The local copy removes external font loading and identifies the target design
+in its accessible description. Embedded Azure service icons are from
+Microsoft (https://learn.microsoft.com/en-us/azure/architecture/icons/)
+and retain their separate terms of use.
+
 For bundled artwork and project marks, see public/images/ATTRIBUTION.txt,
 public/images/agents/PROMPTS.md, and public/images/logos/SOURCES.md.

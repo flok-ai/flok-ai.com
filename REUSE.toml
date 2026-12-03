@@ -13,6 +13,7 @@ path = [
   "README.md",
   "VERIFICATION.md",
   "content/**",
+  "public/images/diagrams/architecture.svg",
   "public/images/agents/PROMPTS.md",
   "public/images/logos/SOURCES.md",
 ]

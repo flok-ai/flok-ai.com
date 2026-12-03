@@ -35,6 +35,24 @@ export default defineContentConfig({
       source: 'homepage/workflow.yml',
       schema: workflowSchema,
     }),
+    architecture: defineCollection({
+      type: 'data',
+      source: 'homepage/architecture.yml',
+      schema: z.object({
+        heading: z.string(),
+        introduction: z.string(),
+        currentStatus: z.string(),
+        diagram: z.object({
+          description: z.string(),
+          linkLabel: z.string(),
+        }),
+        sequence: z.object({
+          heading: z.string(),
+          steps: z.array(z.string()).length(7),
+        }),
+        designLink: link,
+      }),
+    }),
     platformFeatures: defineCollection({
       type: 'data',
       source: 'homepage/features.yml',

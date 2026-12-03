@@ -71,6 +71,8 @@ useSeoMeta({
 
       <WorkflowSection />
 
+      <ArchitectureSection />
+
       <PrinciplesSection v-if="landing" :principles="landing.principles" />
 
       <PlatformFeaturesSection />
