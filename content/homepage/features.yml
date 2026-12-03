@@ -1,7 +1,7 @@
 # Adapted from Julie Ng's AI-native SDLC platform requirements:
 # https://julie.io/ai-native-sdlc#requirements
-heading: Features of an AI-native SDLC Platform
-introduction: The requirements that shape Flok's platform, from running each task in its own pod to choosing a model for each step.
+heading: Platform Features
+introduction: Aiming for 10× productivity means letting agents run unattended. To constrain unintentional side effects, Flok puts security first, with boundaries on what agents can touch and checks on what they produce. Isolation lets us give agents the permissions and freedom to tackle hard problems.
 designLink:
   label: Read the platform requirements
   href: https://github.com/flok-ai/flok/blob/main/architecture/03-requirements.md

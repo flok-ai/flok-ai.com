@@ -35,6 +35,8 @@ useSeoMeta({
 
       <HomepageBuiltOnTechnologies />
 
+      <HomepagePlatformFeaturesSection />
+
       <HomepageIsolationSection />
 
       <HomepageArcadeSection />
@@ -44,8 +46,6 @@ useSeoMeta({
       <HomepageArchitectureSection />
 
       <HomepagePrinciplesSection v-if="landing" :principles="landing.principles" />
-
-      <HomepagePlatformFeaturesSection />
 
       <HomepageProjectInvitation />
     </main>

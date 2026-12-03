@@ -22,11 +22,11 @@ if (error.value) {
     class="features-section shell"
     aria-labelledby="features-title"
   >
-    <div class="section-heading">
+    <div class="features-heading">
       <h2 id="features-title">
         {{ features.heading }}
       </h2>
-      <p class="section-intro">
+      <p>
         {{ features.introduction }}
       </p>
     </div>
@@ -58,7 +58,19 @@ if (error.value) {
 
 <style scoped>
 .features-section {
-  padding-bottom: 90px;
+  padding-block: 38px 90px;
+}
+
+.features-heading {
+  margin-bottom: 38px;
+}
+
+.features-heading p {
+  max-width: 65ch;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 .feature-cards {
@@ -117,10 +129,17 @@ if (error.value) {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .features-section {
-    padding-bottom: 55px;
+    padding-block: 28px 55px;
   }
+
+  .features-heading {
+    margin-bottom: 26px;
+  }
+}
+
+@media (max-width: 560px) {
 
   .feature-cards {
     grid-template-columns: 1fr;
