@@ -18,7 +18,13 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
       </p>
       <div class="hero-actions">
         <a class="button button-dark" :href="hero.workflowLink.href">{{ hero.workflowLink.label }} <span aria-hidden="true">↓</span></a>
-        <a class="text-link" :href="hero.githubLink.href">{{ hero.githubLink.label }} <span aria-hidden="true">↗</span></a>
+        <NuxtLink
+          class="button button-outline"
+          :to="hero.githubLink.href"
+          target="_blank"
+        >
+          {{ hero.githubLink.label }} <span aria-hidden="true">↗</span>
+        </NuxtLink>
       </div>
     </div>
     <div class="hero-art" :aria-label="hero.artwork.description" role="img">
@@ -39,3 +45,11 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
     </div>
   </section>
 </template>
+
+<style scoped>
+.button-outline:hover {
+  border-color: var(--teal);
+  background: transparent;
+  color: var(--teal);
+}
+</style>
