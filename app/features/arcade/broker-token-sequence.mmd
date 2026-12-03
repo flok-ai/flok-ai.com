@@ -1,6 +1,7 @@
 ---
 config:
   theme: base
+  fontFamily: Helvetica, Arial, sans-serif
   htmlLabels: false
   themeVariables:
     fontFamily: Helvetica, Arial, sans-serif
@@ -13,7 +14,7 @@ config:
     noteBorderColor: '#006d62'
   sequence:
     useMaxWidth: false
-    mirrorActors: false
+    mirrorActors: true
     actorMargin: 105
     wrap: true
 ---
@@ -24,7 +25,7 @@ sequenceDiagram
     participant Broker as github-broker
     participant K8s as Kubernetes API
     participant GH as GitHub API
-    Pod->>Broker: POST /v1/github-token (bearer token, no body)
+    Pod->>Broker: POST /v1/github-token<br/>(bearer token, no body)
     Broker->>K8s: TokenReview
     K8s-->>Broker: agents/planner, pod name and UID
     Broker->>K8s: GET pod
