@@ -19,7 +19,7 @@ if (error.value) {
   <section
     v-if="features"
     id="features"
-    class="features-section shell"
+    class="shell grid grid-cols-1 gap-6 md:gap-8"
     aria-labelledby="features-title"
   >
     <div class="features-heading">
@@ -31,7 +31,7 @@ if (error.value) {
       </p>
     </div>
 
-    <ul class="feature-cards" role="list">
+    <ul class="feature-cards m-0 grid list-none gap-3 p-0 min-[561px]:grid-cols-2 min-[561px]:gap-5 min-[901px]:grid-cols-3" role="list">
       <li v-for="feature in features.items" :key="feature.title">
         <p class="feature-category">
           {{ feature.category }}
@@ -50,36 +50,26 @@ if (error.value) {
       </li>
     </ul>
 
-    <a class="text-link features-link" :href="features.designLink.href">
-      {{ features.designLink.label }} <span aria-hidden="true">↗</span>
-    </a>
+    <UiButton
+      as-child
+      variant="outline"
+      size="action"
+      class="justify-self-start"
+    >
+      <NuxtLink :to="features.designLink.href" target="_blank">
+        {{ features.designLink.label }} <span aria-hidden="true">↗</span>
+      </NuxtLink>
+    </UiButton>
   </section>
 </template>
 
 <style scoped>
-.features-section {
-  padding-block: 38px 90px;
-}
-
-.features-heading {
-  margin-bottom: 38px;
-}
-
 .features-heading p {
   max-width: 65ch;
   margin: 12px 0 0;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.7;
-}
-
-.feature-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
 }
 
 .feature-cards li {
@@ -117,33 +107,5 @@ if (error.value) {
 .feature-cards dd {
   margin: 2px 0 0;
   color: var(--muted);
-}
-
-.features-link {
-  margin-top: 24px;
-}
-
-@media (max-width: 900px) {
-  .feature-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  .features-section {
-    padding-block: 28px 55px;
-  }
-
-  .features-heading {
-    margin-bottom: 26px;
-  }
-}
-
-@media (max-width: 560px) {
-
-  .feature-cards {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
 }
 </style>

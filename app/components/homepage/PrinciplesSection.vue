@@ -5,7 +5,7 @@ defineProps<{ principles: Collections['principles'] }>();
 </script>
 
 <template>
-  <section id="principles" class="principles-section shell" aria-labelledby="principles-title">
+  <section id="principles" class="principles-section shell grid grid-cols-1 gap-8 min-[761px]:grid-cols-[1fr_1.3fr] min-[761px]:gap-15 min-[1101px]:gap-24" aria-labelledby="principles-title">
     <div class="principles-heading">
       <p class="eyebrow">
         {{ principles.eyebrow }}
@@ -14,7 +14,16 @@ defineProps<{ principles: Collections['principles'] }>();
         {{ principles.heading[0] }}<br>{{ principles.heading[1] }}
       </h2>
       <p>{{ principles.introduction }}</p>
-      <a class="text-link" :href="principles.articleLink.href">{{ principles.articleLink.label }} <span aria-hidden="true">↗</span></a>
+      <UiButton
+        as-child
+        variant="outline"
+        size="action"
+        class="mt-2"
+      >
+        <NuxtLink :to="principles.articleLink.href" target="_blank">
+          {{ principles.articleLink.label }} <span aria-hidden="true">↗</span>
+        </NuxtLink>
+      </UiButton>
     </div>
     <div class="principles-list">
       <article v-for="(item, index) in principles.items" :key="item.title">

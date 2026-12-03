@@ -15,6 +15,7 @@ const buttonVariants = cva(
       },
       size: {
         default: 'h-9 px-4',
+        action: 'min-h-11 max-w-full gap-3 whitespace-normal rounded-none px-4 py-2 text-left font-semibold',
         hero: 'h-[52px] w-[min(100%,13rem)] justify-between gap-3 rounded-none px-5 text-[13px] font-semibold max-[760px]:w-[min(100%,10rem)] max-[760px]:px-4 max-[760px]:text-xs',
       },
     },

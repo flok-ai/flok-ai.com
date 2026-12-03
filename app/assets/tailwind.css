@@ -2,7 +2,8 @@
 @import "tailwindcss/utilities.css" source(none);
 
 @source "../components/ui/UiButton.vue";
-@source "../components/homepage/HeroSection.vue";
+@source "../app.vue";
+@source "../components/homepage";
 
 @theme inline {
   --color-background: var(--paper);

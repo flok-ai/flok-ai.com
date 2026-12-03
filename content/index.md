@@ -12,7 +12,7 @@ hero:
     - and a human who owns the outcome.
   workflowLink:
     label: Follow the workflow
-    href: '#workflow'
+    href: '#workflow-sequence'
   githubLink:
     label: Explore on GitHub
     href: https://github.com/flok-ai

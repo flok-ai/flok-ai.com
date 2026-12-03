@@ -35,19 +35,13 @@ useSeoMeta({
 
       <HomepageBuiltOnTechnologies />
 
-      <HomepagePlatformFeaturesSection />
-
-      <HomepageIsolationSection />
-
-      <HomepageArcadeSection />
-
-      <HomepageWorkflowSection />
-
-      <HomepageArchitectureSection />
-
-      <HomepagePrinciplesSection v-if="landing" :principles="landing.principles" />
-
-      <HomepageProjectInvitation />
+      <div class="grid grid-cols-1 gap-14 pt-14 md:gap-20 md:pt-20">
+        <HomepageArcadeSection />
+        <HomepagePrinciplesSection v-if="landing" :principles="landing.principles" />
+        <HomepagePlatformFeaturesSection />
+        <HomepageArchitectureSection />
+        <HomepageProjectInvitation />
+      </div>
     </main>
     <SiteFooter />
   </div>

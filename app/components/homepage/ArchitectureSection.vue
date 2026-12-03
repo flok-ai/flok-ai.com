@@ -19,32 +19,36 @@ if (error.value) {
   <section
     v-if="architecture"
     id="architecture"
-    class="architecture-section shell"
+    class="shell grid grid-cols-1 gap-6 md:gap-8"
     aria-labelledby="architecture-title"
   >
-    <h2 id="architecture-title">
-      {{ architecture.heading }}
-    </h2>
-    <p class="architecture-intro">
-      {{ architecture.introduction }}
-    </p>
+    <div>
+      <h2 id="architecture-title">
+        {{ architecture.heading }}
+      </h2>
+      <p class="architecture-intro mt-3 mb-0">
+        {{ architecture.introduction }}
+      </p>
+    </div>
 
-    <div class="architecture-layout">
-      <figure class="architecture-figure">
+    <div class="grid grid-cols-1 items-start gap-6 min-[901px]:grid-cols-[minmax(0,3fr)_minmax(220px,1fr)]">
+      <figure class="architecture-figure m-0">
         <img
           src="/images/diagrams/architecture.svg"
           :alt="architecture.diagram.description"
           width="1100"
           height="744"
         >
-        <figcaption>
-          <a class="text-link" href="/images/diagrams/architecture.svg">
-            {{ architecture.diagram.linkLabel }} <span aria-hidden="true">↗</span>
-          </a>
+        <figcaption class="mt-3 flex justify-center">
+          <UiButton as-child variant="outline" size="action">
+            <NuxtLink to="/images/diagrams/architecture.svg" external>
+              {{ architecture.diagram.linkLabel }} <span aria-hidden="true">↗</span>
+            </NuxtLink>
+          </UiButton>
         </figcaption>
       </figure>
 
-      <div class="architecture-sequence">
+      <div id="workflow-sequence" class="architecture-sequence">
         <h3>{{ architecture.sequence.heading }}</h3>
         <ol>
           <li v-for="(step, index) in architecture.sequence.steps" :key="step">
@@ -55,20 +59,20 @@ if (error.value) {
       </div>
     </div>
 
-    <p class="architecture-status">
-      {{ architecture.currentStatus }}
-    </p>
-    <a class="text-link architecture-link" :href="architecture.designLink.href">
-      {{ architecture.designLink.label }} <span aria-hidden="true">↗</span>
-    </a>
+    <div class="grid grid-cols-1 justify-items-start gap-4">
+      <p class="architecture-status m-0">
+        {{ architecture.currentStatus }}
+      </p>
+      <UiButton as-child variant="outline" size="action">
+        <NuxtLink :to="architecture.designLink.href" target="_blank">
+          {{ architecture.designLink.label }} <span aria-hidden="true">↗</span>
+        </NuxtLink>
+      </UiButton>
+    </div>
   </section>
 </template>
 
 <style scoped>
-.architecture-section {
-  padding-bottom: 90px;
-}
-
 .architecture-intro,
 .architecture-status {
   max-width: 72ch;
@@ -77,19 +81,7 @@ if (error.value) {
   line-height: 1.7;
 }
 
-.architecture-intro {
-  margin: 16px 0 24px;
-}
-
-.architecture-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
-  align-items: start;
-  gap: 24px;
-}
-
 .architecture-figure {
-  margin: 0;
   padding: clamp(8px, 1.5vw, 18px);
   border: 1px solid var(--line);
   background: #fff;
@@ -99,11 +91,6 @@ if (error.value) {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.architecture-figure figcaption {
-  margin: 8px 0 2px;
-  text-align: center;
 }
 
 .architecture-sequence h3 {
@@ -139,26 +126,5 @@ if (error.value) {
   background: #3a42b0;
   color: #fff;
   font: 700 11px var(--mono);
-}
-
-.architecture-status {
-  margin: 24px 0 12px;
-}
-
-.architecture-link {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (max-width: 900px) {
-  .architecture-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 760px) {
-  .architecture-section {
-    padding-bottom: 55px;
-  }
 }
 </style>

@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
     <div class="section-heading">
       <div>
         <p class="eyebrow">
-          ANOTHER WAY TO SEE IT / EXPERIMENT 02
+          ARCADE DEMO
         </p><h2 id="doors-title">
           Same doors.<br><span>Different roles.</span>
         </h2>
