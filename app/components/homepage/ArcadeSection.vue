@@ -166,14 +166,14 @@ onBeforeUnmount(() => {
 
 <template>
   <section id="doors" class="doors-section shell" aria-labelledby="doors-title">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">
-          JUST-IN-TIME ACCESS
-        </p><h2 id="doors-title">
-          Same repositories.<br><span>Different permissions.</span>
-        </h2>
-      </div><p class="section-intro">
+    <div class="mb-6 md:mb-8">
+      <p class="eyebrow">
+        JUST-IN-TIME ACCESS
+      </p>
+      <h2 id="doors-title">
+        Same repositories.<br><span>Different permissions.</span>
+      </h2>
+      <p class="mt-3 mb-0 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--muted)]">
         Each agent gets a short-lived GitHub token when its task starts, scoped to its role and one repository. The planner can read code. The coder can also push changes and open pull requests.
       </p>
     </div>
