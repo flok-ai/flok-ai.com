@@ -147,7 +147,7 @@ async function mountWorkflow (reduced = false) {
   };
   const board = control('data-workflow');
   assert.ok(observer.board === board, 'observer watches the rendered board');
-  const buttons = board.children.find(child => child.props.class === 'pipeline').children.filter(child => child.tag === 'button');
+  const buttons = control('data-pipeline').children.filter(child => child.tag === 'button');
   assert.equal(buttons.length, 5);
   const play = control('data-play');
   const approve = control('data-approve');
@@ -190,10 +190,10 @@ function assertStageCopy (env, id, index) {
   const button = env.buttons[index];
   const number = String(index + 1).padStart(2, '0');
   assert.equal(env.board.props['data-stage'], index);
-  assert.equal(button.children.find(node => node.props.class === 'stage-number').text, `${number} / ${stage.role}`);
-  assert.equal(button.children.find(node => node.props.class === 'stage-name').text, stage.name);
-  assert.equal(button.children.find(node => node.props.class === 'stage-caption').text, stage.caption);
-  assert.equal(button.children.find(node => node.props.class === 'stage-state').text, stage.state);
+  assert.equal(find(button, 'data-stage-role').text, `${number} / ${stage.role}`);
+  assert.equal(find(button, 'data-stage-name').text, stage.name);
+  assert.equal(find(button, 'data-stage-caption').text, stage.caption);
+  assert.equal(find(button, 'data-stage-state').text, stage.state);
   assert.equal(env.control('data-detail-kicker').text, stage.kicker);
   assert.equal(env.control('data-detail-title').text, stage.title);
   assert.equal(env.control('data-detail-body').text, stage.body);

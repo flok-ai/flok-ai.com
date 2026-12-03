@@ -12,7 +12,7 @@ const buttonVariants = cva(
       variant: {
         default: 'bg-primary text-primary-foreground hover:bg-accent hover:text-primary-foreground',
         arcade: 'rounded-none border-0 bg-transparent text-[#d5d0e4] transition-none hover:text-[#c7adff] disabled:pointer-events-auto disabled:cursor-default disabled:opacity-40',
-        outline: 'border-button-outline bg-background text-foreground hover:border-accent hover:text-accent',
+        outline: 'border-foreground bg-background text-foreground hover:border-accent hover:text-accent',
       },
       size: {
         default: 'h-9 px-4',
