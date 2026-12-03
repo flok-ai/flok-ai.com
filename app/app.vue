@@ -1,8 +1,4 @@
 <script setup>
-import ArcadeSection from './features/arcade/ArcadeSection.vue';
-import IsolationSection from './features/isolation/IsolationSection.vue';
-import WorkflowSection from './features/workflow/WorkflowSection.vue';
-
 const { data: landing, error } = await useAsyncData('landing-content', async () => {
   const [homepage, principles] = await Promise.all([queryCollection('homepage').path('/').first(), queryCollection('principles').first()]);
 
@@ -35,23 +31,23 @@ useSeoMeta({
     <SiteHeader />
 
     <main id="main">
-      <SiteHero v-if="landing" :hero="landing.homepage.hero" />
+      <HomepageHeroSection v-if="landing" :hero="landing.homepage.hero" />
 
-      <BuiltOnTechnologies />
+      <HomepageBuiltOnTechnologies />
 
-      <IsolationSection />
+      <HomepageIsolationSection />
 
-      <ArcadeSection />
+      <HomepageArcadeSection />
 
-      <WorkflowSection />
+      <HomepageWorkflowSection />
 
-      <ArchitectureSection />
+      <HomepageArchitectureSection />
 
-      <PrinciplesSection v-if="landing" :principles="landing.principles" />
+      <HomepagePrinciplesSection v-if="landing" :principles="landing.principles" />
 
-      <PlatformFeaturesSection />
+      <HomepagePlatformFeaturesSection />
 
-      <ProjectInvitation />
+      <HomepageProjectInvitation />
     </main>
     <SiteFooter />
   </div>

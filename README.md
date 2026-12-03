@@ -30,7 +30,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 | [content/homepage/features.yml](./content/homepage/features.yml) | Platform feature cards and requirements link |
 | [content/homepage/architecture.yml](./content/homepage/architecture.yml) | Architecture overview and workflow sequence |
 | [content.config.ts](./content.config.ts) | Nuxt Content collection schemas |
-| [app/components/](./app/components/) | Hero and Principles presentation |
+| [app/components/homepage/](./app/components/homepage/) | Auto-imported homepage sections |
 | [app/app.vue](./app/app.vue) | Page layout and content queries |
 | [app/features/](./app/features/) | Isolation, Arcade, and SDLC workflow sections and their animation lifecycles |
 | [app/assets/main.css](./app/assets/main.css) | Design tokens, layout, and motion |

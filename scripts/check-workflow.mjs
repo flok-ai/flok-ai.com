@@ -8,7 +8,7 @@ import { compileScript, parse } from 'vue/compiler-sfc';
 import { parse as parseYaml } from 'yaml';
 import { workflowSchema } from '../app/features/workflow/content-schema.ts';
 
-const componentUrl = new URL('../app/features/workflow/WorkflowBoard.vue', import.meta.url);
+const componentUrl = new URL('../app/components/homepage/WorkflowBoard.vue', import.meta.url);
 const yamlUrl = new URL('../content/homepage/workflow.yml', import.meta.url);
 const { stages } = workflowSchema.parse(parseYaml(readFileSync(yamlUrl, 'utf8')));
 

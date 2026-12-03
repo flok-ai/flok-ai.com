@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { mountIsolation } from './scroll-animation.mjs';
+import { mountIsolation } from '~/features/isolation/scroll-animation.mjs';
 
 const figure = useTemplateRef<HTMLElement>('figure');
 let stopAnimation: (() => void) | undefined;

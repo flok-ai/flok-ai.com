@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
-import { createRoomCanvas } from './room-canvas';
-import { doorFrame, duration, narration, stills } from './timeline';
-import type { ArcadeFrame } from './timeline';
+import { createRoomCanvas } from '~/features/arcade/room-canvas';
+import { doorFrame, duration, narration, stills } from '~/features/arcade/timeline';
+import type { ArcadeFrame } from '~/features/arcade/timeline';
 
 const scene = useTemplateRef<HTMLElement>('scene');
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas');

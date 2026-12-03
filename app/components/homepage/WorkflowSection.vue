@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import WorkflowBoard from './WorkflowBoard.vue';
-
 const { data: workflow, error } = await useAsyncData('workflow-content', async () => {
   const record = await queryCollection('workflow').first();
   if (!record) {
@@ -30,7 +28,7 @@ if (error.value) {
         Follow one task from an idea to a reviewed change. Agents do the legwork. You decide what lands.
       </p>
     </div>
-    <WorkflowBoard v-if="workflow" :stages="workflow" />
+    <HomepageWorkflowBoard v-if="workflow" :stages="workflow" />
     <p class="diagram-caption">
       <span>FIG. 01 — AUTONOMY WITH CHECKPOINTS</span><span>Click any stage to explore. The demo pauses for human review.</span>
     </p>
