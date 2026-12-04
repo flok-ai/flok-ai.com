@@ -32,7 +32,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 | [content.config.ts](./content.config.ts) | Nuxt Content collection schemas |
 | [app/components/homepage/](./app/components/homepage/) | Auto-imported homepage sections |
 | [app/app.vue](./app/app.vue) | Page layout and content queries |
-| [app/features/](./app/features/) | Isolation, Arcade, and SDLC workflow sections and their animation lifecycles |
+| [app/features/](./app/features/) | Factory Field, Isolation, Arcade, and SDLC workflow animation code |
 | [app/assets/tailwind.css](./app/assets/tailwind.css) | Tailwind theme, base styles, and shared utilities |
 | [public/images/](./public/images/) | Artwork, logos, and attribution |
 
@@ -44,6 +44,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 npm run lint
 npm run check:workflow
 npm run check:isolation
+npm run check:factory-field
 npm run build
 ```
 

@@ -6,6 +6,12 @@ On 2 December 2026, GitHub Actions passed a clean npm install, ESLint, the workf
 
 Chromium checks on the Nuxt static build covered Arcade hydration, playback controls, keyboard access, reduced motion, and Canvas resizing at 1440 × 900 and 390 × 844. The mobile check exercised horizontal scrolling in the map. Tab visibility was simulated in the hydrated page. Nuxt deployment is pending.
 
+## Factory Field
+
+ESLint, both controller checks, the four Factory Field engine tests, and Nuxt static generation passed on 4 December 2026. Nuxt preview served the generated section. The local container used Node’s SQLite connector with dependency install scripts skipped because the optional SQLite fallback needs Python.
+
+Chromium checked the full-width band and grid alignment at 320, 390, 760, 1100, and 1440 px. Four equal-width SVG states matched the standalone prototype. Browser checks covered reservations and handoffs, the review loop, keyboard and touch inspection, replay, reduced motion, and offscreen and simulated hidden-tab pauses. A temporary Nuxt build exercised component unmount and remount.
+
 ## Tailwind refactor
 
 The static homepage matched the pre-refactor Chromium screenshots at 11 viewport widths from 320 to 1500 px. Chromium also covered arcade controls, mobile map scrolling, and both diagram dialogs, including keyboard focus and the sequence layout in short desktop windows. A temporary build with the dormant demos enabled matched their original layout at 390, 761, and 1440 px. Workflow approval and replay were checked in that build.

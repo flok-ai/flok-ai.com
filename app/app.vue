@@ -36,7 +36,8 @@ useSeoMeta({
       <HomepageBuiltOnTechnologies />
 
       <div class="grid grid-cols-1 gap-14 pt-14 md:gap-20 md:pt-20">
-        <HomepageArcadeSection />
+        <!-- <HomepageArcadeSection /> -->
+        <HomepageFactoryFieldSection />
         <HomepagePrinciplesSection v-if="landing" :principles="landing.principles" />
         <HomepagePlatformFeaturesSection />
         <HomepageArchitectureSection />

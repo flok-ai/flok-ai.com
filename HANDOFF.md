@@ -7,9 +7,9 @@ The website is a Nuxt 4 and Nuxt Content app in `flok-ai/flok-ai.com`. The curre
 - [README.md](./README.md) documents setup, checks, and licensing.
 - [content/index.md](./content/index.md) and [content/homepage/principles.md](./content/homepage/principles.md) drive the Hero and Principles components through typed schemas in [content.config.ts](./content.config.ts). The remaining sections are composed in [app/app.vue](./app/app.vue). Editorial routes and migration from julie.io are deferred.
 - [ArcadeSection.vue](./app/components/homepage/ArcadeSection.vue) owns the arcade playback and controls. Its [timeline](./app/features/arcade/timeline.ts) and [Canvas renderer](./app/features/arcade/room-canvas.ts) live in `app/features/arcade/`. [IsolationSection.vue](./app/components/homepage/IsolationSection.vue) owns the isolation illustration and its scroll animation lifecycle. [WorkflowSection.vue](./app/components/homepage/WorkflowSection.vue) queries the stage copy from [workflow.yml](./content/homepage/workflow.yml). [WorkflowBoard.vue](./app/components/homepage/WorkflowBoard.vue) owns stage order, the human Review checkpoint, and playback.
-- The release homepage shows the Hero, Built on, Arcade, Principles, Platform Features, Architecture, and project invitation. The isolation illustration and interactive workflow remain in the code for later use. The workflow links point to the architecture sequence.
-- [scripts/](./scripts/) contains the workflow and isolation controller checks. Use Nuxt for local and static previews.
-- [CI](./.github/workflows/ci.yml) installs from the npm lockfile, runs ESLint and both controller checks, and generates the Nuxt site using Node 24. [VERIFICATION.md](./VERIFICATION.md) records the checks and historical browser results.
+- The release homepage shows the Hero, Built on, Factory Field, Principles, Platform Features, Architecture, and project invitation. The Arcade credentials exchange, isolation illustration, and interactive workflow remain in the code for later use. The workflow links point to the architecture sequence.
+- [scripts/](./scripts/) contains the workflow and isolation controller checks and the Factory Field simulation checks. Use Nuxt for local and static previews.
+- [CI](./.github/workflows/ci.yml) installs from the npm lockfile, runs ESLint, both controller checks, and the Factory Field simulation checks, and generates the Nuxt site using Node 24. [VERIFICATION.md](./VERIFICATION.md) records the checks and historical browser results.
 
 ## Repository and hosting
 
@@ -25,6 +25,16 @@ The Nuxt build targets the site root at `https://flok-ai.github.io/` and emits `
 - Keep the original three-agent isolation illustration as WIP, in addition to the arcade scene. Planner purple, coder teal, proposed reviewer pink. Do not silently remove it.
 - Keep the SDLC workflow, principles and existing links. This is a landing page, not a complete content migration.
 - The accepted newer goose design is the native Canvas sprite in room-canvas.ts: small head, long slender upright neck, compact trailing body, orange beak/feet, pale narrow underside. Prefer it for the arcade scene over the older duck-like sprite. The header and raster hero/isolation artwork are separate assets and have not all been replaced with this silhouette.
+
+## Factory Field
+
+Added on 4 December 2026 to show the software factory at work. The navy band spans the homepage between Built on and The Thinking. The grid and controls align to `page-shell`. Narrow viewports scroll inside the grid to keep the 37 sandboxes readable.
+
+[FactoryFieldSection.vue](./app/components/homepage/FactoryFieldSection.vue) provides the markup and owns the animation lifecycle. The [engine](./app/features/factory-field/engine.mjs) advances in deterministic steps and the [SVG view](./app/features/factory-field/field-view.mjs) draws the current state.
+
+- Up to six fictional issues progress independently through planning, coding, and review. Documents move in discrete steps to reserved empty sandboxes. Some reviews return to a coder for edits.
+- Approved documents blink up and geese blink down. Approved means a reviewed pull request is ready for human review.
+- Hover, focus, or tap a sandbox to inspect its issue. Pause, Next beat, and Replay control playback. The field pauses when offscreen or when the tab is hidden. With reduced motion, Next beat shows stills.
 
 ## Arcade scene: current accepted behavior
 
@@ -54,7 +64,7 @@ Asset provenance files are included. ATTRIBUTION.txt currently says “Bot avata
 
 ## Verification before review
 
-- Run `npm ci`, `npm run lint`, `npm run check:workflow`, `npm run check:isolation`, and `npm run build`. Verify the generated page and assets with `npm run preview`.
+- Run `npm ci`, `npm run lint`, `npm run check:workflow`, `npm run check:isolation`, `npm run check:factory-field`, and `npm run build`. Verify the generated page and assets with `npm run preview`.
 - Check changed layouts at desktop and mobile widths. Keep intentional horizontal scrolling inside the arcade map and verify labels, keyboard focus, and screen-reader status.
 - For arcade changes, exercise coin and key collection, planner write denial, coder PR access, repo-b denial, the exit fade, and the keyless identity-claim scene. Verify Pause/Play, Next scene, Replay, end state, reduced motion, offscreen pause, hidden-tab pause, and cleanup when those paths change.
 - Preserve explicit human approval at the SDLC Review stage. Rerun the workflow and isolation controller checks when their markup or controllers change.
