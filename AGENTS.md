@@ -4,7 +4,7 @@
 
 - The public website for flok, a portfolio project built in public. Nuxt 4 and Nuxt Content, generated as a static site.
 - **Audience:** people who want to understand flok, its ideas, how it works and where it stands, without reading the design history.
-- Read [README.md](./README.md) for setup and checks, and [HANDOFF.md](./HANDOFF.md) for the accepted design and animation behaviour. Don't change accepted visual decisions without asking.
+- Read [README.md](./README.md) for setup and checks, [DESIGN.md](./DESIGN.md) for the visual system and motion patterns, and [HANDOFF.md](./HANDOFF.md) for implementation details. Don't change accepted visual decisions without asking.
 
 ## Nuxt and Vue
 

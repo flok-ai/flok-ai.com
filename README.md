@@ -37,7 +37,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 | [public/images/](./public/images/) | Artwork, logos, and attribution |
 | [docs/animation-prompts/](./docs/animation-prompts/) | Reusable animation briefs and original arcade prompts |
 
-[HANDOFF.md](./HANDOFF.md) records the design and interaction decisions. [VERIFICATION.md](./VERIFICATION.md) records current checks and historical prototype results.
+[DESIGN.md](./DESIGN.md) documents the visual system and motion patterns. [HANDOFF.md](./HANDOFF.md) records the implementation and interaction decisions. [VERIFICATION.md](./VERIFICATION.md) records current checks and historical prototype results.
 
 ## Quality checks
 

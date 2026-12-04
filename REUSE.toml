@@ -8,6 +8,7 @@ path = [
   "AGENTS.md",
   "CITATION.cff",
   "CLAUDE.md",
+  "DESIGN.md",
   "HANDOFF.md",
   "NOTICE",
   "README.md",
