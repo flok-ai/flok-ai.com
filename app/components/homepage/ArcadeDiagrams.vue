@@ -20,7 +20,7 @@ import permissionsDiagram from '~/features/arcade/broker-permissions.txt?raw';
         label="Token request sequence"
         title="Token request sequence"
         fit-on-desktop
-        description="Follow a planner pod’s request as the broker verifies its identity with Kubernetes and exchanges it for a repository-scoped GitHub token."
+        description="Follow a planner pod’s request as the broker verifies its identity with Kubernetes and requests a separate repository-scoped GitHub token."
       >
         <img
           class="block h-auto w-full min-w-175 sm:h-full sm:min-w-0 sm:object-contain"

@@ -1,97 +1,79 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
-import { createRoomCanvas } from '~/features/arcade/room-canvas';
-import { doorFrame, duration, narration, stills } from '~/features/arcade/timeline';
-import type { ArcadeFrame } from '~/features/arcade/timeline';
+import { createArcadeCanvas, tokenArt } from '~/features/arcade/scene-canvas';
+import { arcadeScenes, field } from '~/features/arcade/timeline';
 
-const scene = useTemplateRef<HTMLElement>('scene');
+const viewport = useTemplateRef<HTMLElement>('viewport');
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas');
 const paused = ref(false);
 const reducedMotion = ref(false);
+const sceneIndex = ref(0);
 const finished = ref(false);
-const phase = ref<number>();
-const role = ref<ArcadeFrame['role']>();
+const scene = computed(() => arcadeScenes[sceneIndex.value]!);
 const playText = computed(() => {
   if (finished.value) {
     return '▶ Play again';
   }
   return paused.value ? '▶ Play' : 'Ⅱ Pause';
 });
-const playLabel = computed(() => {
-  if (phase.value === undefined) {
-    return 'Pause door animation';
-  }
-  return paused.value ? 'Play room animation' : 'Pause room animation';
-});
-const status = computed(() => phase.value === undefined ? '01 / Collect a role-scoped token.' : narration[phase.value]);
+const playLabel = computed(() => finished.value ? 'Play arcade animation again' : paused.value ? 'Play arcade animation' : 'Pause arcade animation');
 
-let renderer: ReturnType<typeof createRoomCanvas>;
+let renderer: ReturnType<typeof createArcadeCanvas>;
 let intersection: IntersectionObserver | undefined;
 let sizes: ResizeObserver | undefined;
 let media: MediaQueryList | undefined;
 let visible = false;
-let elapsed = 0;
-let frameId: number | undefined;
-let lastTime: number | undefined;
+let poseIndex = 0;
+let timer: ReturnType<typeof setTimeout> | undefined;
 
 function draw () {
-  const frame = doorFrame(elapsed);
-  renderer?.draw(frame);
-  phase.value = frame.phase;
-  role.value = frame.role;
-  finished.value = elapsed >= duration;
+  renderer?.draw(scene.value, scene.value.poses[poseIndex]!);
 }
 
 function resize () {
-  renderer?.resize(window.devicePixelRatio);
-  draw();
-}
-
-function canAnimate () {
-  return renderer && visible && !paused.value && !reducedMotion.value && !document.hidden && elapsed < duration;
-}
-
-function stopFrame () {
-  if (frameId !== undefined) {
-    cancelAnimationFrame(frameId);
-    frameId = undefined;
+  if (canvas.value && renderer) {
+    renderer.resize(canvas.value.getBoundingClientRect().width, window.devicePixelRatio);
+    draw();
   }
-  lastTime = undefined;
+}
+
+function stopTimer () {
+  clearTimeout(timer);
+  timer = undefined;
 }
 
 function schedule () {
-  if (frameId === undefined && canAnimate()) {
-    frameId = requestAnimationFrame(tick);
-  }
-}
-
-function tick (now: number) {
-  frameId = undefined;
-  if (!canAnimate()) {
-    lastTime = undefined;
+  if (timer !== undefined || !renderer || !visible || document.hidden || paused.value || reducedMotion.value || finished.value) {
     return;
   }
-  if (lastTime !== undefined) {
-    // Limit catch-up to avoid jumping ahead after a slow frame.
-    elapsed = Math.min(duration, elapsed + Math.min(now - lastTime, 100) / 1000);
-  }
-  lastTime = now;
-  if (elapsed >= duration) {
-    paused.value = true;
+  timer = setTimeout(advance, scene.value.poses[poseIndex]!.hold);
+}
+
+function advance () {
+  timer = undefined;
+  if (poseIndex < scene.value.poses.length - 1) {
+    poseIndex++;
+  } else if (sceneIndex.value < arcadeScenes.length - 1) {
+    sceneIndex.value++;
+    poseIndex = 0;
+  } else {
+    finished.value = true;
+    return;
   }
   draw();
   schedule();
 }
 
 function reschedule () {
-  stopFrame();
+  stopTimer();
   schedule();
 }
 
-function updatePlayback () {
-  stopFrame();
+function showScene (index: number) {
+  sceneIndex.value = index;
+  poseIndex = 0;
+  finished.value = false;
   draw();
-  schedule();
+  reschedule();
 }
 
 function toggle () {
@@ -99,26 +81,21 @@ function toggle () {
     return;
   }
   if (finished.value) {
-    elapsed = 0;
+    replay();
+    return;
   }
   paused.value = !paused.value;
-  updatePlayback();
+  reschedule();
 }
 
 function replay () {
-  if (renderer) {
-    elapsed = 0;
-    paused.value = reducedMotion.value;
-    updatePlayback();
-  }
+  paused.value = reducedMotion.value;
+  showScene(0);
 }
 
 function nextScene () {
-  if (renderer) {
-    paused.value = true;
-    elapsed = stills.find(time => time > elapsed + 0.01) ?? 0;
-    updatePlayback();
-  }
+  paused.value = true;
+  showScene((sceneIndex.value + 1) % arcadeScenes.length);
 }
 
 function onMotionChange () {
@@ -126,21 +103,20 @@ function onMotionChange () {
   if (reducedMotion.value) {
     paused.value = true;
   }
-  updatePlayback();
+  reschedule();
 }
 
 onMounted(() => {
-  if (!scene.value || !canvas.value) {
+  if (!viewport.value || !canvas.value) {
     return;
   }
-  renderer = createRoomCanvas(canvas.value);
+  renderer = createArcadeCanvas(canvas.value);
   if (!renderer) {
     return;
   }
 
   media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  reducedMotion.value = media.matches;
-  paused.value = reducedMotion.value;
+  onMotionChange();
   media.addEventListener('change', onMotionChange);
   document.addEventListener('visibilitychange', reschedule);
 
@@ -149,13 +125,13 @@ onMounted(() => {
     reschedule();
   }, { threshold: 0.2 });
   sizes = new ResizeObserver(resize);
-  intersection.observe(scene.value);
-  sizes.observe(canvas.value);
+  intersection.observe(viewport.value);
+  sizes.observe(viewport.value);
   resize();
 });
 
 onBeforeUnmount(() => {
-  stopFrame();
+  stopTimer();
   intersection?.disconnect();
   sizes?.disconnect();
   media?.removeEventListener('change', onMotionChange);
@@ -165,47 +141,80 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="doors" class="page-shell" aria-labelledby="doors-title">
-    <div class="mb-6 md:mb-8">
-      <p class="eyebrow">
-        Just-in-time access
-      </p>
-      <h2 id="doors-title" class="section-title">
-        Same repositories.<br><span class="text-accent">Different permissions.</span>
-      </h2>
-      <p class="section-copy mt-3 mb-0 max-w-[65ch]">
-        Each agent gets a short-lived GitHub token when its task starts, scoped to its role and one repository. The planner can read code. The coder can also push changes and open pull requests.
-      </p>
-    </div>
-    <div
-      ref="scene"
-      class="mx-auto max-w-288 border border-solid border-slate-700 bg-[#191d29] text-violet-50"
-      data-doors
-      :data-door-phase="phase"
-      :data-agent-role="role"
-    >
-      <div class="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-300" tabindex="0" aria-label="Arcade room map. Scroll horizontally on small screens.">
-        <canvas
-          ref="canvas"
-          class="doors-canvas block h-auto w-full min-w-180"
-          data-doors-canvas
-          role="img"
-          aria-labelledby="doors-title doors-description"
-        >Two geese exchange Kubernetes identities for separate keys and work across connected platform and GitHub rooms.</canvas>
+  <section id="doors" aria-labelledby="doors-title">
+    <div class="bg-factory text-slate-50">
+      <div class="page-shell pt-14 md:pt-20">
+        <p class="eyebrow text-brand-teal">
+          Just-in-time access
+        </p>
+        <h2 id="doors-title" class="section-title">
+          Same repositories.<br><span class="text-brand-teal">Different permissions.</span>
+        </h2>
+        <p class="mt-3 mb-0 max-w-[65ch] text-base/relaxed text-slate-300">
+          Each agent gets a short-lived GitHub token when its task starts, scoped to its role and one repository. The planner can read code. The coder can also push changes and open pull requests.
+        </p>
       </div>
-      <p id="doors-description" class="sr-only">
-        Purple planner and teal coder geese receive Kubernetes identities from a ceiling pipe and insert them into the Credential Exchange. The role display flashes in the agent’s color, then a separate pipe drops a matching repository-scoped key. They walk through connected Flok Platform and GitHub rooms. The planner may read repo-a but is bounced from writing code. The coder may read and write code and write pull requests in repo-a; its key is rejected at repo-b. The planner returns without a key, claims “I’m a coder,” and hears “K8s says: planner.” It exits through the bottom of the connecting corridor without new credentials. This illustrates authorization, not a live GitHub connection. Use Pause or Next scene to explore still frames.
-      </p>
-      <div class="flex min-h-18 justify-center border-0 border-t border-solid border-slate-700 px-6 py-4 max-md:px-4 max-md:py-3">
+      <div
+        class="page-shell pb-6"
+        data-doors
+        :data-door-phase="sceneIndex"
+        :data-agent-role="scene.role"
+        :data-door-finished="finished"
+      >
+        <div
+          ref="viewport"
+          class="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-300"
+          tabindex="0"
+          role="region"
+          aria-label="Arcade scene. Scroll horizontally on small screens."
+        >
+          <canvas
+            ref="canvas"
+            class="arcade-canvas block h-auto w-full min-w-3xl"
+            :width="field.width"
+            :height="field.height"
+            data-doors-canvas
+            role="img"
+            aria-labelledby="doors-title doors-description"
+          >The planner and coder show their Kubernetes identity tokens at the broker and receive separate GitHub access tokens.</canvas>
+        </div>
+        <p id="doors-description" class="sr-only">
+          A purple planner goose and a teal coder goose emerge from Kubernetes carrying yellow identity coins. A token broker verifies each identity and returns a separate GitHub key. Both keep their coins. The planner can read code and is denied at the next door. The coder can read code, push changes, and open a pull request in repo-a. Use Pause or Next scene to explore still frames.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pb-5 font-mono text-xs text-slate-300 md:text-sm">
+          <span class="inline-flex items-center gap-2.5">
+            <svg
+              class="size-5 shrink-0"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path :d="tokenArt.coin" fill="#ffd273" />
+              <path :d="tokenArt.letter" fill="#66421c" />
+            </svg>
+            Kubernetes identity token
+          </span>
+          <span class="inline-flex items-center gap-2.5">
+            <svg
+              class="h-4 w-6 shrink-0 fill-brand-teal"
+              viewBox="0 0 30 18"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path :d="tokenArt.key" fill-rule="evenodd" />
+            </svg>
+            GitHub access token
+          </span>
+        </div>
         <p
           class="sr-only"
           data-door-status
           role="status"
           aria-live="polite"
         >
-          {{ status }}
+          {{ scene.narration }}
         </p>
-        <div class="flex shrink-0 items-center justify-center gap-8">
+        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-1">
           <UiButton
             type="button"
             variant="arcade"
@@ -216,7 +225,8 @@ onBeforeUnmount(() => {
             @click="toggle"
           >
             {{ playText }}
-          </UiButton><UiButton
+          </UiButton>
+          <UiButton
             type="button"
             variant="arcade"
             size="arcade"
@@ -224,7 +234,8 @@ onBeforeUnmount(() => {
             @click="nextScene"
           >
             Next scene →
-          </UiButton><UiButton
+          </UiButton>
+          <UiButton
             type="button"
             variant="arcade"
             size="arcade"
@@ -241,7 +252,8 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.doors-canvas {
+.arcade-canvas {
+  aspect-ratio: 1248 / 248;
   image-rendering: pixelated;
 }
 </style>
