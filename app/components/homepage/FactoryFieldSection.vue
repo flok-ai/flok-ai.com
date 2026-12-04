@@ -74,7 +74,7 @@ onBeforeUnmount(() => dispose?.());
         hidden
       />
       <div
-        class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 border-0 border-t border-solid border-[#2b303e] px-3 py-5 max-[371px]:gap-x-4"
+        class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 border-0 border-t border-solid border-factory-divider px-3 py-5 max-[371px]:gap-x-4"
         role="group"
         aria-label="Factory animation controls"
       >

@@ -20,6 +20,7 @@
   --color-card-foreground: var(--color-foreground);
   --color-focus: var(--color-orange-600);
   --color-factory: #191d29;
+  --color-factory-divider: #2b303e;
   --color-brand-teal: #57d9c6;
   --color-brand-orange: #ec713f;
   --text-2xs: 0.6875rem;
