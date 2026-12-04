@@ -46,62 +46,13 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
         </UiButton>
       </div>
     </div>
-    <div
-      class="hero-art relative isolate h-[475px] border border-solid border-border
-      min-[1500px]:h-[500px]
-      max-[1101px]:h-[440px]
-      max-[761px]:h-[370px] max-[761px]:w-full max-[761px]:max-w-[470px] max-[761px]:justify-self-center
-      max-[371px]:h-[310px]"
-      :aria-label="hero.artwork.description"
-      role="img"
+    <img
+      class="block h-auto w-full max-w-[600px] justify-self-center"
+      src="/images/diagrams/two-modes.svg"
+      alt="Two modes of working with AI. An interactive laptop session writes scoped issues to GitHub. Headless agents pull those issues from GitHub and open pull requests."
+      width="600"
+      height="304"
+      fetchpriority="high"
     >
-      <img
-        class="absolute top-[2%] left-[4%] z-[2] size-[93%] object-contain drop-shadow-[7px_10px_0_#006d6210] max-[761px]:left-[8%] max-[761px]:h-[95%] max-[761px]:w-[85%]"
-        src="/images/flock.png"
-        alt=""
-        width="1280"
-        height="1280"
-        fetchpriority="high"
-      >
-      <div class="art-label top-[82px] -right-3 rotate-3 bg-background max-[761px]:top-[65px] max-[761px]:-right-[5px]" aria-hidden="true">
-        <span class="square-dot" /> {{ hero.artwork.topLabel }}
-      </div>
-      <div class="art-label bottom-[63px] -left-4 -rotate-3 bg-accent-soft max-[761px]:bottom-[50px] max-[761px]:-left-1.5" aria-hidden="true">
-        {{ hero.artwork.bottomLabel }}<span class="text-[19px]">↗</span>
-      </div>
-    </div>
   </section>
 </template>
-
-<style scoped>
-@reference "../../assets/tailwind.css";
-
-.hero-art {
-  background-image: radial-gradient(#b8b3c8 0.8px, transparent 0.8px);
-  background-size: 20px 20px;
-}
-
-.hero-art::before,
-.hero-art::after {
-  content: '+';
-  position: absolute;
-  z-index: 1;
-  color: var(--color-accent);
-  background: var(--color-background);
-  font: 16px/1 var(--font-mono);
-}
-
-.hero-art::before {
-  top: -9px;
-  left: -6px;
-}
-
-.hero-art::after {
-  right: -6px;
-  bottom: -9px;
-}
-
-.art-label {
-  @apply absolute z-[4] flex items-center gap-2.5 border border-solid border-foreground px-[13px] py-[11px] font-mono text-[9px] tracking-[0.5px] shadow-[4px_4px_0_#20272212] max-[371px]:text-[7px];
-}
-</style>

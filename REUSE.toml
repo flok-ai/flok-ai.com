@@ -14,6 +14,7 @@ path = [
   "VERIFICATION.md",
   "content/**",
   "public/images/diagrams/architecture.svg",
+  "public/images/diagrams/two-modes.svg",
   "public/images/agents/PROMPTS.md",
   "public/images/logos/SOURCES.md",
 ]

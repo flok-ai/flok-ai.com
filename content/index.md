@@ -19,8 +19,4 @@ hero:
   githubLink:
     label: Explore on GitHub
     href: https://github.com/flok-ai
-  artwork:
-    description: Three pixel art geese represent a flock of independent coding agents
-    topLabel: INDEPENDENT BY DESIGN
-    bottomLabel: ONE TASK. ONE GOOSE. ONE POD.
 ---

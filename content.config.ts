@@ -26,11 +26,6 @@ export default defineContentConfig({
           ]),
           workflowLink: link,
           githubLink: link,
-          artwork: z.object({
-            description: z.string(),
-            topLabel: z.string(),
-            bottomLabel: z.string(),
-          }),
         }),
       }),
     }),
