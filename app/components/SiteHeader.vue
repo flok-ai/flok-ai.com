@@ -16,7 +16,7 @@ import { goosePaths } from '~/utils/goose-sprite.mjs';
         aria-hidden="true"
       >
         <path :d="goosePaths.body" fill="currentColor" />
-        <path :d="goosePaths.belly" class="fill-background" />
+        <path :d="goosePaths.belly" fill="currentColor" />
         <path :d="goosePaths.beakAndFeet" class="fill-focus" />
         <path :d="goosePaths.eye" class="fill-foreground" />
       </svg><span>flok<span class="text-focus">.</span></span>
