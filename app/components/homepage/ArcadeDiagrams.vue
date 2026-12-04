@@ -23,7 +23,7 @@ import permissionsDiagram from '~/features/arcade/broker-permissions.txt?raw';
         description="Follow a planner pod’s request as the broker verifies its identity with Kubernetes and exchanges it for a repository-scoped GitHub token."
       >
         <img
-          class="block h-auto w-full min-w-[700px] sm:h-full sm:min-w-0 sm:object-contain"
+          class="block h-auto w-full min-w-175 sm:h-full sm:min-w-0 sm:object-contain"
           src="/images/diagrams/broker-token-sequence.svg"
           alt="The pod sends its ServiceAccount token. The broker verifies it and reads the pod’s repository assignment, then asks GitHub for a token scoped to that repository and the planner’s permissions. GitHub returns the token and its expiry, which the broker passes to the pod."
         >

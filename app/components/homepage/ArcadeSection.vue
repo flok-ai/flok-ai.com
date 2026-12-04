@@ -179,15 +179,15 @@ onBeforeUnmount(() => {
     </div>
     <div
       ref="scene"
-      class="mx-auto max-w-[1150px] border border-solid border-[#45495d] bg-[#191d29] text-[#f0eef8]"
+      class="mx-auto max-w-288 border border-solid border-slate-700 bg-[#191d29] text-violet-50"
       data-doors
       :data-door-phase="phase"
       :data-agent-role="role"
     >
-      <div class="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#bd9af5]" tabindex="0" aria-label="Arcade room map. Scroll horizontally on small screens.">
+      <div class="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-300" tabindex="0" aria-label="Arcade room map. Scroll horizontally on small screens.">
         <canvas
           ref="canvas"
-          class="doors-canvas block h-auto w-full min-w-[720px]"
+          class="doors-canvas block h-auto w-full min-w-180"
           data-doors-canvas
           role="img"
           aria-labelledby="doors-title doors-description"
@@ -196,7 +196,7 @@ onBeforeUnmount(() => {
       <p id="doors-description" class="sr-only">
         Purple planner and teal coder geese receive Kubernetes identities from a ceiling pipe and insert them into the Credential Exchange. The role display flashes in the agent’s color, then a separate pipe drops a matching repository-scoped key. They walk through connected Flok Platform and GitHub rooms. The planner may read repo-a but is bounced from writing code. The coder may read and write code and write pull requests in repo-a; its key is rejected at repo-b. The planner returns without a key, claims “I’m a coder,” and hears “K8s says: planner.” It exits through the bottom of the connecting corridor without new credentials. This illustrates authorization, not a live GitHub connection. Use Pause or Next scene to explore still frames.
       </p>
-      <div class="flex min-h-[72px] justify-center border-0 border-t border-solid border-[#393b4d] px-6 py-[17px] max-[761px]:px-[15px] max-[761px]:py-[13px]">
+      <div class="flex min-h-18 justify-center border-0 border-t border-solid border-slate-700 px-6 py-4 max-md:px-4 max-md:py-3">
         <p
           class="sr-only"
           data-door-status
@@ -205,7 +205,7 @@ onBeforeUnmount(() => {
         >
           {{ status }}
         </p>
-        <div class="flex shrink-0 items-center justify-center gap-[30px]">
+        <div class="flex shrink-0 items-center justify-center gap-8">
           <UiButton
             type="button"
             variant="arcade"
