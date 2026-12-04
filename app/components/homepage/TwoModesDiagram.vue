@@ -3,7 +3,7 @@
     viewBox="0 0 600 304"
     role="img"
     aria-labelledby="two-modes-title two-modes-desc"
-    class="block h-auto w-full max-w-[600px] justify-self-center"
+    class="block h-auto w-full max-w-150 justify-self-center"
   >
     <title id="two-modes-title">Two modes of working with AI</title>
     <desc id="two-modes-desc"> On the left, I pair with one coding agent on my laptop and write scoped issues to GitHub. On the right, a stack of autonomous agents in the cloud pulls issues from GitHub and opens pull requests back on GitHub. </desc>

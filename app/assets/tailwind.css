@@ -7,16 +7,20 @@
 
 @theme {
   --color-background: var(--color-violet-50);
-  --color-foreground: #202722;
+  --color-foreground: var(--color-neutral-900);
   --color-primary: var(--color-foreground);
   --color-primary-foreground: var(--color-background);
   --color-accent: #006d62;
   --color-accent-soft: #addec9;
-  --color-muted-foreground: #666570;
-  --color-border: #d9d7e2;
-  --color-card: #faf9fd;
+  --color-muted-foreground: var(--color-zinc-600);
+  --color-border: var(--color-zinc-300);
+  --color-card: var(--color-white);
   --color-card-foreground: var(--color-foreground);
-  --color-focus: #ec713f;
+  --color-focus: var(--color-orange-600);
+  --color-brand-ink: #202722;
+  --color-brand-orange: #ec713f;
+  --text-2xs: 0.6875rem;
+  --text-3xs: 0.5625rem;
   --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 }
@@ -29,7 +33,7 @@
     font-family: var(--font-sans);
     font-synthesis: none;
     scroll-behavior: smooth;
-    scroll-padding-top: 30px;
+    @apply scroll-pt-8;
   }
 
   * {
@@ -60,8 +64,7 @@
   }
 
   a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 6px;
+    @apply outline-3 outline-offset-6 outline-focus;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -77,34 +80,34 @@
 }
 
 @utility page-shell {
-  width: min(78rem, calc(100% - 7rem));
-  margin-inline: auto;
+  @apply mx-auto max-w-312;
+  width: calc(100% - --spacing(28));
 
   @media (width <= 1100px) {
-    width: calc(100% - 4rem);
+    width: calc(100% - --spacing(16));
   }
 
-  @media (width <= 760px) {
-    width: calc(100% - 2.5rem);
+  @variant max-md {
+    width: calc(100% - --spacing(10));
   }
 
   @media (width <= 370px) {
-    width: calc(100% - 1.75rem);
+    width: calc(100% - --spacing(7));
   }
 }
 
 @utility section-title {
-  @apply m-0 text-[47px] leading-[1.08] font-medium tracking-[-2px] max-[761px]:text-[37px] max-[761px]:tracking-[-1.5px];
+  @apply m-0 text-5xl/none font-medium tracking-tighter max-md:text-4xl/none;
 }
 
 @utility section-copy {
-  @apply text-[15px] leading-[1.7] text-muted-foreground;
+  @apply text-base/relaxed text-muted-foreground;
 }
 
 @utility eyebrow {
-  @apply m-0 mb-4 flex items-center gap-2.5 font-mono text-[11px] leading-normal font-medium tracking-[1.65px] uppercase max-[761px]:text-[9px] max-[761px]:tracking-[1.2px];
+  @apply m-0 mb-4 flex items-center gap-2.5 font-mono text-2xs leading-normal font-medium tracking-widest uppercase max-md:text-3xs;
 }
 
 @utility square-dot {
-  @apply inline-block size-[7px] shrink-0 bg-accent;
+  @apply inline-block size-2 shrink-0 bg-accent;
 }

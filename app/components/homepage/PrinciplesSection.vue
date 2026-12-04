@@ -5,15 +5,15 @@ defineProps<{ principles: Collections['principles'] }>();
 </script>
 
 <template>
-  <section id="principles" class="page-shell grid grid-cols-1 gap-8 min-[761px]:grid-cols-[1fr_1.3fr] min-[761px]:gap-15 min-[1101px]:gap-24" aria-labelledby="principles-title">
+  <section id="principles" class="page-shell grid grid-cols-1 gap-8 md:grid-cols-[1fr_1.3fr] md:gap-14 lg:gap-24" aria-labelledby="principles-title">
     <div>
       <p class="eyebrow">
         {{ principles.eyebrow }}
       </p>
-      <h2 id="principles-title" class="section-title mb-[23px]">
-        {{ principles.heading[0] }}<br class="max-[761px]:hidden">{{ principles.heading[1] }}
+      <h2 id="principles-title" class="section-title mb-6">
+        {{ principles.heading[0] }}<br class="max-md:hidden">{{ principles.heading[1] }}
       </h2>
-      <p class="section-copy max-w-[280px] max-[761px]:max-w-[350px]">
+      <p class="section-copy max-w-72 max-md:max-w-sm">
         {{ principles.introduction }}
       </p>
       <UiButton
@@ -28,17 +28,17 @@ defineProps<{ principles: Collections['principles'] }>();
       </UiButton>
     </div>
     <div class="border-0 border-t border-solid border-border">
-      <article v-for="(item, index) in principles.items" :key="item.title" class="flex gap-[25px] border-0 border-b border-solid border-border py-[26px] max-[761px]:gap-5 max-[761px]:py-[22px]">
-        <span class="pt-[5px] font-mono text-[10px] text-accent">{{ String(index + 1).padStart(2, '0') }}</span>
+      <article v-for="(item, index) in principles.items" :key="item.title" class="flex gap-6 border-0 border-b border-solid border-border py-6 max-md:gap-5 max-md:py-5">
+        <span class="pt-1.5 font-mono text-2xs text-accent">{{ String(index + 1).padStart(2, '0') }}</span>
         <div>
-          <h3 class="m-0 mb-[11px] text-[21px] font-medium tracking-[-0.5px] max-[761px]:text-[19px]">
+          <h3 class="m-0 mb-3 text-xl font-medium tracking-tight max-md:text-lg">
             {{ item.title }}
           </h3>
-          <p class="m-0 max-w-[340px] text-[13px] leading-[1.75] text-muted-foreground">
+          <p class="m-0 max-w-sm text-xs/relaxed text-muted-foreground">
             {{ item.description }}
           </p>
         </div>
-        <span class="ml-auto text-[25px] text-accent" aria-hidden="true">{{ item.glyph }}</span>
+        <span class="ml-auto text-2xl text-accent" aria-hidden="true">{{ item.glyph }}</span>
       </article>
     </div>
   </section>

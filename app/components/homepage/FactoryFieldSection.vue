@@ -41,7 +41,7 @@ onBeforeUnmount(() => dispose?.());
       <h2 id="factory-field-title" class="section-title">
         {{ copy.heading }}
       </h2>
-      <p class="mt-3 mb-0 max-w-[65ch] text-[15px] leading-[1.7] text-[#c7c7d7]">
+      <p class="mt-3 mb-0 max-w-[65ch] text-base/relaxed text-[#c7c7d7]">
         {{ copy.description }}
       </p>
     </header>
@@ -68,13 +68,13 @@ onBeforeUnmount(() => dispose?.());
         </svg>
       </div>
       <div
-        class="pointer-events-none absolute z-10 max-w-60 border border-solid border-[#596375] bg-[#232837] px-3 py-2.5 text-[11px] leading-[1.55] text-[#ececf2]"
+        class="pointer-events-none absolute z-10 max-w-60 border border-solid border-[#596375] bg-[#232837] px-3 py-2.5 text-2xs leading-relaxed text-[#ececf2]"
         data-factory-inspection
         role="status"
         hidden
       />
       <div
-        class="flex flex-wrap items-center justify-center gap-x-[30px] gap-y-2 border-0 border-t border-solid border-[#2b303e] px-3 py-5 max-[371px]:gap-x-4"
+        class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 border-0 border-t border-solid border-[#2b303e] px-3 py-5 max-[371px]:gap-x-4"
         role="group"
         aria-label="Factory animation controls"
       >
@@ -84,8 +84,8 @@ onBeforeUnmount(() => dispose?.());
           type="button"
           variant="arcade"
           size="arcade"
-          class="border border-transparent px-[5px] py-[9px] font-[family-name:ui-monospace,SFMono-Regular,Consolas,monospace] text-[12px] text-[#c7c7d7]
-                 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#bd9af5] max-[761px]:text-[12px]"
+          class="border border-transparent px-1.5 py-2 font-[family-name:ui-monospace,SFMono-Regular,Consolas,monospace] text-[#c7c7d7]
+                 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#bd9af5]"
           :data-factory-control="control.id"
         >
           {{ control.label }}

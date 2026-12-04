@@ -38,13 +38,13 @@ if (error.value) {
         as="li"
         class="p-6"
       >
-        <p class="m-0 mb-2 font-mono text-[11px] leading-normal tracking-[0.05em] text-accent uppercase">
+        <p class="m-0 mb-2 font-mono text-2xs leading-normal tracking-wider text-accent uppercase">
           {{ feature.category }}
         </p>
-        <h3 class="m-0 mb-[18px] text-[21px] leading-[1.2]">
+        <h3 class="m-0 mb-4 text-xl/tight">
           {{ feature.title }}
         </h3>
-        <dl class="m-0 grid gap-3 text-[14px] leading-[1.55]">
+        <dl class="m-0 grid gap-3 text-sm/relaxed">
           <div>
             <dt class="font-semibold">
               Challenge
