@@ -47,7 +47,7 @@
           >
         </NuxtLink>
       </div>
-      <p id="built-on-label" class="m-0 text-center text-[13px] text-muted-foreground">
+      <p id="built-on-label" class="m-0 text-center text-[13px] text-[#6a6974]">
         Built on foundation governed technologies.
       </p>
     </div>
