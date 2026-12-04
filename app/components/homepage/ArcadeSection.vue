@@ -229,7 +229,7 @@ onBeforeUnmount(() => {
         >
           {{ scene.narration }}
         </p>
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-1 border-0 border-t border-solid border-factory-divider py-2">
+        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-1 border-0 border-t border-solid border-factory-divider pt-6 pb-2">
           <UiButton
             type="button"
             variant="arcade"
