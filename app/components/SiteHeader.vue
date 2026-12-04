@@ -10,7 +10,7 @@ import { goosePaths } from '~/utils/goose-sprite.mjs';
       aria-label="Flok home"
     >
       <svg
-        class="size-[37px] text-accent max-[761px]:size-[30px]"
+        class="size-11 shrink-0 text-accent max-[761px]:size-9"
         viewBox="-2 0 30 30"
         shape-rendering="crispEdges"
         aria-hidden="true"
