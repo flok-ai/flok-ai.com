@@ -1,8 +1,10 @@
 <template>
-  <section class="border-0 border-y border-solid border-border bg-[#ecebf2]" aria-label="Built on open source technologies">
-    <div class="page-shell flex min-h-[98px] items-center justify-center gap-[58px] py-5 max-[761px]:flex-col max-[761px]:gap-[22px] max-[761px]:py-[22px]">
-      <span class="text-[13px] whitespace-nowrap text-muted-foreground">Built on</span>
-      <div class="flex items-center gap-[60px] max-[761px]:flex-wrap max-[761px]:justify-center max-[761px]:gap-7 max-[371px]:gap-[18px]">
+  <section class="border-0 border-y border-solid border-border bg-[#ecebf2]" aria-labelledby="built-on-label">
+    <div class="page-shell flex flex-col items-center gap-5 py-6">
+      <p id="built-on-label" class="m-0 text-center text-[13px] text-muted-foreground">
+        Built on foundation governed technologies.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-[60px] max-[761px]:gap-7 max-[371px]:gap-[18px]">
         <NuxtLink
           class="inline-flex items-center gap-2.5 text-[19px] font-medium tracking-[-0.4px] hover:text-accent max-[761px]:gap-[7px] max-[761px]:text-[15px] max-[371px]:text-[12px]"
           to="https://kubernetes.io/"
