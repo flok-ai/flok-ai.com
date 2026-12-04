@@ -20,7 +20,7 @@ Read the [Nuxt and Vue conventions](./.agents/rules/nuxt-vue.md) and use the [Vu
 
 ## Before review
 
-- Run lint, both controller checks in `scripts/` and the static build. Check any changed interaction in a browser (see [HANDOFF.md](./HANDOFF.md#verification-before-review)).
+- Run the [quality checks](./README.md#quality-checks) and follow the [browser verification guidance](./HANDOFF.md#verification-before-review) for changed interactions.
 - Deployment requires explicit release authorization.
 
 ## Shared instructions

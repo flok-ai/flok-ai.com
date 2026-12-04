@@ -6,6 +6,7 @@
 - A section owns its markup, local state, and lifecycle. Put section-specific helpers beside the section when they are easier to test or read separately. Put shared helpers in `app/utils/` once they have shared callers.
 - Use `app/components/` for auto-discovered Vue components. A feature with a Vue section and private modules can live together under `app/features/` and be imported explicitly.
 - Use props and events at component boundaries. Use `defineModel()` when the parent and child share a genuine two-way binding. Keep route state and metadata with the page.
+- When moving or renaming a component, search for both its file path and its Nuxt auto-imported name. Update usages, agent skill examples, and links in the design and handoff docs that describe the current implementation.
 
 ## Nuxt Content
 

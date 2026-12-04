@@ -24,7 +24,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 
 | Path | Purpose |
 | --- | --- |
-| [content/index.md](./content/index.md) | Hero copy, links, and page metadata |
+| [content/index.md](./content/index.md) | Hero and Factory Field copy, hero link, and page metadata |
 | [content/homepage/principles.md](./content/homepage/principles.md) | Principles heading, introduction, and cards |
 | [content/homepage/workflow.yml](./content/homepage/workflow.yml) | Workflow stage labels, descriptions, example artifacts, and status messages |
 | [content/homepage/features.yml](./content/homepage/features.yml) | Platform feature cards and requirements link |

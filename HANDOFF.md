@@ -5,7 +5,7 @@ The website is a Nuxt 4 and Nuxt Content app in `flok-ai/flok-ai.com`. The curre
 ## Current implementation
 
 - [README.md](./README.md) documents setup, checks, and licensing.
-- [content/index.md](./content/index.md) and [content/homepage/principles.md](./content/homepage/principles.md) drive the Hero and Principles components through typed schemas in [content.config.ts](./content.config.ts). The remaining sections are composed in [app/app.vue](./app/app.vue). Editorial routes and migration from julie.io are deferred.
+- [content/index.md](./content/index.md) and [content/homepage/principles.md](./content/homepage/principles.md) drive the Hero, Factory Field, and Principles components through typed schemas in [content.config.ts](./content.config.ts). The remaining sections are composed in [app/app.vue](./app/app.vue). Editorial routes and migration from julie.io are deferred.
 - [JustInTimeAccessSection.vue](./app/components/homepage/JustInTimeAccessSection.vue) owns just-in-time access playback and controls. Its [timeline](./app/features/arcade/timeline.ts) and [Canvas renderer](./app/features/arcade/scene-canvas.ts) live in `app/features/arcade/`. [IsolationSection.vue](./app/components/homepage/IsolationSection.vue) owns the isolation illustration and its scroll animation lifecycle. [WorkflowSection.vue](./app/components/homepage/WorkflowSection.vue) queries the stage copy from [workflow.yml](./content/homepage/workflow.yml). [WorkflowBoard.vue](./app/components/homepage/WorkflowBoard.vue) owns stage order, the human Review checkpoint, and playback.
 - The release homepage shows the Hero, Factory Field, Built on, Architecture, Platform Features, and project invitation. Just-in-time access follows Architecture. Principles, the isolation illustration, and the interactive workflow remain in the code for later use. The hero links to Architecture. The header links to Architecture and Platform Features.
 - [scripts/](./scripts/) contains the workflow and isolation controller checks and the Factory Field simulation checks. Use Nuxt for local and static previews.
@@ -24,7 +24,7 @@ The Nuxt build targets the site root at `https://flok-ai.github.io/` and emits `
 - “Built on” strip: Kubernetes, Argo Workflows and goose logos.
 - Keep the original three-agent isolation illustration as WIP, in addition to the arcade scene. Planner purple, coder teal, proposed reviewer pink. Do not silently remove it.
 - Keep the SDLC workflow, principles and existing links. This is a landing page, not a complete content migration.
-- The arcade and Factory Field share the pixel goose silhouette: small head, long slender upright neck, compact trailing body, orange beak/feet, pale narrow underside. Prefer it for the arcade scene over the older duck-like sprite. The header shares the Factory Field goose silhouette and uses the site accent color. The raster hero and isolation artwork are separate assets.
+- The arcade and Factory Field share the pixel goose silhouette: small head, long slender upright neck, compact trailing body, orange beak/feet, pale narrow underside. Prefer it for the arcade scene over the older duck-like sprite. The header shares the Factory Field goose silhouette and uses the site accent color. The hero uses the two-modes SVG. The raster isolation artwork is separate.
 
 ### Palette decision
 
