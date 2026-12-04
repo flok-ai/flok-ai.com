@@ -6,17 +6,17 @@ export const field = {
 
 export const doors = [
   {
-    x: 689,
+    x: 790,
     permission: 'contents:read',
     action: 'read code',
   },
   {
-    x: 888,
+    x: 957,
     permission: 'contents:write',
     action: 'push code',
   },
   {
-    x: 1115,
+    x: 1124,
     permission: 'pull_requests:write',
     action: 'open a pull request',
   },

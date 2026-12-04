@@ -64,8 +64,7 @@ export function createArcadeCanvas (canvas: HTMLCanvasElement) {
     ctx.restore();
   }
 
-  function drawTrack () {
-    rect(55, field.floor, 1138, 2, palette.wall);
+  function drawConveyor () {
     rect(99, 138, 43, 72, '#121720');
 
     ctx.fillStyle = '#526078';
@@ -200,7 +199,7 @@ export function createArcadeCanvas (canvas: HTMLCanvasElement) {
 
   function draw (scene: ArcadeScene, pose: ArcadeScene['poses'][number]) {
     rect(0, 0, field.width, field.height, palette.background);
-    drawTrack();
+    drawConveyor();
     drawBroker(scene);
     drawDoors(scene.door);
     drawGoose(scene, pose);
