@@ -161,27 +161,7 @@ onBeforeUnmount(() => {
         :data-agent-role="scene.role"
         :data-door-finished="finished"
       >
-        <div
-          ref="viewport"
-          class="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-300"
-          tabindex="0"
-          role="region"
-          aria-label="Arcade scene. Scroll horizontally on small screens."
-        >
-          <canvas
-            ref="canvas"
-            class="arcade-canvas block h-auto w-full min-w-3xl"
-            :width="field.width"
-            :height="field.height"
-            data-doors-canvas
-            role="img"
-            aria-labelledby="doors-title doors-description"
-          >The planner and coder show their Kubernetes identity tokens at the broker and receive separate GitHub access tokens.</canvas>
-        </div>
-        <p id="doors-description" class="sr-only">
-          A purple planner goose and a teal coder goose emerge from Kubernetes carrying yellow identity coins. A token broker verifies each identity and returns a separate GitHub key. Both keep their coins. The planner can read code and is denied at the next door. The coder can read code, push changes, and open a pull request in repo-a. Use Pause or Next scene to explore still frames.
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pb-5 font-mono text-xs text-slate-300 md:text-sm">
+        <div class="flex flex-wrap items-center justify-end gap-x-8 gap-y-2 font-mono text-xs text-slate-300 md:text-sm">
           <span class="inline-flex items-center gap-2.5">
             <svg
               class="size-5 shrink-0"
@@ -206,6 +186,26 @@ onBeforeUnmount(() => {
             GitHub access token
           </span>
         </div>
+        <div
+          ref="viewport"
+          class="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-300"
+          tabindex="0"
+          role="region"
+          aria-label="Arcade scene. Scroll horizontally on small screens."
+        >
+          <canvas
+            ref="canvas"
+            class="arcade-canvas block h-auto w-full min-w-3xl"
+            :width="field.width"
+            :height="field.height"
+            data-doors-canvas
+            role="img"
+            aria-labelledby="doors-title doors-description"
+          >The planner and coder show their Kubernetes identity tokens at the broker and receive separate GitHub access tokens.</canvas>
+        </div>
+        <p id="doors-description" class="sr-only">
+          A purple planner goose and a teal coder goose emerge from Kubernetes carrying yellow identity coins. A token broker verifies each identity and returns a separate GitHub key. Both keep their coins. The planner can read code and is denied at the next door. The coder can read code, push changes, and open a pull request in repo-a. Use Pause or Next scene to explore still frames.
+        </p>
         <p
           class="sr-only"
           data-door-status
@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
         >
           {{ scene.narration }}
         </p>
-        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-1 py-4">
+        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-1 py-2">
           <UiButton
             type="button"
             variant="arcade"
