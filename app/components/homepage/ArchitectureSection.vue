@@ -32,7 +32,7 @@ if (error.value) {
     </div>
 
     <div class="grid grid-cols-1 items-start gap-6 min-[901px]:grid-cols-[minmax(0,3fr)_minmax(220px,1fr)]">
-      <UiCard as="figure" class="m-0 bg-white p-[clamp(8px,1.5vw,18px)]">
+      <UiCard as="figure" class="m-0 bg-white p-2 sm:p-3 lg:p-4">
         <img
           class="block h-auto w-full"
           src="/images/diagrams/architecture.svg"
@@ -50,12 +50,12 @@ if (error.value) {
       </UiCard>
 
       <div id="workflow-sequence">
-        <h3 class="mt-2 mb-3.5 text-[18px]">
+        <h3 class="mt-2 mb-3.5 text-lg">
           {{ architecture.sequence.heading }}
         </h3>
-        <ol class="m-0 ps-[27px] text-[14px] leading-normal">
+        <ol class="m-0 ps-7 text-sm leading-normal">
           <li v-for="(step, index) in architecture.sequence.steps" :key="step" class="relative mb-2.5 marker:text-transparent">
-            <span class="absolute -start-[27px] top-0.5 grid size-[18px] place-items-center rounded-full bg-[#3a42b0] font-mono text-[11px] leading-[normal] font-bold text-white" aria-hidden="true">{{ index + 1 }}</span>
+            <span class="absolute -start-7 top-0.5 grid size-4.5 place-items-center rounded-full bg-indigo-700 font-mono text-2xs leading-normal font-bold text-white" aria-hidden="true">{{ index + 1 }}</span>
             {{ step }}
           </li>
         </ol>
