@@ -238,10 +238,10 @@
 .t-heading { @apply fill-foreground text-[15px] font-bold; }
 .t-label { @apply fill-foreground text-sm font-semibold; }
 .t-body { @apply fill-foreground text-[15px]; }
-.t-muted { @apply fill-muted-foreground text-sm; }
-.t-small { @apply fill-muted-foreground text-[13px]; }
+.t-muted { @apply fill-foreground/75 text-sm; }
+.t-small { @apply fill-foreground/75 text-[13px]; }
 
-.box-pair, .box-cloud, .box-github { @apply fill-background; }
+.box-pair, .box-cloud, .box-github { @apply fill-accent-soft; }
 .box-pair, .box-cloud, .box-github, .arrow { stroke-width: 1.5; }
 .box-pair, .arrow-pair { @apply stroke-indigo-700; }
 .box-cloud, .arrow-cloud { @apply stroke-accent; }
