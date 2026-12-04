@@ -45,7 +45,7 @@ defineProps<{
         </div>
 
         <div
-          class="min-h-0 overflow-auto border border-solid border-border bg-white p-3"
+          class="min-h-0 overflow-auto border border-solid border-border bg-card p-3"
           :class="{ 'sm:flex-1 sm:overflow-hidden': fitOnDesktop }"
           tabindex="0"
           role="region"

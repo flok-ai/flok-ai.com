@@ -199,17 +199,16 @@
 
 .t-mono { font-family: "Roboto Mono", Courier, monospace; }
 .t-sans { font-family: "Source Sans 3", Helvetica, Arial, sans-serif; }
-.t-label { @apply fill-slate-50 text-sm font-semibold; }
-.t-body { @apply fill-slate-50 text-[15px]; }
-.t-muted { @apply fill-slate-300 text-sm; }
-.t-small { @apply fill-slate-300 text-[13px]; }
+.t-label { @apply fill-foreground text-sm font-semibold; }
+.t-body { @apply fill-foreground text-[15px]; }
+.t-muted { @apply fill-muted-foreground text-sm; }
+.t-small { @apply fill-muted-foreground text-[13px]; }
 
-.box { @apply fill-slate-800; }
-.box { @apply stroke-brand-teal/55; }
-.arrow { @apply stroke-brand-teal; }
+.box { @apply fill-card stroke-accent/65 dark:stroke-accent/55; }
+.arrow { @apply stroke-accent; }
 .box, .arrow {
   stroke-width: 1.5;
 }
-.arrow-head { @apply fill-brand-teal; }
-.diagram-icon { @apply text-brand-teal; }
+.arrow-head { @apply fill-accent; }
+.diagram-icon { @apply text-accent; }
 </style>

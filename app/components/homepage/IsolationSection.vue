@@ -92,7 +92,7 @@ onBeforeUnmount(() => stopAnimation?.());
             <strong class="block font-mono text-lg font-semibold tracking-tight max-md:text-base">flok platform</strong><span class="mt-2 block font-mono text-2xs leading-normal text-indigo-700 max-md:text-[8px]">GitHub broker · identity → policy → token</span>
           </div>
         </div>
-        <p class="mx-0 mt-4 mb-2 text-center font-mono text-3xs leading-relaxed tracking-widest text-muted-foreground max-md:text-[7px] max-md:tracking-[0.6px]">
+        <p class="mx-0 mt-4 mb-2 text-center font-mono text-3xs leading-relaxed tracking-widest text-slate-600 max-md:text-[7px] max-md:tracking-[0.6px]">
           ROLE-SCOPED TOKENS, ISSUED JUST IN TIME
         </p>
         <svg
@@ -121,11 +121,11 @@ onBeforeUnmount(() => stopAnimation?.());
           />
         </div>
         <div class="relative m-auto h-6 w-2/3 border-0 border-t border-solid border-zinc-400 after:absolute after:top-0 after:left-1/2 after:h-6 after:w-px after:bg-zinc-400 after:content-['']" aria-hidden="true" />
-        <div class="m-auto w-55 rounded-md border border-solid border-border bg-card px-3 py-3.5 text-center max-md:w-50">
-          <strong class="text-xl font-semibold max-md:text-lg">GitHub</strong><span class="mt-2 block font-mono text-3xs text-muted-foreground">Assigned repository only</span>
+        <div class="m-auto w-55 rounded-md border border-solid border-slate-300 bg-white px-3 py-3.5 text-center text-factory max-md:w-50">
+          <strong class="text-xl font-semibold max-md:text-lg">GitHub</strong><span class="mt-2 block font-mono text-3xs text-slate-600">Assigned repository only</span>
         </div>
         <div
-          class="mt-6 flex items-center justify-center gap-6 font-mono text-3xs leading-relaxed text-muted-foreground
+          class="mt-6 flex items-center justify-center gap-6 font-mono text-3xs leading-relaxed text-slate-600
           max-md:mt-5 max-md:flex-wrap max-md:gap-3 max-md:text-[7px]
           max-[481px]:gap-2 [&>span]:flex [&>span]:items-center [&>span]:gap-1.5"
         >

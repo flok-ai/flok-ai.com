@@ -17,6 +17,7 @@ svg {
   --platform-bg: #f8fafc;
   --cluster-bg: #f1f5f9;
   --step: #006d62;
+  --step-text: #ffffff;
   --agent-arrow: #006d62;
   --planner: #7053a8;
   --coder: #006d62;
@@ -33,7 +34,7 @@ svg {
 .t-ns, .t-small { fill: var(--ui-text-muted); }
 .t-arrow, .t-small { font-size: 13px; }
 .t-arrow { fill: var(--ui-text-toned); }
-.t-step { fill: rgb(255, 255, 255); font-size: 12px; font-weight: 700; }
+.t-step { fill: var(--step-text); font-size: 12px; font-weight: 700; }
 .box-ext { fill: var(--ui-bg-elevated); }
 .box-ext, .box-support { stroke: var(--ui-border-accented); stroke-width: 1.5px; }
 .box-support { fill: var(--ui-bg); }
@@ -68,6 +69,8 @@ svg {
     --platform-bg: #202735;
     --cluster-bg: #202735;
     --agent-arrow: #57d9c6;
+    --step: #57d9c6;
+    --step-text: #191d29;
     --planner: #bd9af5;
     --coder: #57d9c6;
     --reviewer: #ef9dcd;

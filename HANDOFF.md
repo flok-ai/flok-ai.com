@@ -19,8 +19,8 @@ The Nuxt build targets the site root at `https://flok-ai.github.io/` and emits `
 
 ## Preserve the visual decisions
 
-- Cool off-white page (Tailwind slate-50), navy ink, and a teal accent. Keep the orange dot in the `flok.` wordmark.
-- Hero: “Agents move. You steer.” The header starts in slate and the hero fades into the Factory Field’s navy. The two-modes diagram, logo goose, and calls to action use the coder goose’s bright teal. The closing invitation repeats the factory navy.
+- Follow the visitor’s system color preference. Light mode uses cool off-white (Tailwind slate-50), navy ink, and dark teal. Dark mode uses the factory navy, slate cards, and the coder goose’s bright teal. Keep the orange dot in the `flok.` wordmark.
+- Hero: “Agents move. You steer.” In light mode the opening and closing invitation use light surfaces. In dark mode the header starts in slate and the hero fades into the Factory Field’s navy. The Factory Field uses its own navy and goose colors in both modes.
 - “Built on” strip: Kubernetes, Argo Workflows and goose logos.
 - Keep the original three-agent isolation illustration as WIP, in addition to the arcade scene. Planner purple, coder teal, proposed reviewer pink. Do not silently remove it.
 - Keep the SDLC workflow, principles and existing links. This is a landing page, not a complete content migration.
@@ -31,6 +31,7 @@ The Nuxt build targets the site root at `https://flok-ai.github.io/` and emits `
 | Date | Decision and reason |
 | --- | --- |
 | 4 December 2026 | Try the Factory Field palette across the homepage so the hero and animation feel connected. Use a cool off-white for reading sections and carry the three goose colors into the planner, coder, and reviewer pods in the architecture diagram. |
+| 4 December 2026, following palette review | Try complete light and dark themes that follow the system setting. A light homepage gives the Factory Field a distinct backdrop, while a navy page carries the arcade feel through the dark theme. |
 
 ## Factory Field
 

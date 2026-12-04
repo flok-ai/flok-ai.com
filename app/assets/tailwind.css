@@ -10,7 +10,9 @@
   --color-foreground: var(--color-factory);
   --color-primary: var(--color-foreground);
   --color-primary-foreground: var(--color-background);
-  --color-accent: #006d62;
+  --color-teal-ink: #006d62;
+  --color-accent: var(--color-teal-ink);
+  --color-accent-foreground: var(--color-white);
   --color-accent-soft: #addec9;
   --color-muted-foreground: var(--color-slate-600);
   --color-border: var(--color-slate-300);
@@ -29,12 +31,25 @@
 /* Keep the current browser defaults for typography and embedded diagrams. */
 @layer base {
   :root {
+    color-scheme: light;
     color: var(--color-foreground);
     background: var(--color-background);
     font-family: var(--font-sans);
     font-synthesis: none;
     scroll-behavior: smooth;
     @apply scroll-pt-8;
+
+    @variant dark {
+      color-scheme: dark;
+      --color-background: var(--color-factory);
+      --color-foreground: var(--color-slate-50);
+      --color-accent: var(--color-brand-teal);
+      --color-accent-foreground: var(--color-factory);
+      --color-muted-foreground: var(--color-slate-300);
+      --color-border: var(--color-slate-700);
+      --color-card: var(--color-slate-800);
+      --color-focus: var(--color-brand-orange);
+    }
   }
 
   * {

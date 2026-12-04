@@ -12,7 +12,7 @@ const props = defineProps<{
 
 const roleColors = {
   planner: '[--role:var(--color-violet-700)]',
-  coder: '[--role:var(--color-accent)]',
+  coder: '[--role:var(--color-teal-ink)]',
   reviewer: '[--role:var(--color-pink-700)]',
 };
 
@@ -24,7 +24,7 @@ const proposed = computed(() => props.role === 'reviewer');
     class="flex min-w-0 flex-col px-3 max-lg:px-2 max-md:px-1.5 max-[481px]:px-1"
     :class="roleColors[role]"
   >
-    <div class="relative overflow-hidden rounded-md border border-solid border-(--role) bg-white">
+    <div class="relative overflow-hidden rounded-md border border-solid border-(--role) bg-white text-slate-600">
       <div
         class="relative flex min-h-10 items-center gap-2 px-3 pt-4 max-lg:gap-1.5 max-lg:px-2
                max-md:min-h-9 max-md:gap-1.5 max-md:px-2 max-md:pt-3 max-[481px]:px-1.5"
@@ -68,7 +68,7 @@ const proposed = computed(() => props.role === 'reviewer');
           >
         </div><span class="pod-floor" aria-hidden="true" />
       </div>
-      <p class="m-0 mb-3 px-1.5 text-center font-mono text-3xs leading-normal text-muted-foreground max-md:text-[7px] max-md:tracking-[-0.2px] max-[481px]:text-[6px]">
+      <p class="m-0 mb-3 px-1.5 text-center font-mono text-3xs leading-normal max-md:text-[7px] max-md:tracking-[-0.2px] max-[481px]:text-[6px]">
         serviceAccount: {{ role }}{{ proposed ? '*' : '' }}
       </p>
     </div>
@@ -79,7 +79,7 @@ const proposed = computed(() => props.role === 'reviewer');
       aria-hidden="true"
     />
     <UiCard
-      class="relative min-h-34 grow rounded-md border-border p-3 max-lg:p-2.5 max-md:min-h-33 max-md:px-2 max-md:py-2.5 max-[481px]:px-1.5"
+      class="relative min-h-34 grow rounded-md border-slate-300 bg-white p-3 text-slate-600 max-lg:p-2.5 max-md:min-h-33 max-md:px-2 max-md:py-2.5 max-[481px]:px-1.5"
       :class="{ 'border-dashed': proposed }"
     >
       <p
@@ -98,12 +98,12 @@ const proposed = computed(() => props.role === 'reviewer');
           <path d="m11 12 8 8m-3-3 2-2m-5-1 2-2" />
         </svg>{{ proposed ? 'PROPOSED TOKEN' : 'JIT TOKEN' }} <span v-if="access" class="ml-auto border border-solid border-current px-1 py-1 text-[7px] max-lg:text-[6px] max-md:ml-0 max-[481px]:ml-auto">{{ access }}</span>
       </p>
-      <ul class="m-0 list-none p-0 font-mono text-2xs leading-[1.9] wrap-anywhere text-muted-foreground max-md:text-3xs max-[481px]:text-[8px]">
+      <ul class="m-0 list-none p-0 font-mono text-2xs leading-[1.9] wrap-anywhere max-md:text-3xs max-[481px]:text-[8px]">
         <li v-for="permission in permissions" :key="permission">
           {{ permission }}
         </li>
       </ul>
-      <p v-if="proposed" class="m-0 mt-2 font-mono text-[8px] text-muted-foreground max-md:text-[7px] max-[481px]:text-[6px]">
+      <p v-if="proposed" class="m-0 mt-2 font-mono text-[8px] max-md:text-[7px] max-[481px]:text-[6px]">
         Illustrative policy
       </p>
     </UiCard>
