@@ -3,11 +3,11 @@ import { goosePaths } from '~/utils/goose-sprite.mjs';
 </script>
 
 <template>
-  <div class="dark:bg-slate-800">
+  <div id="top" class="dark:bg-slate-800">
     <header class="page-shell flex h-28 items-center justify-between max-md:h-21">
       <a
         class="inline-flex items-center gap-3 text-5xl/none font-extrabold tracking-[-3.5px] max-md:text-[39px] max-md:tracking-[-2.7px]"
-        href="#"
+        href="#top"
         aria-label="Flok home"
       >
         <svg
@@ -22,10 +22,13 @@ import { goosePaths } from '~/utils/goose-sprite.mjs';
           <path :d="goosePaths.eye" class="fill-factory" />
         </svg><span>flok<span class="text-brand-orange">.</span></span>
       </a>
-      <nav class="flex items-center gap-3 text-xs font-medium min-[371px]:gap-5 md:gap-8 md:text-sm" aria-label="Main navigation">
-        <a class="hover:text-accent max-md:hidden" href="#workflow-sequence">The workflow</a>
-        <a class="border-0 hover:text-accent md:border-l md:border-solid md:border-border md:pl-8" href="https://github.com/flok-ai">GitHub <span class="ml-2" aria-hidden="true">↗</span></a>
-      </nav>
+      <div class="flex items-center gap-2 text-xs font-medium sm:gap-5 md:gap-8 md:text-sm">
+        <nav class="flex items-center gap-2 sm:gap-5 md:gap-8" aria-label="Main navigation">
+          <a class="hover:text-accent" href="#architecture">Architecture</a>
+          <a class="hover:text-accent" href="#features">Features</a>
+        </nav>
+        <a class="border-0 hover:text-accent md:border-l md:border-solid md:border-border md:pl-8" href="https://github.com/flok-ai">GitHub <span class="ml-2 max-md:hidden" aria-hidden="true">↗</span></a>
+      </div>
     </header>
   </div>
 </template>
