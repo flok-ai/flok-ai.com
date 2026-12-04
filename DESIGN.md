@@ -58,7 +58,8 @@ colors:
 - **Light mode.** Cool off-white is the reading surface. Navy is the ink and dark teal is the accent. Use white cards and slate borders and secondary text.
 - **Dark mode.** The header starts in slate and the hero fades into factory navy. Slate cards stand apart from the navy page. Bright coder teal is the accent. Follow the system preference across the page, including embedded diagrams.
 - **Factory colors.** Preserve the fixed demo palettes through theme changes. Use role colors for goose bodies, occupied enclosures, and keys carried by agents. Use gold for the Kubernetes coin and blue for the generic GitHub key in the legend. Pair grant and denial colors with a symbol or narration.
-- **Brand details.** The wordmark dot stays orange. The header goose uses the theme accent and the favicon uses bright teal on navy. In the architecture diagram, distinguish agent roles with appropriate tints and keep vendor logo colors.
+- **Brand details.** The wordmark dot stays orange. Reuse the [shared goose silhouette](./app/utils/goose-sprite.mjs) in the header, favicon, and demos. In the header, use the theme accent for the body and belly. Give the bright teal [favicon](./public/favicon.svg) padding inside its navy tile. When changing the silhouette, check the header and favicon together at their displayed sizes.
+- **Illustrations and assets.** In the architecture diagram, distinguish agent roles with appropriate tints and keep vendor logo colors. Record the source and license of imported artwork alongside the asset. See the [handoff notes on asset provenance](./HANDOFF.md#technical-content-and-boundaries).
 
 Use the Tailwind theme and standard slate utilities for ordinary UI. The runtime theme is in `@app/assets/tailwind.css`.
 
