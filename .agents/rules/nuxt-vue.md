@@ -17,6 +17,8 @@
 ## Tailwind and shared UI
 
 - Use built-in Tailwind utilities and the default spacing scale for ordinary widths, margins, padding, and gaps. Start with `page-shell` for section width, `w-full` and a scale-based `max-w-*` for nested content, and Tailwind's standard breakpoints. Reserve arbitrary pixel sizes for geometry with a concrete rendering requirement, such as a readable diagram or pixel-aligned drawing.
+  - For a content block capped at roughly 600px, use `w-full max-w-xl` (36rem) in place of `max-w-[599px]`. Pick the preset that fits the layout.
+  - For a layout change on narrow screens, use `max-sm:grid-cols-1` (below 40rem) in place of `max-[599px]:grid-cols-1` when the standard breakpoint fits. Keep an exact breakpoint only if the content needs it, and record what fails at the nearest preset.
 - Use existing theme roles such as `bg-background`, `text-muted-foreground`, and `border-border` so UI colors follow the system theme. Keep brand and simulation colors in the existing palette. Keep eyebrow copy in normal case in the content and apply `uppercase` in the template.
 - Reuse the shared shadcn-vue [button](../../app/components/ui/UiButton.vue) and [card](../../app/components/ui/UiCard.vue) before adding local styles. The [Platform Features section](../../app/components/homepage/PlatformFeaturesSection.vue) shows the pattern with `page-shell`, `gap-6 md:gap-8`, `UiCard` with `p-6`, and `UiButton` with `variant="outline"` and `size="action"`.
 
