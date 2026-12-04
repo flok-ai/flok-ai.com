@@ -50,7 +50,7 @@ onBeforeUnmount(() => stopAnimation?.());
   <section id="isolation" class="page-shell pt-[85px] max-[761px]:pt-[52px]" aria-labelledby="isolation-title">
     <div class="mb-[38px] flex items-center justify-between gap-[50px] max-[761px]:mb-[26px] max-[761px]:block">
       <div>
-        <p class="eyebrow mb-5 max-[761px]:mb-5">
+        <p class="eyebrow">
           01 / Isolated by design
         </p>
         <h2 id="isolation-title" class="section-title text-[44px] max-[1001px]:text-[37px] max-[761px]:text-[36px] max-[481px]:text-[32px]">

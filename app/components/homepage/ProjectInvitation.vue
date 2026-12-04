@@ -5,7 +5,7 @@
     aria-labelledby="closing-title"
   >
     <div>
-      <p class="eyebrow mb-[15px] text-[9px] max-[761px]:mb-[15px]">
+      <p class="eyebrow mb-3 text-[9px]">
         Still exploring. Always building.
       </p><h2 id="closing-title" class="section-title text-[42px] max-[761px]:text-[34px]">
         Come flock around.

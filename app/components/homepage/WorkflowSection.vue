@@ -19,7 +19,7 @@ if (error.value) {
   <section id="workflow" class="page-shell pt-[90px] pb-20 max-[761px]:py-[55px]" aria-labelledby="workflow-title">
     <div class="mb-[38px] flex items-end justify-between gap-[50px] max-[761px]:mb-[26px] max-[761px]:block">
       <div>
-        <p class="eyebrow mb-5 max-[761px]:mb-5">
+        <p class="eyebrow">
           02 / The workflow
         </p><h2 id="workflow-title" class="section-title">
           A little autonomy.<br>A lot of intention.
