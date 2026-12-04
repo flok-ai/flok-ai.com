@@ -35,6 +35,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 | [app/features/](./app/features/) | Factory Field, Isolation, Arcade, and SDLC workflow animation code |
 | [app/assets/tailwind.css](./app/assets/tailwind.css) | Tailwind theme, base styles, and shared utilities |
 | [public/images/](./public/images/) | Artwork, logos, and attribution |
+| [docs/animation-prompts/](./docs/animation-prompts/) | Reusable animation briefs and original arcade prompts |
 
 [HANDOFF.md](./HANDOFF.md) records the design and interaction decisions. [VERIFICATION.md](./VERIFICATION.md) records current checks and historical prototype results.
 
