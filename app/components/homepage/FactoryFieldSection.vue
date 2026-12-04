@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Collections } from '@nuxt/content';
-import { FIELD } from '~/features/factory-field/engine.mjs';
+import { COLORS, FIELD } from '~/features/factory-field/engine.mjs';
 import { mountFactoryField } from '~/features/factory-field/field-view.mjs';
 
 defineProps<{ copy: Collections['homepage']['factoryField'] }>();
@@ -35,7 +35,7 @@ onBeforeUnmount(() => dispose?.());
 <template>
   <section id="factory-field" class="bg-[#191d29] text-[#e3e3ed]" aria-labelledby="factory-field-title">
     <header class="page-shell pt-14 md:pt-20">
-      <p class="eyebrow text-accent-soft">
+      <p class="eyebrow text-(color:--factory-eyebrow)" :style="{ '--factory-eyebrow': COLORS.coder }">
         {{ copy.eyebrow }}
       </p>
       <h2 id="factory-field-title" class="section-title">
