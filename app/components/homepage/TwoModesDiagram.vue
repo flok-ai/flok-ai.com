@@ -6,25 +6,7 @@
     class="block h-auto w-full max-w-[600px] justify-self-center"
   >
     <title id="two-modes-title">Two modes of working with AI</title>
-    <desc id="two-modes-desc"> On the left, I pair with one coding agent in an interactive session on my laptop and write scoped issues to GitHub. On the right, a stack of autonomous agents in the cloud pulls issues from GitHub and opens pull requests back on GitHub. </desc>
-    <svg
-      x="52"
-      y="6"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      class="diagram-icon"
-    >
-      <path
-        fill="none"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zm2.054 10.987H3.946"
-      />
-    </svg>
-    <text x="80" y="21" class="t-mono t-heading">Interactive session</text>
+    <desc id="two-modes-desc"> On the left, I pair with one coding agent on my laptop and write scoped issues to GitHub. On the right, a stack of autonomous agents in the cloud pulls issues from GitHub and opens pull requests back on GitHub. </desc>
     <text
       x="150"
       y="42"
@@ -96,24 +78,6 @@
       text-anchor="middle"
       class="t-sans t-body"
     >me + coding agent</text>
-    <svg
-      x="346"
-      y="6"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      class="diagram-icon"
-    >
-      <path
-        fill="none"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"
-      />
-    </svg>
-    <text x="374" y="21" class="t-mono t-heading">Headless sessions</text>
     <text
       x="436"
       y="42"
@@ -235,7 +199,6 @@
 
 .t-mono { font-family: "Roboto Mono", Courier, monospace; }
 .t-sans { font-family: "Source Sans 3", Helvetica, Arial, sans-serif; }
-.t-heading { @apply fill-foreground text-[15px] font-bold; }
 .t-label { @apply fill-foreground text-sm font-semibold; }
 .t-body { @apply fill-foreground text-[15px]; }
 .t-muted { @apply fill-foreground/75 text-sm; }
