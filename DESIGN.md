@@ -184,6 +184,8 @@ motion:
 
 Write plainly, precisely, and with a little playfulness. Use the geese to show the system and use the copy to explain why it matters. Lead with concrete benefits such as limiting what a task can affect and giving review a fresh sandbox. Use sentence case for new headings and action labels, with branded names and literal permission strings retaining their spelling.
 
+Review headings, diagram labels, and calls to action together with the adjacent section. Use consistent terms across them. The hero introduces moving the whole workflow into the factory, so the diagram labels describe the work the developer and agents do. Let the copy explain the benefit the illustration leaves implicit.
+
 Use **Factory Field**, **sandbox**, and **token broker**. Call the yellow K coin the **Kubernetes identity token** and the key the **GitHub access token**. The broker verifies the identity with Kubernetes and requests a separate GitHub token scoped to the repository and role. The goose keeps the coin. Describe isolation and authorization as distinct controls.
 
 Describe the demos as illustrations. Keep planned features, including automated review in the architecture, visibly identified as planned. In the Factory Field, **Approved** means a reviewed pull request is ready for human review. Keep unsupported performance claims out of the copy.

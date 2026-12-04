@@ -10,6 +10,11 @@
 
 Read the [Nuxt and Vue conventions](./.agents/rules/nuxt-vue.md) and use the [Vue components skill](./.agents/skills/vue-components/SKILL.md) when adding or extracting a section.
 
+## Homepage release edits
+
+- When sections move or come out of the release, check the header navigation, hero action, section numbering, and in-page links against what actually renders. Keep dormant sections in the code unless their removal is part of the task.
+- During interactive pairing, use the current checkout for the task branch so Julie can review changes in her local Nuxt server. Coordinate before switching if another session is using the checkout.
+
 ## Relationship to the flok repository
 
 - [flok-ai/flok](https://github.com/flok-ai/flok) holds the architecture, the ADRs and the project's history, including superseded decisions. It's written for building flok, not for explaining it.
