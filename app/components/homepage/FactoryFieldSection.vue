@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import type { Collections } from '@nuxt/content';
 import { FIELD } from '~/features/factory-field/engine.mjs';
 import { mountFactoryField } from '~/features/factory-field/field-view.mjs';
+
+defineProps<{ copy: Collections['homepage']['factoryField'] }>();
 
 const host = useTemplateRef<HTMLElement>('host');
 let dispose: (() => void) | undefined;
@@ -30,7 +33,18 @@ onBeforeUnmount(() => dispose?.());
 </script>
 
 <template>
-  <section id="factory-field" class="bg-[#191d29] text-[#e3e3ed]" aria-label="Illustrative Flok software factory">
+  <section id="factory-field" class="bg-[#191d29] text-[#e3e3ed]" aria-labelledby="factory-field-title">
+    <header class="page-shell pt-14 md:pt-20">
+      <p class="eyebrow text-[#bd9af5]">
+        {{ copy.eyebrow }}
+      </p>
+      <h2 id="factory-field-title" class="section-title">
+        {{ copy.heading }}
+      </h2>
+      <p class="mt-3 mb-0 max-w-[65ch] text-[15px] leading-[1.7] text-[#c7c7d7]">
+        {{ copy.description }}
+      </p>
+    </header>
     <div
       ref="host"
       class="page-shell relative isolate min-w-0 font-[family-name:ui-monospace,SFMono-Regular,Consolas,monospace]"

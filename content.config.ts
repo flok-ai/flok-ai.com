@@ -12,6 +12,11 @@ export default defineContentConfig({
       type: 'page',
       source: 'index.md',
       schema: z.object({
+        factoryField: z.object({
+          eyebrow: z.string(),
+          heading: z.string(),
+          description: z.string(),
+        }),
         hero: z.object({
           eyebrow: z.string(),
           heading: z.tuple([z.string(), z.string()]),

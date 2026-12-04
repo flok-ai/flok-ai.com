@@ -33,11 +33,11 @@ useSeoMeta({
     <main id="main">
       <HomepageHeroSection v-if="landing" :hero="landing.homepage.hero" />
 
+      <!-- <HomepageArcadeSection /> -->
+      <HomepageFactoryFieldSection v-if="landing" :copy="landing.homepage.factoryField" />
       <HomepageBuiltOnTechnologies />
 
       <div class="grid grid-cols-1 gap-14 pt-14 md:gap-20 md:pt-20">
-        <!-- <HomepageArcadeSection /> -->
-        <HomepageFactoryFieldSection />
         <HomepagePrinciplesSection v-if="landing" :principles="landing.principles" />
         <HomepagePlatformFeaturesSection />
         <HomepageArchitectureSection />

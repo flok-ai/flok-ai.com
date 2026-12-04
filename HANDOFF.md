@@ -7,7 +7,7 @@ The website is a Nuxt 4 and Nuxt Content app in `flok-ai/flok-ai.com`. The curre
 - [README.md](./README.md) documents setup, checks, and licensing.
 - [content/index.md](./content/index.md) and [content/homepage/principles.md](./content/homepage/principles.md) drive the Hero and Principles components through typed schemas in [content.config.ts](./content.config.ts). The remaining sections are composed in [app/app.vue](./app/app.vue). Editorial routes and migration from julie.io are deferred.
 - [ArcadeSection.vue](./app/components/homepage/ArcadeSection.vue) owns the arcade playback and controls. Its [timeline](./app/features/arcade/timeline.ts) and [Canvas renderer](./app/features/arcade/room-canvas.ts) live in `app/features/arcade/`. [IsolationSection.vue](./app/components/homepage/IsolationSection.vue) owns the isolation illustration and its scroll animation lifecycle. [WorkflowSection.vue](./app/components/homepage/WorkflowSection.vue) queries the stage copy from [workflow.yml](./content/homepage/workflow.yml). [WorkflowBoard.vue](./app/components/homepage/WorkflowBoard.vue) owns stage order, the human Review checkpoint, and playback.
-- The release homepage shows the Hero, Built on, Factory Field, Principles, Platform Features, Architecture, and project invitation. The Arcade credentials exchange, isolation illustration, and interactive workflow remain in the code for later use. The workflow links point to the architecture sequence.
+- The release homepage shows the Hero, Factory Field, Built on, Principles, Platform Features, Architecture, and project invitation. The Arcade credentials exchange, isolation illustration, and interactive workflow remain in the code for later use. The workflow links point to the architecture sequence.
 - [scripts/](./scripts/) contains the workflow and isolation controller checks and the Factory Field simulation checks. Use Nuxt for local and static previews.
 - [CI](./.github/workflows/ci.yml) installs from the npm lockfile, runs ESLint, both controller checks, and the Factory Field simulation checks, and generates the Nuxt site using Node 24. [VERIFICATION.md](./VERIFICATION.md) records the checks and historical browser results.
 
@@ -28,7 +28,7 @@ The Nuxt build targets the site root at `https://flok-ai.github.io/` and emits `
 
 ## Factory Field
 
-Added on 4 December 2026 to show the software factory at work. The navy band spans the homepage between Built on and The Thinking. The grid and controls align to `page-shell`. Narrow viewports scroll inside the grid to keep the 37 sandboxes readable.
+Added on 4 December 2026 to show the software factory at work. The navy band spans the homepage between the hero and Built on. The grid and controls align to `page-shell`. Narrow viewports scroll inside the grid to keep the 37 sandboxes readable.
 
 [FactoryFieldSection.vue](./app/components/homepage/FactoryFieldSection.vue) provides the markup and owns the animation lifecycle. The [engine](./app/features/factory-field/engine.mjs) advances in deterministic steps and the [SVG view](./app/features/factory-field/field-view.mjs) draws the current state.
 
