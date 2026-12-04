@@ -161,10 +161,21 @@ onBeforeUnmount(() => {
         :data-agent-role="scene.role"
         :data-door-finished="finished"
       >
-        <div class="flex flex-wrap items-center justify-end gap-x-8 gap-y-2 font-mono text-xs text-slate-300 md:text-sm">
+        <div class="flex flex-col items-start gap-2 font-mono text-xs text-slate-300 md:text-sm">
           <span class="inline-flex items-center gap-2.5">
             <svg
-              class="size-5 shrink-0"
+              class="size-6 shrink-0 fill-sky-300"
+              viewBox="0 0 30 18"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <path :d="tokenArt.key" fill-rule="evenodd" />
+            </svg>
+            GitHub access token
+          </span>
+          <span class="inline-flex items-center gap-2.5">
+            <svg
+              class="size-6 shrink-0"
               viewBox="0 0 24 24"
               aria-hidden="true"
               shape-rendering="crispEdges"
@@ -173,17 +184,6 @@ onBeforeUnmount(() => {
               <path :d="tokenArt.letter" fill="#66421c" />
             </svg>
             Kubernetes identity token
-          </span>
-          <span class="inline-flex items-center gap-2.5">
-            <svg
-              class="h-4 w-6 shrink-0 fill-sky-300"
-              viewBox="0 0 30 18"
-              aria-hidden="true"
-              shape-rendering="crispEdges"
-            >
-              <path :d="tokenArt.key" fill-rule="evenodd" />
-            </svg>
-            GitHub access token
           </span>
         </div>
         <div
@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
         >
           {{ scene.narration }}
         </p>
-        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-1 py-2">
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-1 py-2">
           <UiButton
             type="button"
             variant="arcade"
