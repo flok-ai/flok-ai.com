@@ -204,7 +204,7 @@ onBeforeUnmount(() => {
           >The planner and coder show their Kubernetes identity tokens at the broker and receive separate GitHub access tokens.</canvas>
         </div>
         <p id="doors-description" class="sr-only">
-          A purple planner goose and a teal coder goose emerge from Kubernetes carrying yellow identity coins. A token broker verifies each identity and returns a separate GitHub key. Both keep their coins. The planner can read code and is denied at the next door. The coder can read code, push changes, and open a pull request in repo-a. Use Pause or Next scene to explore still frames.
+          A purple planner goose and a teal coder goose ride out on a short conveyor carrying yellow Kubernetes identity coins. A token broker verifies each identity and returns a separate GitHub key. Both keep their coins. The planner can read code and is denied at the next door. The coder can read code, push changes, and open a pull request in repo-a. Use Pause or Next scene to explore still frames.
         </p>
         <p
           class="sr-only"

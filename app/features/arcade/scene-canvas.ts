@@ -36,6 +36,9 @@ export function createArcadeCanvas (canvas: HTMLCanvasElement) {
   const coin = new Path2D(tokenArt.coin);
   const letter = new Path2D(tokenArt.letter);
   const key = new Path2D(tokenArt.key);
+  const beltTop = new Path2D('M96 180H207L228 197H111Z');
+  const beltEdge = new Path2D('M96 180H207L210 183H99Z');
+  const beltSlats = new Path2D('M103 182L118 197M123 182L138 197M143 182L158 197M163 182L178 197M183 182L198 197M203 182L218 197');
 
   function rect (x: number, y: number, width: number, height: number, color: string) {
     ctx.fillStyle = color;
@@ -63,9 +66,49 @@ export function createArcadeCanvas (canvas: HTMLCanvasElement) {
 
   function drawTrack () {
     rect(55, field.floor, 1138, 2, palette.wall);
-    // The original arcade pipe rotated so the opening faces the track.
-    rect(43, 122, 103, 41, palette.wall);
-    rect(142, 110, 14, 66, palette.edge);
+    rect(99, 138, 43, 72, '#121720');
+
+    ctx.fillStyle = '#526078';
+    ctx.fill(beltTop);
+    ctx.fillStyle = '#758198';
+    ctx.fill(beltEdge);
+    ctx.strokeStyle = '#313c50';
+    ctx.lineWidth = 2;
+    ctx.stroke(beltSlats);
+    rect(111, 197, 117, 15, '#293448');
+    rect(111, 197, 117, 3, '#667388');
+    rect(114, 204, 111, 5, '#212b3c');
+    for (const x of [
+      131,
+      173,
+      215,
+    ]) {
+      rect(x - 5, 200, 10, 10, palette.edge);
+      rect(x - 2, 203, 4, 4, '#313b4e');
+    }
+    rect(124, 212, 13, 4, palette.wall);
+    rect(210, 212, 13, 4, palette.wall);
+  }
+
+  function drawEntranceHousing () {
+    // The front wall hides the part of the belt and goose still inside the factory.
+    rect(44, 83, 98, 59, '#404b5f');
+    rect(44, 142, 72, 74, '#404b5f');
+    rect(50, 89, 86, 47, '#313b4e');
+    rect(50, 136, 60, 74, '#313b4e');
+    rect(44, 83, 98, 6, palette.edge);
+    rect(44, 210, 72, 6, palette.wall);
+    rect(110, 136, 32, 6, '#536176');
+    rect(110, 142, 6, 68, '#536176');
+    rect(60, 105, 7, 7, palette.coder);
+    rect(72, 105, 7, 7, palette.edge);
+    for (const y of [
+      168,
+      177,
+      186,
+    ]) {
+      rect(60, y, 31, 4, '#222b3c');
+    }
   }
 
   function drawBroker (scene: ArcadeScene) {
@@ -161,6 +204,7 @@ export function createArcadeCanvas (canvas: HTMLCanvasElement) {
     drawBroker(scene);
     drawDoors(scene.door);
     drawGoose(scene, pose);
+    drawEntranceHousing();
   }
 
   function resize (width: number, devicePixelRatio: number) {

@@ -45,7 +45,7 @@ Added on 4 December 2026 to show the software factory at work. The navy band spa
 
 ## Just-in-time access arcade
 
-The full-width factory navy band contains a single left-to-right track between the Kubernetes pipe, token broker, and three GitHub permission doors. The art and controls align to `page-shell`. The lane scrolls on narrow screens so the permission labels stay readable.
+The full-width factory navy band contains a single left-to-right track from a compact conveyor entrance past the token broker and three GitHub permission doors. The art and controls align to `page-shell`. The lane scrolls on narrow screens so the permission labels stay readable.
 
 - Run the planner and coder one at a time. Each goose arrives with its yellow Kubernetes identity coin. The broker verifies the role and issues a repo-a key, which appears separately. The goose keeps the coin.
 - The planner reads code and recoils at the push door. The coder reads, pushes, and opens a pull request in repo-a. The two broker diagrams remain available below the scene.
@@ -54,6 +54,7 @@ The full-width factory navy band contains a single left-to-right track between t
 | Context | Decision and reason |
 | --- | --- |
 | Arcade layout review | Reuse the earlier cabinet and doors on one track and step the animation to make the token flow easier to follow and reduce redraws. |
+| Entrance review | Use a short conveyor that extends into a compact, unlabeled housing so the goose has a visible starting point and the entrance fits before the broker. |
 
 ## Technical content and boundaries
 
@@ -65,7 +66,7 @@ Asset provenance files are included. ATTRIBUTION.txt currently says “Bot avata
 
 - Run `npm ci`, `npm run lint`, `npm run check:workflow`, `npm run check:isolation`, `npm run check:factory-field`, and `npm run build`. Verify the generated page and assets with `npm run preview`.
 - Check changed layouts at desktop and mobile widths. Keep intentional horizontal scrolling inside the arcade map and verify labels, keyboard focus, and screen-reader status.
-- For arcade changes, exercise pipe entry, coin retention, key issuance, planner write denial, coder PR access, and completion. Verify Pause/Play, Next scene, Replay, end state, reduced motion, offscreen pause, hidden-tab pause, and cleanup when those paths change.
+- For arcade changes, exercise conveyor entry, coin retention, key issuance, planner write denial, coder PR access, and completion. Verify Pause/Play, Next scene, Replay, end state, reduced motion, offscreen pause, hidden-tab pause, and cleanup when those paths change.
 - Preserve explicit human approval at the SDLC Review stage. Rerun the workflow and isolation controller checks when their markup or controllers change.
 
 The current validation status and the scope of earlier browser checks are recorded in [VERIFICATION.md](./VERIFICATION.md).

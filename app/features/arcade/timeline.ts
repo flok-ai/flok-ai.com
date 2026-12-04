@@ -67,11 +67,12 @@ function route (role: Role): ArcadeScene[] {
   const scenes: ArcadeScene[] = [
     {
       role,
-      narration: `The ${role} emerges from Kubernetes with a yellow identity token.`,
+      narration: `The ${role} emerges from the conveyor with a yellow Kubernetes identity token.`,
       poses: [
-        still(136, 350, 32),
-        still(171, step, 17),
-        still(195, 850),
+        still(109, 350, 29),
+        still(151, step, 26),
+        still(184, step, 12),
+        still(216, 850),
       ],
       broker: 'ready',
       key: 'pending',
