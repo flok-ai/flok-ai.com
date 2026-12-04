@@ -64,9 +64,8 @@ export function createArcadeCanvas (canvas: HTMLCanvasElement) {
   function drawTrack () {
     rect(55, field.floor, 1138, 2, palette.wall);
     // The original arcade pipe rotated so the opening faces the track.
-    rect(57, 126, 100, 33, palette.wall);
-    rect(153, 113, 12, 60, palette.edge);
-    text('Kubernetes', 105, 147, 11);
+    rect(43, 122, 103, 41, palette.wall);
+    rect(142, 110, 14, 66, palette.edge);
   }
 
   function drawBroker (scene: ArcadeScene) {
@@ -120,12 +119,12 @@ export function createArcadeCanvas (canvas: HTMLCanvasElement) {
       ctx.translate(door.x, field.floor - 7);
       ctx.scale(1.45, 1.45);
       rect(-22, -55, 44, 56, active ? color : palette.wall);
-      rect(-16, -49, 32, 50, palette.background);
-      rect(-27, 0, 54, 5, color);
+      rect(-18, -51, 36, 52, palette.background);
+      rect(-27, 0, 54, 4, color);
       ctx.restore();
 
-      text('repo-a', door.x, 70, 13, palette.muted);
-      text(door.permission, door.x, 92, 14);
+      text('repo-a', door.x, 70, 11, palette.muted);
+      text(door.permission, door.x, 90, 12);
       if (active) {
         text(result.allowed ? '✓' : '×', door.x, 45, 23, color, 700);
       }

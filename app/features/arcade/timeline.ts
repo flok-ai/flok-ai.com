@@ -6,17 +6,17 @@ export const field = {
 
 export const doors = [
   {
-    x: 637,
+    x: 689,
     permission: 'contents:read',
     action: 'read code',
   },
   {
-    x: 836,
+    x: 888,
     permission: 'contents:write',
     action: 'push code',
   },
   {
-    x: 1063,
+    x: 1115,
     permission: 'pull_requests:write',
     action: 'open a pull request',
   },
@@ -69,7 +69,7 @@ function route (role: Role): ArcadeScene[] {
       role,
       narration: `The ${role} emerges from Kubernetes with a yellow identity token.`,
       poses: [
-        still(145, 350, 32),
+        still(136, 350, 32),
         still(171, step, 17),
         still(195, 850),
       ],

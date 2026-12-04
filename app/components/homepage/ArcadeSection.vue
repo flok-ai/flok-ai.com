@@ -150,7 +150,7 @@ onBeforeUnmount(() => {
         <h2 id="doors-title" class="section-title">
           Same repositories.<br><span class="text-brand-teal">Different permissions.</span>
         </h2>
-        <p class="mt-3 mb-0 max-w-[65ch] text-base/relaxed text-slate-300">
+        <p class="mt-5 mb-6 max-w-[65ch] text-base/relaxed text-slate-300">
           Each agent gets a short-lived GitHub token when its task starts, scoped to its role and one repository. The planner can read code. The coder can also push changes and open pull requests.
         </p>
       </div>
@@ -196,7 +196,7 @@ onBeforeUnmount(() => {
           </span>
           <span class="inline-flex items-center gap-2.5">
             <svg
-              class="h-4 w-6 shrink-0 fill-brand-teal"
+              class="h-4 w-6 shrink-0 fill-sky-300"
               viewBox="0 0 30 18"
               aria-hidden="true"
               shape-rendering="crispEdges"
@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
         >
           {{ scene.narration }}
         </p>
-        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-1">
+        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-1 py-4">
           <UiButton
             type="button"
             variant="arcade"
