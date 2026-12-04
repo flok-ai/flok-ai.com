@@ -13,7 +13,7 @@
       width="20"
       height="20"
       viewBox="0 0 24 24"
-      class="ic-pair"
+      class="diagram-icon"
     >
       <path
         fill="none"
@@ -37,7 +37,7 @@
       width="160"
       height="104"
       rx="6"
-      class="box-pair"
+      class="box"
     />
     <svg
       x="112"
@@ -45,7 +45,7 @@
       width="28"
       height="28"
       viewBox="0 0 24 24"
-      class="ic-pair"
+      class="diagram-icon"
     >
       <g
         fill="none"
@@ -70,7 +70,7 @@
       width="28"
       height="28"
       viewBox="0 0 24 24"
-      class="ic-pair"
+      class="diagram-icon"
     >
       <g
         fill="none"
@@ -102,7 +102,7 @@
       width="20"
       height="20"
       viewBox="0 0 24 24"
-      class="ic-cloud"
+      class="diagram-icon"
     >
       <path
         fill="none"
@@ -126,7 +126,7 @@
       width="160"
       height="104"
       rx="6"
-      class="box-cloud"
+      class="box"
     />
     <rect
       x="364"
@@ -134,7 +134,7 @@
       width="160"
       height="104"
       rx="6"
-      class="box-cloud"
+      class="box"
     />
     <rect
       x="356"
@@ -142,7 +142,7 @@
       width="160"
       height="104"
       rx="6"
-      class="box-cloud"
+      class="box"
     />
     <svg
       x="422"
@@ -150,7 +150,7 @@
       width="28"
       height="28"
       viewBox="0 0 24 24"
-      class="ic-cloud"
+      class="diagram-icon"
     >
       <g
         fill="none"
@@ -182,7 +182,7 @@
       width="470"
       height="56"
       rx="6"
-      class="box-github"
+      class="box"
     />
     <svg
       x="263"
@@ -190,7 +190,7 @@
       width="20"
       height="20"
       viewBox="0 0 24 24"
-      class="ic-mono"
+      class="diagram-icon"
     >
       <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
     </svg>
@@ -200,18 +200,18 @@
       y1="172"
       x2="150"
       y2="232"
-      class="arrow arrow-pair"
+      class="arrow"
     />
-    <polygon points="145,230 150,239 155,230" class="head-pair" />
+    <polygon points="145,230 150,239 155,230" class="arrow-head" />
     <text x="160" y="210" class="t-sans t-small">scoped issues</text>
     <line
       x1="416"
       y1="240"
       x2="416"
       y2="180"
-      class="arrow arrow-cloud"
+      class="arrow"
     />
-    <polygon points="411,182 416,173 421,182" class="head-cloud" />
+    <polygon points="411,182 416,173 421,182" class="arrow-head" />
     <text
       x="406"
       y="210"
@@ -223,9 +223,9 @@
       y1="172"
       x2="456"
       y2="232"
-      class="arrow arrow-cloud"
+      class="arrow"
     />
-    <polygon points="451,230 456,239 461,230" class="head-cloud" />
+    <polygon points="451,230 456,239 461,230" class="arrow-head" />
     <text x="466" y="210" class="t-sans t-small">opens PRs</text>
   </svg>
 </template>
@@ -241,14 +241,11 @@
 .t-muted { @apply fill-foreground/75 text-sm; }
 .t-small { @apply fill-foreground/75 text-[13px]; }
 
-.box-pair, .box-cloud, .box-github { @apply fill-accent-soft; }
-.box-pair, .box-cloud, .box-github, .arrow { stroke-width: 1.5; }
-.box-pair, .arrow-pair { @apply stroke-indigo-700; }
-.box-cloud, .arrow-cloud { @apply stroke-accent; }
-.box-github { @apply stroke-slate-400; }
-.head-pair { @apply fill-indigo-700; }
-.head-cloud { @apply fill-accent; }
-.ic-pair { @apply text-indigo-700; }
-.ic-cloud { @apply text-accent; }
-.ic-mono { @apply text-foreground; }
+.box { @apply fill-accent-soft; }
+.box, .arrow {
+  @apply stroke-accent;
+  stroke-width: 1.5;
+}
+.arrow-head { @apply fill-accent; }
+.diagram-icon { @apply text-accent; }
 </style>

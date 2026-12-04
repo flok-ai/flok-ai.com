@@ -4,7 +4,7 @@ import { goosePaths } from '~/utils/goose-sprite.mjs';
 
 <template>
   <div class="bg-accent-soft">
-    <header class="page-shell flex h-[110px] items-center justify-between border-0 border-b border-solid border-border max-[761px]:h-[85px]">
+    <header class="page-shell flex h-[110px] items-center justify-between max-[761px]:h-[85px]">
       <a
         class="inline-flex items-center gap-[11px] text-[48px] leading-none font-extrabold tracking-[-3.5px] max-[761px]:text-[39px] max-[761px]:tracking-[-2.7px]"
         href="#"
