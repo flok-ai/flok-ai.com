@@ -19,7 +19,7 @@ The Nuxt build targets the site root at `https://flok-ai.github.io/` and emits `
 
 ## Preserve the visual decisions
 
-- Very light lavender-grey page (#f4f3f8), dark ink, teal accents. Keep `flok.` wordmark with orange dot. No orange asterisk/starburst or peach background.
+- Light lavender page (Tailwind violet-50), dark ink, teal accents. Keep `flok.` wordmark with orange dot. No orange asterisk/starburst or peach background.
 - Hero: “Agents move. You steer.” The two-modes diagram from julie.io replaces the flock image and its floating labels.
 - “Built on” strip: Kubernetes, Argo Workflows and goose logos.
 - Keep the original three-agent isolation illustration as WIP, in addition to the arcade scene. Planner purple, coder teal, proposed reviewer pink. Do not silently remove it.

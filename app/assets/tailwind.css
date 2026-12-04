@@ -6,7 +6,7 @@
 @source "../components";
 
 @theme {
-  --color-background: #f4f3f8;
+  --color-background: var(--color-violet-50);
   --color-foreground: #202722;
   --color-primary: var(--color-foreground);
   --color-primary-foreground: var(--color-background);

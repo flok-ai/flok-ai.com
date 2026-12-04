@@ -41,4 +41,5 @@ The Card component is adapted from shadcn-vue by unovue
 
 The Two Modes of Working with AI diagram is from the AI-native SDLC page
 by Julie Ng (https://julie.io/ai-native-sdlc). The embedded artwork preserves
-the source paths, labels, and palette. Its icons come from Lucide and Simple Icons.
+the source paths and labels and uses the Flok palette. Its icons come from
+Lucide and Simple Icons.

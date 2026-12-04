@@ -46,13 +46,6 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
         </UiButton>
       </div>
     </div>
-    <img
-      class="block h-auto w-full max-w-[600px] justify-self-center"
-      src="/images/diagrams/two-modes.svg"
-      alt="Two modes of working with AI. An interactive laptop session writes scoped issues to GitHub. Headless agents pull those issues from GitHub and open pull requests."
-      width="600"
-      height="304"
-      fetchpriority="high"
-    >
+    <HomepageTwoModesDiagram />
   </section>
 </template>

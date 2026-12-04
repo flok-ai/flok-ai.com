@@ -14,7 +14,6 @@ path = [
   "VERIFICATION.md",
   "content/**",
   "public/images/diagrams/architecture.svg",
-  "public/images/diagrams/two-modes.svg",
   "public/images/agents/PROMPTS.md",
   "public/images/logos/SOURCES.md",
 ]
@@ -44,3 +43,9 @@ path = ["app/components/ui/UiButton.vue", "app/components/ui/UiCard.vue", "app/c
 precedence = "override"
 SPDX-FileCopyrightText = ["2023 unovue", "2026 Julie Ng"]
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["app/components/homepage/TwoModesDiagram.vue"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Julie Ng"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
