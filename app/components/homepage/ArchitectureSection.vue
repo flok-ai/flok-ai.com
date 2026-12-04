@@ -55,7 +55,7 @@ if (error.value) {
         </h3>
         <ol class="m-0 ps-7 text-sm leading-normal">
           <li v-for="(step, index) in architecture.sequence.steps" :key="step" class="relative mb-2.5 marker:text-transparent">
-            <span class="absolute -start-7 top-0.5 grid size-4.5 place-items-center rounded-full bg-indigo-700 font-mono text-2xs leading-normal font-bold text-white" aria-hidden="true">{{ index + 1 }}</span>
+            <span class="absolute -start-7 top-0.5 grid size-4.5 place-items-center rounded-full bg-accent font-mono text-2xs leading-normal font-bold text-white" aria-hidden="true">{{ index + 1 }}</span>
             {{ step }}
           </li>
         </ol>

@@ -19,12 +19,18 @@ The Nuxt build targets the site root at `https://flok-ai.github.io/` and emits `
 
 ## Preserve the visual decisions
 
-- Light lavender page (Tailwind violet-50), dark ink, teal accents. Keep `flok.` wordmark with orange dot. No orange asterisk/starburst or peach background.
-- Hero: “Agents move. You steer.” The header and hero use the same mint background as the closing invitation. The two-modes diagram from julie.io uses the hero palette.
+- Cool off-white page (Tailwind slate-50), navy ink, and a teal accent. Keep the orange dot in the `flok.` wordmark.
+- Hero: “Agents move. You steer.” The header starts in slate and the hero fades into the Factory Field’s navy. The two-modes diagram, logo goose, and calls to action use the coder goose’s bright teal. The closing invitation repeats the factory navy.
 - “Built on” strip: Kubernetes, Argo Workflows and goose logos.
 - Keep the original three-agent isolation illustration as WIP, in addition to the arcade scene. Planner purple, coder teal, proposed reviewer pink. Do not silently remove it.
 - Keep the SDLC workflow, principles and existing links. This is a landing page, not a complete content migration.
 - The accepted newer goose design is the native Canvas sprite in room-canvas.ts: small head, long slender upright neck, compact trailing body, orange beak/feet, pale narrow underside. Prefer it for the arcade scene over the older duck-like sprite. The header shares the Factory Field goose silhouette and uses the site accent color. The raster hero and isolation artwork are separate assets.
+
+### Palette decision
+
+| Date | Decision and reason |
+| --- | --- |
+| 4 December 2026 | Try the Factory Field palette across the homepage so the hero and animation feel connected. Use a cool off-white for reading sections and carry the three goose colors into the planner, coder, and reviewer pods in the architecture diagram. |
 
 ## Factory Field
 

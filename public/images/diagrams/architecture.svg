@@ -3,8 +3,25 @@
 <desc id="sdlc-architecture-desc"> Target design. The webhook trigger and automated reviewer are planned. One Kubernetes cluster with four namespaces: platform with the workflow service and artifact service; argo with Argo Workflows; agents with planner, coder and reviewer pods, each with its own ServiceAccount; and github-broker with the GitHub token broker. 1: GitHub sends webhooks to the workflow service. 2: The workflow service submits runs to Argo Workflows. 3: Argo runs each step as an agent pod. 4: Agents get scoped GitHub tokens from the broker. 5: Agents call models through the Vercel AI Gateway. 6: Agents push and comment on GitHub. 7: Agents update status and store artifacts through the platform services. Below the cluster are the supporting services: PostgreSQL, object storage, a container registry and a secret store. </desc>
 <style><![CDATA[
 :root { background-color: var(--ui-bg); }
-svg { --font-sans: "Source Sans 3", Helvetica, Arial, sans-serif; --font-mono: "Roboto Mono", Courier, monospace; --ui-color-primary-500: #4652c6; --ui-color-primary-50: #eef0fb; --ui-color-secondary-500: #00bba7; --ui-color-secondary-50: #f0fdfa; --ui-bg: #ffffff; --ui-color-primary-300: #a3abe6; --ui-color-primary-900: #262a5e; --ui-color-secondary-300: #46edd5; --ui-color-secondary-900: #0b4f4a; --ui-text-highlighted: #101828; --ui-text: #364153; --ui-text-muted: #6a7282; --ui-text-toned: #4a5565; --ui-bg-elevated: #f3f4f6; --ui-border-accented: #d1d5dc; --ui-color-primary-600: #3a42b0; }
-svg { --platform: var(--ui-color-primary-500); --platform-bg: var(--ui-color-primary-50); --agent: var(--ui-color-secondary-500); --agent-bg: var(--ui-color-secondary-50); --cluster-bg: color-mix(in oklab, #326ce5 4%, var(--ui-bg)); }
+svg {
+  --font-sans: "Source Sans 3", Helvetica, Arial, sans-serif;
+  --font-mono: "Roboto Mono", Courier, monospace;
+  --ui-bg: #ffffff;
+  --ui-bg-elevated: #f1f5f9;
+  --ui-border-accented: #cbd5e1;
+  --ui-text-highlighted: #191d29;
+  --ui-text: #334155;
+  --ui-text-muted: #475569;
+  --ui-text-toned: #475569;
+  --platform: #64748b;
+  --platform-bg: #f8fafc;
+  --cluster-bg: #f1f5f9;
+  --step: #006d62;
+  --agent-arrow: #006d62;
+  --planner: #7053a8;
+  --coder: #006d62;
+  --reviewer: #9c467e;
+}
 .t-mono { font-family: var(--font-mono); }
 .t-sans { font-family: var(--font-sans); }
 .t-heading { fill: var(--ui-text-highlighted); font-size: 16px; font-weight: 700; }
@@ -20,24 +37,41 @@ svg { --platform: var(--ui-color-primary-500); --platform-bg: var(--ui-color-pri
 .box-ext { fill: var(--ui-bg-elevated); }
 .box-ext, .box-support { stroke: var(--ui-border-accented); stroke-width: 1.5px; }
 .box-support { fill: var(--ui-bg); }
-.box-cluster { fill: var(--cluster-bg); stroke: rgb(50, 108, 229); stroke-width: 1.5px; }
+.box-cluster { fill: var(--cluster-bg); stroke: var(--platform); stroke-width: 1.5px; }
 .box-ns { fill: var(--ui-bg); stroke: var(--ui-border-accented); stroke-width: 1px; stroke-dasharray: 5, 4; }
 .box-platform { fill: var(--platform-bg); stroke: var(--platform); }
 .arrow, .box-agent, .box-platform, .link, .link-dot { stroke-width: 1.5px; }
-.box-agent { fill: var(--agent-bg); stroke: var(--agent); }
+.box-agent { fill: color-mix(in srgb, var(--role) 10%, var(--ui-bg)); stroke: var(--role); }
+.planner { --role: var(--planner); }
+.coder { --role: var(--coder); }
+.reviewer { --role: var(--reviewer); }
 .arrow { fill: none; stroke: var(--ui-text-muted); }
 .head { fill: var(--ui-text-muted); }
-.arrow-agent { stroke: var(--agent); }
-.head-agent { fill: var(--agent); }
+.arrow-agent { stroke: var(--agent-arrow); }
+.head-agent { fill: var(--agent-arrow); }
 .link { stroke-dasharray: 3, 3; }
 .link, .link-dot { stroke: var(--ui-border-accented); }
 .link-dot { fill: var(--ui-bg); }
-.step { fill: var(--ui-color-primary-600); }
+.step { fill: var(--step); }
 .ic-mono { color: var(--ui-text-highlighted); }
 .ic-k8s { color: rgb(50, 108, 229); }
 @media (prefers-color-scheme: dark) {
-  svg { --ui-bg: #101828; --ui-text-highlighted: #ffffff; --ui-text: #e5e7eb; --ui-text-muted: #99a1af; --ui-text-toned: #d1d5dc; --ui-bg-elevated: #1e2939; --ui-border-accented: #364153; }
-  svg { --platform: var(--ui-color-primary-300); --platform-bg: color-mix(in oklab, var(--ui-color-primary-900) 30%, transparent); --agent: var(--ui-color-secondary-300); --agent-bg: color-mix(in oklab, var(--ui-color-secondary-900) 30%, transparent); --cluster-bg: color-mix(in oklab, #326ce5 8%, var(--ui-bg)); }
+  svg {
+    --ui-bg: #191d29;
+    --ui-bg-elevated: #283142;
+    --ui-border-accented: #64748b;
+    --ui-text-highlighted: #f8fafc;
+    --ui-text: #e2e8f0;
+    --ui-text-muted: #a8b4c6;
+    --ui-text-toned: #cbd5e1;
+    --platform: #94a3b8;
+    --platform-bg: #202735;
+    --cluster-bg: #202735;
+    --agent-arrow: #57d9c6;
+    --planner: #bd9af5;
+    --coder: #57d9c6;
+    --reviewer: #ef9dcd;
+  }
 }
 ]]></style>
 <rect x="315" y="36" width="230" height="88" rx="6" class="box-ext"/>
@@ -64,17 +98,17 @@ svg { --platform: var(--ui-color-primary-500); --platform-bg: var(--ui-color-pri
 <rect x="540" y="210" width="260" height="250" rx="6" class="box-ns"/>
 <text x="670" y="232" text-anchor="middle" class="t-mono t-ns">namespace: agents</text>
 <g>
-<rect x="570" y="252" width="200" height="52" rx="4" class="box-agent"/>
+<rect x="570" y="252" width="200" height="52" rx="4" class="box-agent planner"/>
 <text x="670" y="274" text-anchor="middle" class="t-mono t-body">planner pod</text>
 <text x="670" y="292" text-anchor="middle" class="t-sans t-small">ServiceAccount: planner</text>
 </g>
 <g>
-<rect x="570" y="320" width="200" height="52" rx="4" class="box-agent"/>
+<rect x="570" y="320" width="200" height="52" rx="4" class="box-agent coder"/>
 <text x="670" y="342" text-anchor="middle" class="t-mono t-body">coder pod</text>
 <text x="670" y="360" text-anchor="middle" class="t-sans t-small">ServiceAccount: coder</text>
 </g>
 <g>
-<rect x="570" y="388" width="200" height="52" rx="4" class="box-agent"/>
+<rect x="570" y="388" width="200" height="52" rx="4" class="box-agent reviewer"/>
 <text x="670" y="410" text-anchor="middle" class="t-mono t-body">reviewer pod</text>
 <text x="670" y="428" text-anchor="middle" class="t-sans t-small">ServiceAccount: reviewer</text>
 </g>
