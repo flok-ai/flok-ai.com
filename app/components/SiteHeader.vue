@@ -24,7 +24,6 @@ import { goosePaths } from '~/utils/goose-sprite.mjs';
       </a>
       <nav class="flex items-center gap-[34px] text-[14px] font-medium max-[761px]:gap-5 max-[761px]:text-[12px] max-[371px]:gap-3" aria-label="Main navigation">
         <a class="hover:text-accent max-[761px]:hidden" href="#workflow-sequence">The workflow</a>
-        <a class="hover:text-accent" href="#principles">The thinking</a>
         <a class="border-0 hover:text-accent min-[761px]:border-l min-[761px]:border-solid min-[761px]:border-border min-[761px]:pl-8" href="https://github.com/flok-ai">GitHub <span class="ml-[9px]" aria-hidden="true">↗</span></a>
       </nav>
     </header>

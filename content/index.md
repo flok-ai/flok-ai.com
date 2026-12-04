@@ -13,10 +13,7 @@ hero:
     - Give your coding agents room to work.
     - Give every task a clear direction, a boundary,
     - and a human who owns the outcome.
-  workflowLink:
-    label: Follow the workflow
-    href: '#workflow-sequence'
-  githubLink:
-    label: Explore on GitHub
-    href: https://github.com/flok-ai
+  architectureLink:
+    label: See high-level architecture
+    href: '#architecture'
 ---
