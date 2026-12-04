@@ -26,4 +26,6 @@ Build a standalone, deterministic pixel-art simulation for the Flok website. Sho
 - Center **Play/Pause**, **Next beat**, and **Replay**. Freeze offscreen and in hidden tabs. Give reduced-motion visitors manual stills. Make scene inspection usable with a keyboard and touch, and release timers, observers, and listeners on unmount.
 - Keep this a simulation with fictional issues. Verify exclusive sandbox reservations, deterministic replay, review and rework, completion and reuse, and mobile containment. Check the static build and the controls in a browser.
 
-Current references are the [Factory Field handoff](../../HANDOFF.md#factory-field), [simulation](../../app/features/factory-field/engine.mjs), and [SVG renderer](../../app/features/factory-field/field-view.mjs).
+## Current implementation
+
+The Factory Field joined the homepage on 4 December 2026. [FactoryFieldSection.vue](../../app/components/homepage/FactoryFieldSection.vue) owns the markup and playback lifecycle. The [simulation](../../app/features/factory-field/engine.mjs) advances in deterministic steps and the [SVG view](../../app/features/factory-field/field-view.mjs) draws the current state. The first three geese are working by 1.5 seconds of playback.

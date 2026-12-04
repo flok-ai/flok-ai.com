@@ -37,7 +37,9 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 | [public/images/](./public/images/) | Artwork, logos, and attribution |
 | [docs/animation-prompts/](./docs/animation-prompts/) | Reusable animation briefs and original arcade prompts |
 
-[DESIGN.md](./DESIGN.md) documents the visual system and motion patterns. [HANDOFF.md](./HANDOFF.md) records the implementation and interaction decisions. [VERIFICATION.md](./VERIFICATION.md) records current checks and historical prototype results.
+[app/app.vue](./app/app.vue) defines which sections ship. Just-in-time access follows Architecture. Principles, the [isolation illustration](./app/components/homepage/IsolationSection.vue), and the [interactive SDLC workflow](./app/components/homepage/WorkflowSection.vue) remain available for future use. The [workflow board](./app/components/homepage/WorkflowBoard.vue) owns stage order, playback, and the explicit human Review checkpoint. Editorial routes and the broader julie.io migration are deferred.
+
+[DESIGN.md](./DESIGN.md) documents the visual system and motion patterns. The animation briefs link to the current source for each scene. [VERIFICATION.md](./VERIFICATION.md) contains the browser review checklist and historical test results.
 
 ## Quality checks
 
@@ -53,7 +55,7 @@ npm run build
 
 ## Deployment
 
-Nuxt deployment is pending. CI validates the static build. A future release can publish `.output/public/` at the site root after deployment is explicitly authorized.
+Nuxt deployment is pending. CI validates the static build. A future release can publish `.output/public/` at the site root after deployment is explicitly authorized. Asset URLs assume the site is hosted at `/`. If the hosting path changes, review the asset URLs and Nuxt base URL together.
 
 ## License
 

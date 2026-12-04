@@ -23,8 +23,10 @@ in its accessible description. Embedded Azure service icons are from
 Microsoft (https://learn.microsoft.com/en-us/azure/architecture/icons/)
 and retain their separate terms of use.
 
-For bundled artwork and project marks, see public/images/ATTRIBUTION.txt,
-public/images/agents/PROMPTS.md, and public/images/logos/SOURCES.md.
+The Microsoft Fluent Emoji attribution in public/images/ATTRIBUTION.txt
+covers the adapted bot avatar. For other bundled artwork and project marks,
+see the asset-specific sources in public/images/agents/PROMPTS.md and
+public/images/logos/SOURCES.md.
 
 The Button component is adapted from shadcn-vue by unovue
 (https://www.shadcn-vue.com/docs/components/button), under the MIT license.

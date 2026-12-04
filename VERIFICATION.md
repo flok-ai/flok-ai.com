@@ -1,5 +1,14 @@
 # Verification
 
+## Before review
+
+Run the [quality checks](./README.md#quality-checks) and use `npm run preview` to inspect the generated page and assets. For changed layouts and interactions, check desktop and mobile widths, keyboard focus, readable labels, and accessible status updates. Verify that narrow screens scroll within each drawing area.
+
+- **Factory Field:** Check startup, reserved sandbox handoffs, the review and rework loop, and hover, focus, and tap inspection.
+- **Just-in-time access:** Check conveyor entry, coin retention, separate key issuance, planner write denial, coder PR access, and completion. When the broker diagrams change, check their layout in short and narrow viewports and confirm focus returns to the opener.
+- **Both animations:** For changed playback or lifecycle behavior, exercise Play/Pause, Next beat or Next scene, Replay, end state, reduced motion, offscreen and hidden-tab pauses, and cleanup on unmount.
+- **Dormant SDLC workflow:** Preserve explicit human approval at the Review checkpoint. Exercise it when changing workflow behavior.
+
 ## Current Nuxt baseline
 
 On 2 December 2026, GitHub Actions passed a clean npm install, ESLint, the workflow and isolation controller checks, and the Nuxt static build. Local checks also confirmed that `npm run preview` serves the generated homepage and that the Nuxt CLI can load Content through the `better-sqlite3` fallback. [CI run](https://github.com/flok-ai/flok-ai.com/actions/runs/46820017271)
@@ -40,8 +49,6 @@ Controller tests use a small DOM adapter, not an actual browser.
 - Browser automation rejected a `file:` URL. No alternative browser route was attempted after that policy denial.
 - No browser screenshots, visual layout verification, responsive rendering results, or real-browser interaction results are available.
 - Exact current content on `julie.io/ai-native-sdlc` and `flok-ai.github.io` was inaccessible. No claim of content migration is made.
-
-The receiving IDE agent should follow `HANDOFF.md` before treating the site as ready for deployment.
 
 ### Update — isolation section
 

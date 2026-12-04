@@ -25,7 +25,20 @@ Build a short, deterministic side-view arcade demo for the Flok website. Show ho
 - Keep the art inside the page shell with local horizontal scrolling on narrow screens. Keep **Play/Pause**, **Next scene**, **Replay**, and the two broker diagrams available. Pause offscreen and in hidden tabs, offer keyboard-accessible manual stills with reduced motion, and announce the meaningful results.
 - Illustrate the token flow with fictional agents and repository labels. Verify the goose carries both tokens after issuance, the planner reads and is denied a push, and the coder can push and open a pull request. Check completion, replay, reduced motion, desktop and mobile layouts, and the static build.
 
-Current references are the [arcade handoff](../../HANDOFF.md#just-in-time-access-arcade), [scene timeline](../../app/features/arcade/timeline.ts), and [renderer](../../app/features/arcade/scene-canvas.ts).
+## Current implementation
+
+[JustInTimeAccessSection.vue](../../app/components/homepage/JustInTimeAccessSection.vue) owns playback and controls. The [timeline](../../app/features/arcade/timeline.ts) defines the sequence and the [canvas renderer](../../app/features/arcade/scene-canvas.ts) draws each pose. The browser scene simulates token issuance with fictional data.
+
+### Broker claims
+
+During prototyping, the checked broker policy gave the planner `contents:read` and `issues:read` and the coder `contents:write`, `pull_requests:write`, and `issues:read`. The reviewer role was proposed at that point. The policy derived the role from the verified Kubernetes ServiceAccount and issued a repository-scoped token that expires. Check the [github-broker implementation](https://github.com/flok-ai/github-broker) before changing any claim about supported roles, permissions, or token lifetime. Workspace isolation and token authorization are separate controls.
+
+### Layout decisions
+
+| Context | Decision and reason |
+| --- | --- |
+| Arcade layout review | Reuse the earlier cabinet and doors on one track. Stepped motion makes the token flow easier to follow and reduces redraws. |
+| Entrance review | Tuck a short conveyor into a compact, unlabeled housing so the goose has a visible starting point and the entrance fits before the broker. |
 
 ## Historical connected-room prompts
 
