@@ -26,14 +26,14 @@ defineProps<{
         data-slot="dialog-content"
         aria-modal="true"
         :class="{ 'sm:h-[min(45rem,calc(100dvh-2rem))]': fitOnDesktop }"
-        class="fixed inset-x-4 top-1/2 z-50 mx-auto flex max-h-[calc(100dvh-2rem)] max-w-5xl -translate-y-1/2 flex-col gap-4 border border-solid border-button-outline bg-background p-4 text-foreground shadow-lg sm:p-6"
+        class="fixed inset-x-4 top-1/2 z-50 mx-auto flex max-h-[calc(100dvh-2rem)] max-w-5xl -translate-y-1/2 flex-col gap-4 border border-solid border-foreground bg-background p-4 text-foreground shadow-lg sm:p-6"
       >
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
             <DialogTitle class="m-0 text-lg font-semibold tracking-normal">
               {{ title }}
             </DialogTitle>
-            <DialogDescription class="mt-2 mb-0 text-sm leading-relaxed text-[var(--muted)]">
+            <DialogDescription class="mt-2 mb-0 text-sm leading-relaxed text-muted-foreground">
               {{ description }}
             </DialogDescription>
           </div>
@@ -45,7 +45,7 @@ defineProps<{
         </div>
 
         <div
-          class="min-h-0 overflow-auto border border-solid border-[var(--line)] bg-white p-3"
+          class="min-h-0 overflow-auto border border-solid border-border bg-white p-3"
           :class="{ 'sm:flex-1 sm:overflow-hidden': fitOnDesktop }"
           tabindex="0"
           role="region"

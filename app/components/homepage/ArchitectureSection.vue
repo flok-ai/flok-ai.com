@@ -19,21 +19,22 @@ if (error.value) {
   <section
     v-if="architecture"
     id="architecture"
-    class="shell grid grid-cols-1 gap-6 md:gap-8"
+    class="page-shell grid grid-cols-1 gap-6 md:gap-8"
     aria-labelledby="architecture-title"
   >
     <div>
-      <h2 id="architecture-title">
+      <h2 id="architecture-title" class="section-title">
         {{ architecture.heading }}
       </h2>
-      <p class="architecture-intro mt-3 mb-0">
+      <p class="section-copy mt-3 mb-0 max-w-[72ch]">
         {{ architecture.introduction }}
       </p>
     </div>
 
     <div class="grid grid-cols-1 items-start gap-6 min-[901px]:grid-cols-[minmax(0,3fr)_minmax(220px,1fr)]">
-      <figure class="architecture-figure m-0">
+      <UiCard as="figure" class="m-0 bg-white p-[clamp(8px,1.5vw,18px)]">
         <img
+          class="block h-auto w-full"
           src="/images/diagrams/architecture.svg"
           :alt="architecture.diagram.description"
           width="1100"
@@ -46,13 +47,15 @@ if (error.value) {
             </NuxtLink>
           </UiButton>
         </figcaption>
-      </figure>
+      </UiCard>
 
-      <div id="workflow-sequence" class="architecture-sequence">
-        <h3>{{ architecture.sequence.heading }}</h3>
-        <ol>
-          <li v-for="(step, index) in architecture.sequence.steps" :key="step">
-            <span class="architecture-step" aria-hidden="true">{{ index + 1 }}</span>
+      <div id="workflow-sequence">
+        <h3 class="mt-2 mb-3.5 text-[18px]">
+          {{ architecture.sequence.heading }}
+        </h3>
+        <ol class="m-0 ps-[27px] text-[14px] leading-normal">
+          <li v-for="(step, index) in architecture.sequence.steps" :key="step" class="relative mb-2.5 marker:text-transparent">
+            <span class="absolute -start-[27px] top-0.5 grid size-[18px] place-items-center rounded-full bg-[#3a42b0] font-mono text-[11px] leading-[normal] font-bold text-white" aria-hidden="true">{{ index + 1 }}</span>
             {{ step }}
           </li>
         </ol>
@@ -60,7 +63,7 @@ if (error.value) {
     </div>
 
     <div class="grid grid-cols-1 justify-items-start gap-4">
-      <p class="architecture-status m-0">
+      <p class="section-copy m-0 max-w-[72ch]">
         {{ architecture.currentStatus }}
       </p>
       <UiButton as-child variant="outline" size="action">
@@ -71,60 +74,3 @@ if (error.value) {
     </div>
   </section>
 </template>
-
-<style scoped>
-.architecture-intro,
-.architecture-status {
-  max-width: 72ch;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.architecture-figure {
-  padding: clamp(8px, 1.5vw, 18px);
-  border: 1px solid var(--line);
-  background: #fff;
-}
-
-.architecture-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.architecture-sequence h3 {
-  margin: 8px 0 14px;
-  font-size: 18px;
-}
-
-.architecture-sequence ol {
-  margin: 0;
-  padding-inline-start: 27px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.architecture-sequence li {
-  position: relative;
-  margin-bottom: 10px;
-}
-
-.architecture-sequence li::marker {
-  color: transparent;
-}
-
-.architecture-step {
-  position: absolute;
-  inset-inline-start: -27px;
-  top: 2px;
-  display: grid;
-  width: 18px;
-  height: 18px;
-  place-items: center;
-  border-radius: 50%;
-  background: #3a42b0;
-  color: #fff;
-  font: 700 11px var(--mono);
-}
-</style>

@@ -4,7 +4,7 @@ import permissionsDiagram from '~/features/arcade/broker-permissions.txt?raw';
 
 <template>
   <div class="mt-4 grid justify-items-center gap-3">
-    <p class="m-0 text-sm text-[var(--muted)]">
+    <p class="m-0 text-sm text-muted-foreground">
       See diagrams
     </p>
     <div class="flex flex-wrap justify-center gap-3">

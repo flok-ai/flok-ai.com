@@ -16,7 +16,7 @@ export default defineNuxtConfig({
       ],
     },
   },
-  css: ['~/assets/main.css', '~/assets/tailwind.css'],
+  css: ['~/assets/tailwind.css'],
   content: { experimental: { sqliteConnector: 'native' } },
   compatibilityDate: '2026-11-24',
   nitro: {

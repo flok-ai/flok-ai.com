@@ -11,11 +11,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-primary text-primary-foreground hover:bg-accent hover:text-primary-foreground',
-        outline: 'border-button-outline bg-background text-foreground hover:border-accent hover:text-accent',
+        arcade: 'rounded-none border-0 bg-transparent text-[#d5d0e4] transition-none hover:text-[#c7adff] disabled:pointer-events-auto disabled:cursor-default disabled:opacity-40',
+        outline: 'border-foreground bg-background text-foreground hover:border-accent hover:text-accent',
       },
       size: {
         default: 'h-9 px-4',
         action: 'min-h-11 max-w-full gap-3 whitespace-normal rounded-none px-4 py-2 text-left font-semibold',
+        arcade: 'px-0 py-2 font-mono text-[10px] leading-[normal] font-normal max-[761px]:text-[9px]',
         hero: 'h-[52px] w-[min(100%,13rem)] justify-between gap-3 rounded-none px-5 text-[13px] font-semibold max-[760px]:w-[min(100%,10rem)] max-[760px]:px-4 max-[760px]:text-xs',
       },
     },

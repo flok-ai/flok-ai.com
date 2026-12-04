@@ -19,35 +19,50 @@ if (error.value) {
   <section
     v-if="features"
     id="features"
-    class="shell grid grid-cols-1 gap-6 md:gap-8"
+    class="page-shell grid grid-cols-1 gap-6 md:gap-8"
     aria-labelledby="features-title"
   >
-    <div class="features-heading">
-      <h2 id="features-title">
+    <div>
+      <h2 id="features-title" class="section-title">
         {{ features.heading }}
       </h2>
-      <p>
+      <p class="section-copy m-0 mt-3 max-w-[65ch]">
         {{ features.introduction }}
       </p>
     </div>
 
-    <ul class="feature-cards m-0 grid list-none gap-3 p-0 min-[561px]:grid-cols-2 min-[561px]:gap-5 min-[901px]:grid-cols-3" role="list">
-      <li v-for="feature in features.items" :key="feature.title">
-        <p class="feature-category">
+    <ul class="m-0 grid list-none gap-3 p-0 min-[561px]:grid-cols-2 min-[561px]:gap-5 min-[901px]:grid-cols-3" role="list">
+      <UiCard
+        v-for="feature in features.items"
+        :key="feature.title"
+        as="li"
+        class="p-6"
+      >
+        <p class="m-0 mb-2 font-mono text-[11px] leading-normal tracking-[0.05em] text-accent uppercase">
           {{ feature.category }}
         </p>
-        <h3>{{ feature.title }}</h3>
-        <dl>
+        <h3 class="m-0 mb-[18px] text-[21px] leading-[1.2]">
+          {{ feature.title }}
+        </h3>
+        <dl class="m-0 grid gap-3 text-[14px] leading-[1.55]">
           <div>
-            <dt>Challenge</dt>
-            <dd>{{ feature.challenge }}</dd>
+            <dt class="font-semibold">
+              Challenge
+            </dt>
+            <dd class="m-0 mt-0.5 text-muted-foreground">
+              {{ feature.challenge }}
+            </dd>
           </div>
           <div>
-            <dt>Solution</dt>
-            <dd>{{ feature.solution }}</dd>
+            <dt class="font-semibold">
+              Solution
+            </dt>
+            <dd class="m-0 mt-0.5 text-muted-foreground">
+              {{ feature.solution }}
+            </dd>
           </div>
         </dl>
-      </li>
+      </UiCard>
     </ul>
 
     <UiButton
@@ -62,50 +77,3 @@ if (error.value) {
     </UiButton>
   </section>
 </template>
-
-<style scoped>
-.features-heading p {
-  max-width: 65ch;
-  margin: 12px 0 0;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.feature-cards li {
-  padding: 24px;
-  border: 1px solid var(--line);
-  background: #faf9fd;
-}
-
-.feature-category {
-  margin: 0 0 8px;
-  color: var(--teal);
-  font: 11px/1.5 var(--mono);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.feature-cards h3 {
-  margin: 0 0 18px;
-  font-size: 21px;
-  line-height: 1.2;
-}
-
-.feature-cards dl {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.feature-cards dt {
-  font-weight: 600;
-}
-
-.feature-cards dd {
-  margin: 2px 0 0;
-  color: var(--muted);
-}
-</style>

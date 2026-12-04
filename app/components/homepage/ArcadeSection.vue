@@ -165,62 +165,83 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="doors" class="doors-section shell" aria-labelledby="doors-title">
+  <section id="doors" class="page-shell" aria-labelledby="doors-title">
     <div class="mb-6 md:mb-8">
       <p class="eyebrow">
         JUST-IN-TIME ACCESS
       </p>
-      <h2 id="doors-title">
-        Same repositories.<br><span>Different permissions.</span>
+      <h2 id="doors-title" class="section-title">
+        Same repositories.<br><span class="text-accent">Different permissions.</span>
       </h2>
-      <p class="mt-3 mb-0 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--muted)]">
+      <p class="section-copy mt-3 mb-0 max-w-[65ch]">
         Each agent gets a short-lived GitHub token when its task starts, scoped to its role and one repository. The planner can read code. The coder can also push changes and open pull requests.
       </p>
     </div>
     <div
       ref="scene"
-      class="doors-experiment"
+      class="mx-auto max-w-[1150px] border border-solid border-[#45495d] bg-[#191d29] text-[#f0eef8]"
       data-doors
       :data-door-phase="phase"
       :data-agent-role="role"
     >
-      <div class="doors-map-viewport" tabindex="0" aria-label="Arcade room map. Scroll horizontally on small screens.">
+      <div class="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#bd9af5]" tabindex="0" aria-label="Arcade room map. Scroll horizontally on small screens.">
         <canvas
           ref="canvas"
-          class="doors-canvas"
+          class="doors-canvas block h-auto w-full min-w-[720px]"
           data-doors-canvas
           role="img"
           aria-labelledby="doors-title doors-description"
         >Two geese exchange Kubernetes identities for separate keys and work across connected platform and GitHub rooms.</canvas>
       </div>
-      <p id="doors-description" class="visually-hidden">
+      <p id="doors-description" class="sr-only">
         Purple planner and teal coder geese receive Kubernetes identities from a ceiling pipe and insert them into the Credential Exchange. The role display flashes in the agent’s color, then a separate pipe drops a matching repository-scoped key. They walk through connected Flok Platform and GitHub rooms. The planner may read repo-a but is bounced from writing code. The coder may read and write code and write pull requests in repo-a; its key is rejected at repo-b. The planner returns without a key, claims “I’m a coder,” and hears “K8s says: planner.” It exits through the bottom of the connecting corridor without new credentials. This illustrates authorization, not a live GitHub connection. Use Pause or Next scene to explore still frames.
       </p>
-      <div class="doors-controls">
+      <div class="flex min-h-[72px] justify-center border-0 border-t border-solid border-[#393b4d] px-6 py-[17px] max-[761px]:px-[15px] max-[761px]:py-[13px]">
         <p
-          class="visually-hidden"
+          class="sr-only"
           data-door-status
           role="status"
           aria-live="polite"
         >
           {{ status }}
-        </p><div>
-          <button
+        </p>
+        <div class="flex shrink-0 items-center justify-center gap-[30px]">
+          <UiButton
             type="button"
+            variant="arcade"
+            size="arcade"
             data-door-play
             :aria-label="playLabel"
             :disabled="reducedMotion"
             @click="toggle"
           >
             {{ playText }}
-          </button><button type="button" data-door-next @click="nextScene">
+          </UiButton><UiButton
+            type="button"
+            variant="arcade"
+            size="arcade"
+            data-door-next
+            @click="nextScene"
+          >
             Next scene →
-          </button><button type="button" data-door-replay @click="replay">
+          </UiButton><UiButton
+            type="button"
+            variant="arcade"
+            size="arcade"
+            data-door-replay
+            @click="replay"
+          >
             ↺ Replay
-          </button>
+          </UiButton>
         </div>
       </div>
     </div>
     <HomepageArcadeDiagrams />
   </section>
 </template>
+
+<style scoped>
+.doors-canvas {
+  image-rendering: pixelated;
+}
+</style>

@@ -6,6 +6,12 @@ On 2 December 2026, GitHub Actions passed a clean npm install, ESLint, the workf
 
 Chromium checks on the Nuxt static build covered Arcade hydration, playback controls, keyboard access, reduced motion, and Canvas resizing at 1440 × 900 and 390 × 844. The mobile check exercised horizontal scrolling in the map. Tab visibility was simulated in the hydrated page. Nuxt deployment is pending.
 
+## Tailwind refactor
+
+The static homepage matched the pre-refactor Chromium screenshots at 11 viewport widths from 320 to 1500 px. Chromium also covered arcade controls, mobile map scrolling, and both diagram dialogs, including keyboard focus and the sequence layout in short desktop windows. A temporary build with the dormant demos enabled matched their original layout at 390, 761, and 1440 px. Workflow approval and replay were checked in that build.
+
+ESLint, both controller checks, and Nuxt static generation passed after installing from the existing lockfile with `npm ci --ignore-scripts`. The verification container lacks Python for the `better-sqlite3` fallback build. Nuxt Content used its configured Node SQLite connector.
+
 ## Historical prototype checks
 
 Checked on 2026-11-24.
