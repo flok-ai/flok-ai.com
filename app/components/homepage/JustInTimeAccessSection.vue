@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
-    <HomepageArcadeDiagrams />
+    <HomepageJustInTimeAccessDiagrams />
   </section>
 </template>
 
