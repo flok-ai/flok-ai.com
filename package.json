@@ -5,6 +5,7 @@
   "scripts": {
     "check:workflow": "node scripts/check-workflow.mjs",
     "check:isolation": "node scripts/check-isolation.mjs",
+    "check:factory-field": "node --test scripts/check-factory-field.mjs",
     "dev": "nuxt dev",
     "build": "nuxt generate",
     "preview": "nuxt preview",

@@ -27,4 +27,5 @@ jobs:
       - run: npm run lint
       - run: npm run check:workflow
       - run: npm run check:isolation
+      - run: npm run check:factory-field
       - run: npm run build
