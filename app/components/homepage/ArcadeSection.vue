@@ -155,15 +155,15 @@ onBeforeUnmount(() => {
             Each agent gets a short-lived GitHub token when its task starts, scoped to its role and one repository. The planner can read code. The coder can also push changes and open pull requests.
           </p>
           <div class="max-w-prose">
-            <h3 class="m-0 text-base font-semibold text-slate-50">
-              Why it matters
+            <h3 class="m-0 text-base text-white">
+              Why this matters
             </h3>
             <ul class="mt-2 mb-0 grid list-disc gap-2 ps-5">
               <li>
-                <strong class="font-semibold text-slate-50">Limit access as work scales.</strong> Give each agent only the permissions it needs for its step and repository. If a task goes off course, that limits what it can affect.
+                <span class=" text-teal-200">Limit access as work scales across teams</span>. Give each agent only the permissions it needs for its step and repository.
               </li>
               <li>
-                <strong class="font-semibold text-slate-50">Give each change fresh eyes.</strong> Even on one team, a reviewer working in a fresh sandbox can catch shortcuts such as tests disabled to make a build pass.
+                <span class=" text-teal-200">Give each change fresh eyes</span>. A reviewer agent working in a fresh sandbox can catch shortcuts such as tests disabled to make a build pass.
               </li>
             </ul>
           </div>
