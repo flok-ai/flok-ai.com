@@ -1,6 +1,6 @@
 <template>
   <footer class="page-shell flex min-h-35 items-center gap-8 max-md:min-h-32 max-md:flex-wrap max-md:gap-4 max-md:py-7">
-    <a class="inline-flex items-center text-3xl leading-none font-extrabold tracking-tighter max-md:text-4xl" href="#">flok<span class="text-brand-orange">.</span></a>
+    <a class="inline-flex items-center text-3xl leading-none font-extrabold tracking-tighter max-md:text-4xl" href="#top">flok<span class="text-brand-orange">.</span></a>
     <p class="text-2xs text-muted-foreground">
       A work in progress by <a class="underline underline-offset-4" href="https://julie.io">Julie Ng</a>.
     </p>

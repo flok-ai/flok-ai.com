@@ -7,7 +7,7 @@ The website is a Nuxt 4 and Nuxt Content app in `flok-ai/flok-ai.com`. The curre
 - [README.md](./README.md) documents setup, checks, and licensing.
 - [content/index.md](./content/index.md) and [content/homepage/principles.md](./content/homepage/principles.md) drive the Hero and Principles components through typed schemas in [content.config.ts](./content.config.ts). The remaining sections are composed in [app/app.vue](./app/app.vue). Editorial routes and migration from julie.io are deferred.
 - [ArcadeSection.vue](./app/components/homepage/ArcadeSection.vue) owns the arcade playback and controls. Its [timeline](./app/features/arcade/timeline.ts) and [Canvas renderer](./app/features/arcade/room-canvas.ts) live in `app/features/arcade/`. [IsolationSection.vue](./app/components/homepage/IsolationSection.vue) owns the isolation illustration and its scroll animation lifecycle. [WorkflowSection.vue](./app/components/homepage/WorkflowSection.vue) queries the stage copy from [workflow.yml](./content/homepage/workflow.yml). [WorkflowBoard.vue](./app/components/homepage/WorkflowBoard.vue) owns stage order, the human Review checkpoint, and playback.
-- The release homepage shows the Hero, Factory Field, Built on, Architecture, Platform Features, and project invitation. Principles, the Arcade credentials exchange, the isolation illustration, and the interactive workflow remain in the code for later use. The hero links to Architecture, and the header workflow link points to its sequence.
+- The release homepage shows the Hero, Factory Field, Built on, Architecture, Platform Features, and project invitation. Principles, the Arcade credentials exchange, the isolation illustration, and the interactive workflow remain in the code for later use. The hero links to Architecture. The header links to Architecture and Platform Features.
 - [scripts/](./scripts/) contains the workflow and isolation controller checks and the Factory Field simulation checks. Use Nuxt for local and static previews.
 - [CI](./.github/workflows/ci.yml) installs from the npm lockfile, runs ESLint, both controller checks, and the Factory Field simulation checks, and generates the Nuxt site using Node 24. [VERIFICATION.md](./VERIFICATION.md) records the checks and historical browser results.
 
@@ -19,12 +19,19 @@ The Nuxt build targets the site root at `https://flok-ai.github.io/` and emits `
 
 ## Preserve the visual decisions
 
-- Light lavender page (Tailwind violet-50), dark ink, teal accents. Keep `flok.` wordmark with orange dot. No orange asterisk/starburst or peach background.
-- Hero: “Agents move. You steer.” The header and hero use the same mint background as the closing invitation. The two-modes diagram from julie.io uses the hero palette.
+- Follow the visitor’s system color preference. Light mode uses cool off-white (Tailwind slate-50), navy ink, and dark teal. Dark mode uses the factory navy, slate cards, and the coder goose’s bright teal. Keep the orange dot in the `flok.` wordmark.
+- Hero: “Agents move. You steer.” In light mode the opening and closing invitation use light surfaces. In dark mode the header starts in slate and the hero fades into the Factory Field’s navy. The Factory Field uses its own navy and goose colors in both modes.
 - “Built on” strip: Kubernetes, Argo Workflows and goose logos.
 - Keep the original three-agent isolation illustration as WIP, in addition to the arcade scene. Planner purple, coder teal, proposed reviewer pink. Do not silently remove it.
 - Keep the SDLC workflow, principles and existing links. This is a landing page, not a complete content migration.
 - The accepted newer goose design is the native Canvas sprite in room-canvas.ts: small head, long slender upright neck, compact trailing body, orange beak/feet, pale narrow underside. Prefer it for the arcade scene over the older duck-like sprite. The header shares the Factory Field goose silhouette and uses the site accent color. The raster hero and isolation artwork are separate assets.
+
+### Palette decision
+
+| Date | Decision and reason |
+| --- | --- |
+| 4 December 2026 | Try the Factory Field palette across the homepage so the hero and animation feel connected. Use a cool off-white for reading sections and carry the three goose colors into the planner, coder, and reviewer pods in the architecture diagram. |
+| 4 December 2026, following palette review | Try complete light and dark themes that follow the system setting. A light homepage gives the Factory Field a distinct backdrop, while a navy page carries the arcade feel through the dark theme. |
 
 ## Factory Field
 

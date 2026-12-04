@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-slate-200" aria-labelledby="built-on-label">
+  <section class="bg-slate-200 dark:bg-slate-800" aria-labelledby="built-on-label">
     <div class="page-shell flex flex-col items-center gap-5 py-8 md:py-10">
       <div class="flex flex-wrap items-center justify-center gap-4 min-[371px]:gap-7 md:gap-15">
         <NuxtLink
@@ -39,7 +39,7 @@
           aria-label="goose"
         >
           <img
-            class="h-8.5 w-30 shrink-0 object-contain max-md:h-7.5 max-md:w-24 max-[371px]:h-6 max-[371px]:w-20"
+            class="h-8.5 w-30 shrink-0 object-contain max-md:h-7.5 max-md:w-24 max-[371px]:h-6 max-[371px]:w-20 dark:invert"
             src="/images/logos/goose.png"
             width="120"
             height="34"
@@ -47,7 +47,7 @@
           >
         </NuxtLink>
       </div>
-      <p id="built-on-label" class="m-0 text-center text-sm text-slate-400">
+      <p id="built-on-label" class="m-0 text-center text-sm text-muted-foreground">
         Built on foundation governed technologies.
       </p>
     </div>

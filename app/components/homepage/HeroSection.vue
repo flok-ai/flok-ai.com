@@ -5,7 +5,7 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
 </script>
 
 <template>
-  <div class="bg-accent-soft">
+  <div class="dark:bg-linear-to-b dark:from-slate-800 dark:to-factory">
     <section
       class="page-shell grid grid-cols-[1.15fr_1fr] items-center gap-8 pt-18 pb-20
       2xl:py-22
@@ -24,7 +24,12 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
         <p class="m-0 mb-8 text-lg/relaxed text-muted-foreground max-[1101px]:text-base/relaxed max-md:max-w-md">
           {{ hero.description[0] }}<br class="max-[1101px]:hidden"> {{ hero.description[1] }}<br class="max-[1101px]:hidden"> {{ hero.description[2] }}
         </p>
-        <UiButton as-child size="action" class="min-h-13 px-5">
+        <UiButton
+          as-child
+          variant="highlight"
+          size="action"
+          class="min-h-13 px-5"
+        >
           <a :href="hero.architectureLink.href">
             {{ hero.architectureLink.label }} <span class="inline-flex size-5 shrink-0 items-center justify-center text-lg leading-none font-normal" aria-hidden="true">↓</span>
           </a>

@@ -140,7 +140,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="board"
-    class="workflow-board relative border border-solid border-foreground bg-foreground px-8 pt-6 text-background
+    class="workflow-board relative border border-solid border-factory bg-factory px-8 pt-6 text-slate-50
       shadow-[0.375rem_0.375rem_0] shadow-stone-200
       max-md:px-4 max-md:pt-5 max-md:shadow-[0.25rem_0.25rem_0]"
     data-workflow
@@ -210,7 +210,7 @@ onBeforeUnmount(() => {
         </h3><p data-detail-body class="m-0 max-w-md text-xs/relaxed text-stone-300 max-md:text-xs">
           {{ step.body }}
         </p>
-      </div><div class="-rotate-1 self-start border border-solid border-stone-300 bg-background px-4 py-3.5 text-foreground max-md:rotate-none">
+      </div><div class="-rotate-1 self-start border border-solid border-stone-300 bg-slate-50 px-4 py-3.5 text-factory max-md:rotate-none">
         <div class="flex items-center gap-2.5 border-0 border-b border-solid border-border pb-3 font-mono text-[8px] max-md:text-3xs">
           <span class="bg-emerald-100 px-1.5 py-1 text-[7px] text-emerald-900" data-artifact-type>{{ step.artifact.type }}</span><span data-artifact-id>{{ step.artifact.file }}</span><span class="ml-auto" aria-hidden="true">↗</span>
         </div><p class="mx-0 my-3 font-mono text-2xs leading-[1.9]" data-artifact-content>
@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
       </p><div class="flex shrink-0 items-center gap-4 max-md:w-full max-md:justify-end max-md:gap-5">
         <button
           type="button"
-          class="flex items-center gap-2 border-0 bg-transparent px-0 py-3 font-mono text-2xs text-background hover:text-accent-soft max-md:py-2.5"
+          class="flex items-center gap-2 border-0 bg-transparent px-0 py-3 font-mono text-2xs text-slate-50 hover:text-accent-soft max-md:py-2.5"
           data-play
           :aria-label="`${playLabel} animation`"
           :hidden="atCheckpoint"
@@ -243,14 +243,14 @@ onBeforeUnmount(() => {
         </button><button
           ref="replayButton"
           type="button"
-          class="flex items-center gap-2 border-0 bg-transparent px-0 py-3 font-mono text-2xs text-background hover:text-accent-soft max-md:py-2.5"
+          class="flex items-center gap-2 border-0 bg-transparent px-0 py-3 font-mono text-2xs text-slate-50 hover:text-accent-soft max-md:py-2.5"
           data-replay
           @click="replay"
         >
           <span aria-hidden="true">↺</span> Replay
         </button><button
           type="button"
-          class="flex items-center gap-2 border-0 bg-orange-400 px-3 py-2.5 font-mono text-2xs font-bold text-foreground hover:bg-orange-300"
+          class="flex items-center gap-2 border-0 bg-orange-400 px-3 py-2.5 font-mono text-2xs font-bold text-factory hover:bg-orange-300"
           data-approve
           :hidden="currentStage !== 'review'"
           @click="approve"
@@ -313,7 +313,7 @@ onBeforeUnmount(() => {
 }
 
 .stage.is-current {
-  @apply border-accent-soft bg-accent-soft text-foreground shadow-[0.25rem_0.25rem_0] shadow-black/20;
+  @apply border-accent-soft bg-accent-soft text-factory shadow-[0.25rem_0.25rem_0] shadow-black/20;
   transform: translateY(-6px);
 }
 
@@ -322,7 +322,7 @@ onBeforeUnmount(() => {
 }
 
 .stage.is-current .stage-icon {
-  @apply text-accent;
+  @apply text-teal-ink;
 }
 
 .workflow-board[data-stage="3"] .stage.is-current {
@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
 }
 
 .workflow-board[data-stage="3"] .stage.is-current .stage-icon {
-  @apply text-foreground;
+  @apply text-factory;
 }
 
 .icon-build {
