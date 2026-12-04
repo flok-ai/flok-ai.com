@@ -13,9 +13,6 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
     aria-labelledby="hero-title"
   >
     <div>
-      <p class="eyebrow">
-        <span class="square-dot" /> {{ hero.eyebrow }}
-      </p>
       <h1
         id="hero-title"
         class="m-0 mb-[30px] text-[clamp(66px,6.5vw,92px)] leading-[1.01] font-semibold tracking-[-5.5px]

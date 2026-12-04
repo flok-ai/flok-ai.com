@@ -102,7 +102,7 @@
 }
 
 @utility eyebrow {
-  @apply m-0 mb-7 flex items-center gap-2.5 font-mono text-[11px] leading-normal font-semibold tracking-[1.65px] max-[761px]:mb-[23px] max-[761px]:text-[9px] max-[761px]:tracking-[1.2px];
+  @apply m-0 mb-7 flex items-center gap-2.5 font-mono text-[11px] leading-normal font-semibold tracking-[1.65px] uppercase max-[761px]:mb-[23px] max-[761px]:text-[9px] max-[761px]:tracking-[1.2px];
 }
 
 @utility square-dot {

@@ -18,7 +18,6 @@ export default defineContentConfig({
           description: z.string(),
         }),
         hero: z.object({
-          eyebrow: z.string(),
           heading: z.tuple([z.string(), z.string()]),
           description: z.tuple([
             z.string(),

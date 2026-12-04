@@ -35,7 +35,7 @@ onBeforeUnmount(() => dispose?.());
 <template>
   <section id="factory-field" class="bg-[#191d29] text-[#e3e3ed]" aria-labelledby="factory-field-title">
     <header class="page-shell pt-14 md:pt-20">
-      <p class="eyebrow text-[#bd9af5]">
+      <p class="eyebrow text-accent-soft">
         {{ copy.eyebrow }}
       </p>
       <h2 id="factory-field-title" class="section-title">

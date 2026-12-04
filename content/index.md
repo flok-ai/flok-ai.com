@@ -2,11 +2,10 @@
 title: Flok — Agents move. You steer.
 description: An exploration of AI native software development. Human direction, independent agents, and deliberate boundaries.
 factoryField:
-  eyebrow: SOFTWARE FACTORY
-  heading: Scale the whole workflow.
-  description: Flok handles the infrastructure and gives each step its own isolated sandbox, so agents can plan, code, and review unattended. You decide what to build and how it should work.
+  eyebrow: Open Source Software Factory
+  heading: Scale workflows, not sessions.
+  description: Each step runs unattended in its own isolated sandbox, sized and equipped for the job. The factory handles infrastructure, security and scale. You decide what to build and the geese do the rest.
 hero:
-  eyebrow: OPEN SOURCE SOFTWARE FACTORY
   heading:
     - Agents move.
     - You steer.

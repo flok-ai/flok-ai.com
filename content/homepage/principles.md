@@ -1,5 +1,5 @@
 ---
-eyebrow: THE THINKING
+eyebrow: The thinking
 heading:
   - A flock needs
   - a flight plan.

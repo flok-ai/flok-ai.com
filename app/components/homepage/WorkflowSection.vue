@@ -20,7 +20,7 @@ if (error.value) {
     <div class="mb-[38px] flex items-end justify-between gap-[50px] max-[761px]:mb-[26px] max-[761px]:block">
       <div>
         <p class="eyebrow mb-5 max-[761px]:mb-5">
-          02 / THE WORKFLOW
+          02 / The workflow
         </p><h2 id="workflow-title" class="section-title">
           A little autonomy.<br>A lot of intention.
         </h2>

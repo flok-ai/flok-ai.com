@@ -6,7 +6,7 @@
   >
     <div>
       <p class="eyebrow mb-[15px] text-[9px] max-[761px]:mb-[15px]">
-        STILL EXPLORING. ALWAYS BUILDING.
+        Still exploring. Always building.
       </p><h2 id="closing-title" class="section-title text-[42px] max-[761px]:text-[34px]">
         Come flock around.
       </h2><p class="mb-0 text-[13px] leading-[1.6] text-[#3b5e4d]">

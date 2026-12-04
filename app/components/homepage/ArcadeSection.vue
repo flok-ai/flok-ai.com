@@ -168,7 +168,7 @@ onBeforeUnmount(() => {
   <section id="doors" class="page-shell" aria-labelledby="doors-title">
     <div class="mb-6 md:mb-8">
       <p class="eyebrow">
-        JUST-IN-TIME ACCESS
+        Just-in-time access
       </p>
       <h2 id="doors-title" class="section-title">
         Same repositories.<br><span class="text-accent">Different permissions.</span>
