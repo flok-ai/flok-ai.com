@@ -140,26 +140,26 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="board"
-    class="workflow-board relative border border-solid border-foreground bg-foreground px-[30px] pt-[26px] text-background
-      shadow-[6px_6px_0_#d9ddd0]
-      max-[761px]:px-4 max-[761px]:pt-5 max-[761px]:shadow-[4px_4px_0_#d9ddd0]"
+    class="workflow-board relative border border-solid border-foreground bg-foreground px-8 pt-6 text-background
+      shadow-[0.375rem_0.375rem_0] shadow-stone-200
+      max-md:px-4 max-md:pt-5 max-md:shadow-[0.25rem_0.25rem_0]"
     data-workflow
     :data-stage="stageIndex"
     :data-paused="paused || atCheckpoint"
   >
-    <div class="flex items-center justify-between gap-5 font-mono text-[10px] tracking-[1px] max-[761px]:items-start max-[761px]:gap-2 max-[761px]:text-[8px]">
-      <div class="flex items-center gap-2.5 max-[761px]:gap-1.5">
-        <span class="size-1.5 bg-accent-soft" /><span>FROM INTENT TO CHANGE</span><span class="ml-1 text-[#a6ada2] max-[761px]:hidden">/ 001</span>
-      </div><span class="text-[8px] tracking-[0.7px] text-[#abb3a6] max-[761px]:max-w-[70px] max-[761px]:text-right max-[761px]:text-[6px] max-[761px]:leading-normal">ILLUSTRATIVE WORKFLOW</span>
+    <div class="flex items-center justify-between gap-5 font-mono text-2xs tracking-widest max-md:items-start max-md:gap-2 max-md:text-[8px]">
+      <div class="flex items-center gap-2.5 max-md:gap-1.5">
+        <span class="size-1.5 bg-accent-soft" /><span>FROM INTENT TO CHANGE</span><span class="ml-1 text-stone-400 max-md:hidden">/ 001</span>
+      </div><span class="text-[8px] tracking-[0.7px] text-stone-400 max-md:max-w-17.5 max-md:text-right max-md:text-[6px] max-md:leading-normal">ILLUSTRATIVE WORKFLOW</span>
     </div>
     <div
-      class="relative mt-10 mb-8 grid grid-cols-5 gap-3.5 max-[761px]:my-[25px] max-[761px]:grid-cols-1 max-[761px]:gap-2"
+      class="relative mt-10 mb-8 grid grid-cols-5 gap-3.5 max-md:my-6.5 max-md:grid-cols-1 max-md:gap-2"
       data-pipeline
       role="group"
       aria-label="Explore workflow stages"
     >
       <svg
-        class="absolute inset-x-0 top-[25px] h-20 w-full overflow-visible max-[761px]:hidden"
+        class="absolute inset-x-0 top-6 h-20 w-full overflow-visible max-md:hidden"
         viewBox="0 0 1000 80"
         preserveAspectRatio="none"
         aria-hidden="true"
@@ -168,9 +168,9 @@ onBeforeUnmount(() => {
         v-for="(item, index) in stages"
         :key="item.id"
         type="button"
-        class="stage relative flex min-h-[185px] flex-col border border-solid border-[#566151] bg-[#283127] px-3.5 pt-3.5 pb-3 text-left text-[#d7ddcf]
-               hover:border-accent-soft max-[1101px]:px-[9px] max-[1101px]:py-3
-               max-[761px]:grid max-[761px]:min-h-[76px] max-[761px]:grid-cols-[32px_1fr_75px] max-[761px]:gap-x-3 max-[761px]:gap-y-1 max-[761px]:px-3 max-[761px]:py-[11px]
+        class="stage relative flex min-h-46 flex-col border border-solid border-stone-600 bg-stone-800 px-3.5 pt-3.5 pb-3 text-left text-stone-200
+               hover:border-accent-soft max-[1101px]:px-2 max-[1101px]:py-3
+               max-md:grid max-md:min-h-19 max-md:grid-cols-[32px_1fr_75px] max-md:gap-x-3 max-md:gap-y-1 max-md:px-3 max-md:py-3
                max-[371px]:grid-cols-[26px_1fr_60px] max-[371px]:gap-1.5"
         :class="{
           'is-current': item.id === currentStage,
@@ -180,60 +180,60 @@ onBeforeUnmount(() => {
         :aria-pressed="item.id === currentStage"
         @click="selectStage(item.id)"
       >
-        <span data-stage-role class="font-mono text-[8px] tracking-[0.3px] whitespace-nowrap max-[1101px]:text-[7px] max-[761px]:col-start-2 max-[371px]:text-[6px]">{{ stageNumber(index) }} / {{ item.role }}</span>
+        <span data-stage-role class="font-mono text-[8px] tracking-[0.3px] whitespace-nowrap max-[1101px]:text-[7px] max-md:col-start-2 max-[371px]:text-[6px]">{{ stageNumber(index) }} / {{ item.role }}</span>
         <span
-          class="stage-icon mt-[22px] mb-5 flex h-[34px] items-center text-[36px] leading-none text-accent-soft
-          max-[761px]:col-start-1 max-[761px]:row-[1/4] max-[761px]:m-0 max-[761px]:h-auto max-[761px]:text-[27px]"
+          class="stage-icon mt-6 mb-5 flex h-8.5 items-center text-4xl leading-none text-accent-soft
+          max-md:col-start-1 max-md:row-span-3 max-md:row-start-1 max-md:m-0 max-md:h-auto max-md:text-2xl"
           :class="item.iconClass"
           aria-hidden="true"
         >{{ item.icon }}</span>
-        <span data-stage-name class="mb-1.5 text-[21px] font-medium tracking-[-0.5px] max-[761px]:col-start-2 max-[761px]:m-0 max-[761px]:text-[18px]">{{ item.name }}</span>
-        <span data-stage-caption class="text-[10px] leading-normal opacity-80 max-[1101px]:text-[9px] max-[761px]:col-start-2 max-[761px]:text-[10px] max-[371px]:text-[9px]">{{ item.caption }}</span>
+        <span data-stage-name class="mb-1.5 text-xl font-medium tracking-tight max-md:col-start-2 max-md:m-0 max-md:text-lg">{{ item.name }}</span>
+        <span data-stage-caption class="text-2xs leading-normal opacity-80 max-[1101px]:text-3xs max-md:col-start-2">{{ item.caption }}</span>
         <span
           data-stage-state
-          class="mt-[17px] block border-0 border-t border-solid border-current pt-[9px] font-mono text-[7px] tracking-[0.6px] opacity-70
-          max-[761px]:col-start-3 max-[761px]:row-[1/4] max-[761px]:m-0 max-[761px]:self-center max-[761px]:border-t-0 max-[761px]:p-0
-          max-[761px]:text-right"
+          class="mt-4.5 block border-0 border-t border-solid border-current pt-2.5 font-mono text-[7px] tracking-[0.6px] opacity-70
+          max-md:col-start-3 max-md:row-span-3 max-md:row-start-1 max-md:m-0 max-md:self-center max-md:border-t-0 max-md:p-0
+          max-md:text-right"
         >{{ stageState(index) }}</span>
       </button>
     </div>
     <div
-      class="grid min-h-[230px] grid-cols-[1.4fr_1fr] gap-[55px] border-0 border-t border-solid border-[#4b5748] py-[26px]
-      max-[1101px]:gap-[30px]
-      max-[761px]:min-h-0 max-[761px]:grid-cols-1 max-[761px]:gap-[22px] max-[761px]:py-[23px]"
+      class="grid min-h-56 grid-cols-[1.4fr_1fr] gap-14 border-0 border-t border-solid border-stone-600 py-6
+      max-[1101px]:gap-8
+      max-md:min-h-0 max-md:grid-cols-1 max-md:gap-6 max-md:py-6"
     >
       <div>
-        <p class="m-0 mb-[15px] font-mono text-[8px] tracking-[1px] text-accent-soft" data-detail-kicker>
+        <p class="m-0 mb-4 font-mono text-[8px] tracking-widest text-accent-soft" data-detail-kicker>
           {{ step.kicker }}
-        </p><h3 data-detail-title class="m-0 mb-[13px] text-[24px] font-normal tracking-[-0.6px] max-[761px]:text-[22px]">
+        </p><h3 data-detail-title class="m-0 mb-3.5 text-2xl font-normal tracking-tight max-md:text-xl">
           {{ step.title }}
-        </h3><p data-detail-body class="m-0 max-w-[410px] text-[13px] leading-[1.8] text-[#b7bfb1] max-[761px]:text-[12px]">
+        </h3><p data-detail-body class="m-0 max-w-md text-xs/relaxed text-stone-300 max-md:text-xs">
           {{ step.body }}
         </p>
-      </div><div class="-rotate-1 self-start border border-solid border-[#b8c2ae] bg-[#f1f0f6] px-[15px] py-[13px] text-foreground max-[761px]:rotate-none">
-        <div class="flex items-center gap-2.5 border-0 border-b border-solid border-[#d1cedb] pb-[11px] font-mono text-[8px] max-[761px]:text-[9px]">
-          <span class="bg-[#d8e9dc] px-[5px] py-1 text-[7px] text-[#234c3c]" data-artifact-type>{{ step.artifact.type }}</span><span data-artifact-id>{{ step.artifact.file }}</span><span class="ml-auto" aria-hidden="true">↗</span>
-        </div><p class="mx-0 my-3 font-mono text-[11px] leading-[1.9]" data-artifact-content>
+      </div><div class="-rotate-1 self-start border border-solid border-stone-300 bg-background px-4 py-3.5 text-foreground max-md:rotate-none">
+        <div class="flex items-center gap-2.5 border-0 border-b border-solid border-border pb-3 font-mono text-[8px] max-md:text-3xs">
+          <span class="bg-emerald-100 px-1.5 py-1 text-[7px] text-emerald-900" data-artifact-type>{{ step.artifact.type }}</span><span data-artifact-id>{{ step.artifact.file }}</span><span class="ml-auto" aria-hidden="true">↗</span>
+        </div><p class="mx-0 my-3 font-mono text-2xs leading-[1.9]" data-artifact-content>
           <template v-for="(line, index) in step.artifact.lines" :key="index">
             <br v-if="index > 0">{{ line }}
           </template>
-        </p><div class="flex items-center gap-[7px] font-mono text-[8px] text-[#576a56]">
-          <span class="square-dot size-[5px]" /><span data-artifact-footer>{{ step.artifact.footer }}</span>
+        </p><div class="flex items-center gap-2 font-mono text-[8px] text-emerald-800">
+          <span class="square-dot size-1.5" /><span data-artifact-footer>{{ step.artifact.footer }}</span>
         </div>
       </div>
     </div>
-    <div class="flex min-h-[61px] items-center justify-between gap-5 border-0 border-t border-solid border-[#4b5748] max-[761px]:flex-col max-[761px]:items-start max-[761px]:gap-0 max-[761px]:py-2.5">
+    <div class="flex min-h-16 items-center justify-between gap-5 border-0 border-t border-solid border-stone-600 max-md:flex-col max-md:items-start max-md:gap-0 max-md:py-2.5">
       <p
-        class="mx-0 my-3 font-mono text-[9px] leading-[1.6] text-[#c3d3be] max-[761px]:my-1 max-[761px]:text-[8px]"
+        class="mx-0 my-3 font-mono text-3xs leading-relaxed text-stone-300 max-md:my-1 max-md:text-[8px]"
         data-status
         role="status"
         aria-live="polite"
       >
         {{ stageNumber(stageIndex) }} / {{ step.name }} · {{ step.status }}
-      </p><div class="flex shrink-0 items-center gap-4 max-[761px]:w-full max-[761px]:justify-end max-[761px]:gap-5">
+      </p><div class="flex shrink-0 items-center gap-4 max-md:w-full max-md:justify-end max-md:gap-5">
         <button
           type="button"
-          class="flex items-center gap-[7px] border-0 bg-transparent px-0 py-3 font-mono text-[10px] text-background hover:text-accent-soft max-[761px]:py-2.5"
+          class="flex items-center gap-2 border-0 bg-transparent px-0 py-3 font-mono text-2xs text-background hover:text-accent-soft max-md:py-2.5"
           data-play
           :aria-label="`${playLabel} animation`"
           :hidden="atCheckpoint"
@@ -243,14 +243,14 @@ onBeforeUnmount(() => {
         </button><button
           ref="replayButton"
           type="button"
-          class="flex items-center gap-[7px] border-0 bg-transparent px-0 py-3 font-mono text-[10px] text-background hover:text-accent-soft max-[761px]:py-2.5"
+          class="flex items-center gap-2 border-0 bg-transparent px-0 py-3 font-mono text-2xs text-background hover:text-accent-soft max-md:py-2.5"
           data-replay
           @click="replay"
         >
           <span aria-hidden="true">↺</span> Replay
         </button><button
           type="button"
-          class="flex items-center gap-[7px] border-0 bg-focus px-3 py-[9px] font-mono text-[10px] font-bold text-foreground hover:bg-[#fa9867]"
+          class="flex items-center gap-2 border-0 bg-orange-400 px-3 py-2.5 font-mono text-2xs font-bold text-foreground hover:bg-orange-300"
           data-approve
           :hidden="currentStage !== 'review'"
           @click="approve"
@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
 
 .track {
   fill: none;
-  stroke: #526052;
+  @apply stroke-stone-600;
   stroke-width: 2;
   stroke-dasharray: 3 4;
 }
@@ -283,7 +283,7 @@ onBeforeUnmount(() => {
 
 .moving-packet {
   fill: none;
-  stroke: var(--color-focus);
+  @apply stroke-orange-400;
   stroke-width: 5;
   stroke-dasharray: 12 808;
   animation: packet 3.6s linear infinite;
@@ -313,12 +313,12 @@ onBeforeUnmount(() => {
 }
 
 .stage.is-current {
-  @apply border-accent-soft bg-accent-soft text-foreground shadow-[4px_4px_0_#0003];
+  @apply border-accent-soft bg-accent-soft text-foreground shadow-[0.25rem_0.25rem_0] shadow-black/20;
   transform: translateY(-6px);
 }
 
 .stage.is-complete {
-  @apply border-[#73917a] bg-[#354a3b] text-[#d7edda];
+  @apply border-emerald-700 bg-emerald-950 text-emerald-100;
 }
 
 .stage.is-current .stage-icon {
@@ -326,7 +326,7 @@ onBeforeUnmount(() => {
 }
 
 .workflow-board[data-stage="3"] .stage.is-current {
-  @apply border-focus bg-focus;
+  @apply border-orange-400 bg-orange-400;
 }
 
 .workflow-board[data-stage="3"] .stage.is-current .stage-icon {
@@ -334,10 +334,10 @@ onBeforeUnmount(() => {
 }
 
 .icon-build {
-  @apply font-mono text-[26px] leading-[normal] max-[761px]:text-[19px];
+  @apply font-mono text-2xl leading-none max-md:text-lg;
 }
 
-@media (width <= 760px) {
+@media (width < 48rem) {
   .stage {
     transform: none !important;
   }
