@@ -6,18 +6,19 @@
 @source "../components";
 
 @theme {
-  --color-background: var(--color-violet-50);
-  --color-foreground: var(--color-neutral-900);
+  --color-background: var(--color-slate-50);
+  --color-foreground: var(--color-factory);
   --color-primary: var(--color-foreground);
   --color-primary-foreground: var(--color-background);
   --color-accent: #006d62;
   --color-accent-soft: #addec9;
-  --color-muted-foreground: var(--color-zinc-600);
-  --color-border: var(--color-zinc-300);
+  --color-muted-foreground: var(--color-slate-600);
+  --color-border: var(--color-slate-300);
   --color-card: var(--color-white);
   --color-card-foreground: var(--color-foreground);
   --color-focus: var(--color-orange-600);
-  --color-brand-ink: #202722;
+  --color-factory: #191d29;
+  --color-brand-teal: #57d9c6;
   --color-brand-orange: #ec713f;
   --text-2xs: 0.6875rem;
   --text-3xs: 0.5625rem;
