@@ -161,10 +161,10 @@ onBeforeUnmount(() => {
         :data-agent-role="scene.role"
         :data-door-finished="finished"
       >
-        <div class="flex flex-col items-start gap-2 font-mono text-xs text-slate-300 md:text-sm">
+        <div class="flex flex-col items-start gap-2 font-mono text-xs text-slate-400">
           <span class="inline-flex items-center gap-2.5">
             <svg
-              class="size-6 shrink-0 fill-sky-300"
+              class="h-3 w-4 shrink-0 fill-sky-300"
               viewBox="0 0 30 18"
               aria-hidden="true"
               shape-rendering="crispEdges"
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
           </span>
           <span class="inline-flex items-center gap-2.5">
             <svg
-              class="size-6 shrink-0"
+              class="h-3 w-4 shrink-0"
               viewBox="0 0 24 24"
               aria-hidden="true"
               shape-rendering="crispEdges"
