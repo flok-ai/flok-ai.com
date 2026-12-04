@@ -132,7 +132,9 @@ export function createFactory ({ maxIssues = 6 } = {}) {
     serial++;
     issues.push(i);
     beginStage(i, 'planner');
-    nextSpawn = time + (serial < 6 ? 2500 : 4500);
+    // The first three issues are visible within two seconds of playback.
+    const arrivalDelay = serial < 3 ? 750 : serial < 6 ? 2500 : 4500;
+    nextSpawn = time + arrivalDelay;
   }
   function beat () {
     for (const i of issues) {

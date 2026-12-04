@@ -32,7 +32,7 @@ Added on 4 December 2026 to show the software factory at work. The navy band spa
 
 [FactoryFieldSection.vue](./app/components/homepage/FactoryFieldSection.vue) provides the markup and owns the animation lifecycle. The [engine](./app/features/factory-field/engine.mjs) advances in deterministic steps and the [SVG view](./app/features/factory-field/field-view.mjs) draws the current state.
 
-- Up to six fictional issues progress independently through planning, coding, and review. Documents move in discrete steps to reserved empty sandboxes. Some reviews return to a coder for edits.
+- The first three geese are working by 1.5 seconds of playback. Up to six fictional issues progress independently through planning, coding, and review. Documents move in discrete steps to reserved empty sandboxes. Some reviews return to a coder for edits.
 - Approved documents blink up and geese blink down. Approved means a reviewed pull request is ready for human review.
 - Hover, focus, or tap a sandbox to inspect its issue. Pause, Next beat, and Replay control playback. The field pauses when offscreen or when the tab is hidden. With reduced motion, Next beat shows stills.
 

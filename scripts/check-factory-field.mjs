@@ -18,6 +18,15 @@ test('10×4 layout: 37 non-overlapping enclosures, three merged boxes', () => {
   }
   assert.equal(cells.size, 40);
 });
+test('three geese are working within two seconds of startup', () => {
+  const engine = createFactory();
+  assert.equal(engine.snapshot().issues.length, 1);
+  const issues = engine.advance(2000).issues;
+  assert.equal(issues.length, 3);
+  assert(issues.every(issue => issue.state === 'working'));
+  assert.equal(new Set(issues.map(issue => issue.box)).size, 3);
+});
+
 test('concurrent workflows preserve identity, reserve empty targets and complete review loops', () => {
   const engine = createFactory(), boxes = makeBoxes(), finished = new Set(), messages = new Set(), phases = new Set();
   let previous = engine.snapshot(), maxConcurrent = 0, deliveries = 0;
