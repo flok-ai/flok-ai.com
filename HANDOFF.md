@@ -24,7 +24,7 @@ The Nuxt build targets the site root at `https://flok-ai.github.io/` and emits `
 - “Built on” strip: Kubernetes, Argo Workflows and goose logos.
 - Keep the original three-agent isolation illustration as WIP, in addition to the arcade scene. Planner purple, coder teal, proposed reviewer pink. Do not silently remove it.
 - Keep the SDLC workflow, principles and existing links. This is a landing page, not a complete content migration.
-- The accepted newer goose design is the native Canvas sprite in room-canvas.ts: small head, long slender upright neck, compact trailing body, orange beak/feet, pale narrow underside. Prefer it for the arcade scene over the older duck-like sprite. The header and raster hero/isolation artwork are separate assets and have not all been replaced with this silhouette.
+- The accepted newer goose design is the native Canvas sprite in room-canvas.ts: small head, long slender upright neck, compact trailing body, orange beak/feet, pale narrow underside. Prefer it for the arcade scene over the older duck-like sprite. The header shares the Factory Field goose silhouette and uses the site accent color. The raster hero and isolation artwork are separate assets.
 
 ## Factory Field
 

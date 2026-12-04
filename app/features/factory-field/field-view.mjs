@@ -1,16 +1,16 @@
+import { goosePaths } from '../../utils/goose-sprite.mjs';
+
 import { COLORS, QUANTUM, createFactory, documentPose, makeBoxes, poseFor } from './engine.mjs';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
-const gooseBody = 'M15 1H20V3H22V7H19V19H17V23H13V25H5V23H2V21H0V17H2V19H7V17H12V15H15V7H14V3H15Z';
-const gooseBelly = 'M18 7H20V19H18V23H14V25H6V23H13V21H16V17H18Z';
 
 function gooseMarkup (role, pose) {
   return `<g transform="translate(${pose.x} ${pose.y})" opacity="${pose.opacity}">
     <g transform="scale(${pose.facing * 1.45} 1.45) translate(-13 -28)" shape-rendering="crispEdges">
-      <path d="${gooseBody}" fill="${COLORS[role]}"/>
-      <path d="${gooseBelly}" fill="#f0eced"/>
-      <path d="M20 4h6v3h-6zM7 25h2v2h2v1H7zM14 24h2v3h2v1h-4z" fill="#f4a04f"/>
-      <path d="M17 3h1v1h-1z" fill="#191d29"/>
+      <path d="${goosePaths.body}" fill="${COLORS[role]}"/>
+      <path d="${goosePaths.belly}" fill="#f0eced"/>
+      <path d="${goosePaths.beakAndFeet}" fill="#f4a04f"/>
+      <path d="${goosePaths.eye}" fill="#191d29"/>
     </g>
   </g>`;
 }

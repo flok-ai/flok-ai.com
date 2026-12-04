@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { goosePaths } from '~/utils/goose-sprite.mjs';
+</script>
+
 <template>
   <header class="page-shell flex h-[110px] items-center justify-between border-0 border-b border-solid border-border max-[761px]:h-[85px]">
     <a
@@ -5,11 +9,16 @@
       href="#"
       aria-label="Flok home"
     >
-      <svg class="size-[37px] text-accent max-[761px]:size-[30px]" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M18 3h8v4h3v9h-7v5h-3v3H6v-3H3v-9h4v2h7v-2h3V7h1z" fill="currentColor" />
-        <path d="M26 9h6v5h-6z" fill="#e86c36" />
-        <path d="M23 7h3v3h-3z" fill="#f4f3f8" />
-        <path d="M8 25h4v2h3v2H8zm8 0h4v2h3v2h-7z" fill="#e86c36" />
+      <svg
+        class="size-[37px] text-accent max-[761px]:size-[30px]"
+        viewBox="-2 0 30 30"
+        shape-rendering="crispEdges"
+        aria-hidden="true"
+      >
+        <path :d="goosePaths.body" fill="currentColor" />
+        <path :d="goosePaths.belly" class="fill-background" />
+        <path :d="goosePaths.beakAndFeet" class="fill-focus" />
+        <path :d="goosePaths.eye" class="fill-foreground" />
       </svg><span>flok<span class="text-focus">.</span></span>
     </a>
     <nav class="flex items-center gap-[34px] text-[14px] font-medium max-[761px]:gap-5 max-[761px]:text-[12px] max-[371px]:gap-3" aria-label="Main navigation">
