@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { workflowSchema } from './app/features/workflow/content-schema';
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/content', '@nuxt/eslint', '@vercel/analytics'],
+  modules: ['@nuxt/content', '@nuxt/eslint'],
   devtools: { enabled: false },
   app: {
     head: {
