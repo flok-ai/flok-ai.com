@@ -4,6 +4,7 @@
 
 @source "../app.vue";
 @source "../components";
+@source "../pages";
 
 @theme {
   --color-background: var(--color-slate-50);
