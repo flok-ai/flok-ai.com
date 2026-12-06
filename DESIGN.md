@@ -15,6 +15,7 @@ Keep the editorial page calm and readable. Put the 1980s arcade character in the
 | Context | Decision and reason |
 | --- | --- |
 | Palette review, 4 December 2026 | The page follows the system theme. Light mode keeps the reading sections off-white, while dark mode carries the factory navy through the page. Both demos keep the same navy backdrop. The architecture diagram uses role tints to connect it visually with the animations. |
+| Typography review, 6 December 2026 | Use Space Grotesk for site text and pair it with Space Mono in the homepage diagrams to bring their lettering into the Flok visual system. |
 | Factory Field review | Enclosures communicate isolation and help readers follow work in progress. Their size varies for visual rhythm. |
 | Arcade review | One lane, a compact conveyor, and three doors make the authorization story easier to follow. Held poses make individual events readable and reduce redraws. |
 
@@ -68,30 +69,30 @@ Use the Tailwind theme and standard slate utilities for ordinary UI. The runtime
 ```yaml
 typography:
   display:
-    fontFamily: Helvetica Neue
+    fontFamily: Space Grotesk
     fontSize: 72px
     fontWeight: 600
     lineHeight: 1
     letterSpacing: -0.05em
   section-title:
-    fontFamily: Helvetica Neue
+    fontFamily: Space Grotesk
     fontSize: 48px
     fontWeight: 500
     lineHeight: 1
     letterSpacing: -0.05em
   mobile-section-title:
-    fontFamily: Helvetica Neue
+    fontFamily: Space Grotesk
     fontSize: 36px
     fontWeight: 500
     lineHeight: 1
     letterSpacing: -0.05em
   body:
-    fontFamily: Helvetica Neue
+    fontFamily: Space Grotesk
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.625
   button:
-    fontFamily: Helvetica Neue
+    fontFamily: Space Grotesk
     fontSize: 14px
     fontWeight: 600
   eyebrow:
@@ -112,7 +113,9 @@ typography:
     fontWeight: 400
 ```
 
-Use the sans-serif stack for headlines, body copy, and calls to action. Use the monospace stack for eyebrows, permissions, the token legend, and playback labels. The stacks fall back through Helvetica and Arial for sans serif, and through Consolas and Liberation Mono for monospace. Diagrams retain their own fonts and fallbacks.
+Use Space Grotesk for headlines, body copy, calls to action, and the wordmark. Load upright weights 400–700 through Nuxt Fonts and use 700 for the wordmark. The sans-serif stack falls back through Helvetica Neue, Helvetica, and Arial. Use the system monospace stack for eyebrows, permissions, the token legend, and playback labels.
+
+Use Space Grotesk for explanatory text and Space Mono at 400 and 700 for technical labels in the hero and architecture diagrams. Nuxt Fonts serves both families from the site’s own origin. The full-size architecture SVG uses its system font fallbacks when opened on its own.
 
 The hero display size is fluid around the display reference size. Pair it with a tight line height and accent on the second line. Use the shared section title for subsequent headings. Set eyebrows in ordinary text case in the source and apply uppercase in CSS.
 
