@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { MinimarkNode } from '@nuxt/content';
+import BlogAgentBoundaries from '~/components/BlogAgentBoundaries.vue';
 import BlogProsePre from '~/components/BlogProsePre.vue';
 import BlogProseTable from '~/components/BlogProseTable.vue';
 import TwoModesDiagram from '~/components/homepage/TwoModesDiagram.vue';
@@ -88,7 +89,7 @@ useSeoMeta({
     <BlogTableOfContents :headings="headings" />
     <ContentRenderer
       :value="post"
-      :components="{ 'pre': BlogProsePre, 'table': BlogProseTable, 'two-modes-diagram': TwoModesDiagram }"
+      :components="{ 'agent-boundaries': BlogAgentBoundaries, 'pre': BlogProsePre, 'table': BlogProseTable, 'two-modes-diagram': TwoModesDiagram }"
       class="[&_figure]:mx-0 [&_figure]:my-8 [&_figure>svg]:mx-auto [&_figcaption]:mt-3 [&_figcaption]:text-center [&_figcaption]:text-sm [&_figcaption]:text-muted-foreground [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-factory"
     />
   </ContentPage>
