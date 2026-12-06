@@ -2,6 +2,10 @@
 
 ## Before review
 
+Start Nuxt locally with `npm run dev` and use the localhost URL printed in the terminal. This is a self-contained Nuxt Content application. Content lives in the repository, and Nuxt uses embedded SQLite. Local verification needs no separate database service or credentials. Verify application behavior locally. Vercel PR previews require sign-in and should be skipped for these checks.
+
+For HTTP status checks, request the route directly from the local Nuxt server, for example `curl -i -H 'Accept: text/html' http://localhost:3000/does-not-exist`. Check the status line and the response body. A missing route should return HTTP 404 and show the Flok error page.
+
 Run the [quality checks](./README.md#quality-checks) and use `npm run preview` to inspect the generated page and assets. For changed layouts and interactions, check desktop and mobile widths, keyboard focus, label legibility, contrast, and accessible status updates. Verify that narrow screens scroll within each drawing area.
 
 - **Factory Field:** Check startup, reserved sandbox handoffs, the review and rework loop, and hover, focus, and tap inspection.

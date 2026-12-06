@@ -28,6 +28,14 @@ export default defineContentConfig({
         }),
       }),
     }),
+    page: defineCollection({
+      type: 'page',
+      source: {
+        include: 'pages/**/*.md',
+        prefix: '/',
+      },
+      schema: z.object({ lang: z.string().optional() }),
+    }),
     workflow: defineCollection({
       type: 'data',
       source: 'homepage/workflow.yml',

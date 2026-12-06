@@ -18,6 +18,7 @@ Keep the editorial page calm and readable. Put the 1980s arcade character in the
 | --- | --- |
 | Palette review, 4 December 2026 | The page follows the system theme. Light mode keeps the reading sections off-white, while dark mode carries the factory navy through the page. Both demos keep the same navy backdrop. The architecture diagram uses role tints to connect it visually with the animations. |
 | Typography review, 6 December 2026 | Use Space Grotesk for site text and pair it with Space Mono in the homepage diagrams to bring their lettering into the Flok visual system. |
+| Legal pages | Use a white reading surface in both themes, a light gray header border, and a single column for Markdown. Reuse the site header with Home and GitHub navigation. |
 | Factory Field review | Enclosures communicate isolation and help readers follow work in progress. Their size varies for visual rhythm. |
 | Arcade review | One lane, a compact conveyor, and three doors make the authorization story easier to follow. Held poses make individual events readable and reduce redraws. |
 

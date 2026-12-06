@@ -4,6 +4,7 @@
 
 @source "../app.vue";
 @source "../components";
+@source "../pages";
 
 @theme {
   --color-background: var(--color-slate-50);
@@ -94,6 +95,14 @@
       transition: none !important;
     }
   }
+}
+
+@utility document-shell {
+  @apply min-h-screen bg-white text-factory;
+  color-scheme: light;
+  --color-accent: var(--color-teal-ink);
+  --color-muted-foreground: var(--color-slate-600);
+  --color-border: var(--color-gray-200);
 }
 
 @utility page-shell {

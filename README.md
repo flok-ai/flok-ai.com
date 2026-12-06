@@ -24,6 +24,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 
 | Path | Purpose |
 | --- | --- |
+| [content/pages/](./content/pages/) | Markdown pages served at their file paths, so `privacy.md` appears at `/privacy` |
 | [content/index.md](./content/index.md) | Hero and Factory Field copy, hero link, and page metadata |
 | [content/homepage/principles.md](./content/homepage/principles.md) | Principles heading, introduction, and cards |
 | [content/homepage/workflow.yml](./content/homepage/workflow.yml) | Workflow stage labels, descriptions, example artifacts, and status messages |
@@ -31,15 +32,18 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 | [content/homepage/architecture.yml](./content/homepage/architecture.yml) | Architecture overview and workflow sequence |
 | [content.config.ts](./content.config.ts) | Nuxt Content collection schemas |
 | [app/components/homepage/](./app/components/homepage/) | Auto-imported homepage sections |
-| [app/app.vue](./app/app.vue) | Page layout and content queries |
+| [app/app.vue](./app/app.vue) | Shared site shell |
+| [app/pages/index.vue](./app/pages/index.vue) | Homepage sections and content queries |
 | [app/features/](./app/features/) | Factory Field, Isolation, Just-in-time Access, and SDLC workflow animation code |
 | [app/assets/tailwind.css](./app/assets/tailwind.css) | Tailwind theme, base styles, and shared utilities |
 | [public/images/](./public/images/) | Artwork, logos, and attribution |
 | [docs/animation-prompts/](./docs/animation-prompts/) | Reusable animation briefs and original arcade prompts |
 
-[app/app.vue](./app/app.vue) defines which sections ship. Just-in-time access follows Architecture. Principles, the [isolation illustration](./app/components/homepage/IsolationSection.vue), and the [interactive SDLC workflow](./app/components/homepage/WorkflowSection.vue) remain available for future use. The [workflow board](./app/components/homepage/WorkflowBoard.vue) owns stage order, playback, and the explicit human Review checkpoint. Editorial routes and the broader julie.io migration are deferred.
+[app/pages/index.vue](./app/pages/index.vue) defines which homepage sections ship. Just-in-time access follows Architecture. Principles, the [isolation illustration](./app/components/homepage/IsolationSection.vue), and the [interactive SDLC workflow](./app/components/homepage/WorkflowSection.vue) remain available for future use. The [workflow board](./app/components/homepage/WorkflowBoard.vue) owns stage order, playback, and the explicit human Review checkpoint. Editorial routes and the broader julie.io migration are deferred.
 
 [DESIGN.md](./DESIGN.md) documents the visual system and motion patterns. The animation briefs link to the current source for each scene. [VERIFICATION.md](./VERIFICATION.md) contains the browser review checklist and historical test results.
+
+Before publishing the legal pages, confirm the contact details, the applicable legal bases, and the hosting and analytics retention disclosures against the live Vercel setup.
 
 ## Quality checks
 
