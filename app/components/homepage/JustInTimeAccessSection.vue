@@ -128,6 +128,8 @@ onMounted(() => {
   intersection.observe(viewport.value);
   sizes.observe(viewport.value);
   resize();
+  // Redraw even when playback is paused if the first frame used the fallback font.
+  void document.fonts.ready.then(draw);
 });
 
 onBeforeUnmount(() => {

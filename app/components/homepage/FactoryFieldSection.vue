@@ -47,7 +47,7 @@ onBeforeUnmount(() => dispose?.());
     </header>
     <div
       ref="host"
-      class="page-shell relative isolate min-w-0 font-[family-name:ui-monospace,SFMono-Regular,Consolas,monospace]"
+      class="page-shell relative isolate min-w-0 font-mono"
       data-factory-field
     >
       <div
@@ -84,7 +84,7 @@ onBeforeUnmount(() => dispose?.());
           type="button"
           variant="arcade"
           size="arcade"
-          class="border border-transparent px-1.5 py-2 font-[family-name:ui-monospace,SFMono-Regular,Consolas,monospace] text-[#c7c7d7]
+          class="border border-transparent px-1.5 py-2 font-mono text-[#c7c7d7]
                  hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#bd9af5]"
           :data-factory-control="control.id"
         >

@@ -45,8 +45,10 @@ export function createArcadeCanvas (canvas: HTMLCanvasElement) {
     ctx.fillRect(Math.round(x), Math.round(y), width, height);
   }
 
+  const fontFamily = getComputedStyle(canvas).getPropertyValue('--font-mono').trim() || 'monospace';
+
   function text (label: string, x: number, y: number, size: number, color = palette.text, weight = 400) {
-    ctx.font = `${weight} ${size}px ui-monospace, SFMono-Regular, Consolas, monospace`;
+    ctx.font = `${weight} ${size}px ${fontFamily}`;
     ctx.fillStyle = color;
     ctx.textAlign = 'center';
     ctx.fillText(label, Math.round(x), Math.round(y));

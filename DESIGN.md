@@ -96,24 +96,24 @@ typography:
     fontSize: 14px
     fontWeight: 600
   eyebrow:
-    fontFamily: SFMono-Regular
+    fontFamily: Space Mono
     fontSize: 11px
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0.1em
   mobile-eyebrow:
-    fontFamily: SFMono-Regular
+    fontFamily: Space Mono
     fontSize: 9px
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0.1em
   technical-label:
-    fontFamily: SFMono-Regular
+    fontFamily: Space Mono
     fontSize: 12px
     fontWeight: 400
 ```
 
-Use Space Grotesk for headlines, body copy, calls to action, and the wordmark. Load upright weights 400–700 through Nuxt Fonts and use 700 for the wordmark. The sans-serif stack falls back through Helvetica Neue, Helvetica, and Arial. Use the system monospace stack for eyebrows, permissions, the token legend, and playback labels.
+Use Space Grotesk for headlines, body copy, calls to action, and the wordmark. Load upright weights 400–700 through Nuxt Fonts and use 700 for the wordmark. The sans-serif stack falls back through Helvetica Neue, Helvetica, and Arial. Use Space Mono for eyebrows, permissions, the token legend, and playback labels. The monospace stack falls back through Consolas and Liberation Mono.
 
 Use Space Grotesk for explanatory text and Space Mono at 400 and 700 for technical labels in the hero and architecture diagrams. Nuxt Fonts serves both families from the site’s own origin. The full-size architecture SVG uses its system font fallbacks when opened on its own.
 
