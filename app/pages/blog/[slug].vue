@@ -60,6 +60,17 @@ useSeoMeta({
         </NuxtLink>
       </nav>
     </template>
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+      <img
+        src="/images/julie-ng-avatar.jpg"
+        width="32"
+        height="32"
+        alt=""
+        class="size-8 rounded-full object-cover"
+      >
+      <span class="font-medium text-factory">Julie Ng</span>
+      <span class="text-muted-foreground">Founder, flok</span>
+    </div>
     <p class="font-mono text-xs text-muted-foreground">
       <time :datetime="post.date">{{ formatBlogDate(post.date) }}</time>
       <span aria-hidden="true"> · </span>
