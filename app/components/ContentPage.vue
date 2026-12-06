@@ -9,6 +9,7 @@ defineProps<{
 <template>
   <div class="page-shell py-12 md:py-18">
     <article :lang="lang" class="max-w-3xl" :class="{ 'mx-auto': centered }">
+      <slot name="before-title" />
       <h1 class="section-title">
         {{ title }}
       </h1>

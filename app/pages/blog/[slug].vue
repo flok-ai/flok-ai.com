@@ -47,6 +47,17 @@ useSeoMeta({
 
 <template>
   <ContentPage v-if="post" :title="post.title" centered>
+    <template #before-title>
+      <nav class="mb-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground" aria-label="Breadcrumb">
+        <NuxtLink class="hover:text-accent" to="/blog">
+          Blog
+        </NuxtLink>
+        <span aria-hidden="true">/</span>
+        <NuxtLink class="capitalize hover:text-accent" :to="`/blog/${post.category}`">
+          {{ post.category }}
+        </NuxtLink>
+      </nav>
+    </template>
     <p class="font-mono text-xs text-muted-foreground">
       <time :datetime="post.date">{{ formatBlogDate(post.date) }}</time>
       <span aria-hidden="true"> · </span>
