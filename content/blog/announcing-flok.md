@@ -2,7 +2,7 @@
 title: "Introducing flok: Unsupervised Coding Agents in the Cloud"
 description: TODO
 date: '2026-12-05'
-category: Update
+category: updates
 ---
 
 Coding agents write code faster than anyone can review it. I built flok to change where my time goes.
