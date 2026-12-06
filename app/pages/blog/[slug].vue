@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { MinimarkNode } from '@nuxt/content';
+import BlogProsePre from '~/components/BlogProsePre.vue';
 import BlogProseTable from '~/components/BlogProseTable.vue';
 
 defineOptions({ name: 'BlogArticlePage' });
@@ -81,8 +82,8 @@ useSeoMeta({
     </nav>
     <ContentRenderer
       :value="post"
-      :components="{ table: BlogProseTable }"
-      class="[&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-factory [&_pre]:my-6 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-factory [&_pre]:p-4 [&_pre]:text-sm [&_pre]:text-slate-100 [&_pre_code]:font-mono"
+      :components="{ pre: BlogProsePre, table: BlogProseTable }"
+      class="[&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-factory"
     />
   </ContentPage>
 </template>

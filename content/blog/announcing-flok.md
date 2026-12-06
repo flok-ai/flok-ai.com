@@ -67,7 +67,7 @@ flok is early. These parts work end to end on Azure today:
 - **Evals:** a first eval passed, on a frozen copy of a real repository, graded by hidden tests. About 3 minutes, for $0.15.
 - **Dogfooding:** flok's agents have opened pull requests on flok's own infrastructure repository.
 
-```
+```text [Argo workflow output]
 Name:                initial-release-bf6qb
 Namespace:           agents
 ServiceAccount:      planner

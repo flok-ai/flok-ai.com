@@ -24,7 +24,12 @@ export default defineNuxtConfig({
   content: {
     experimental: { sqliteConnector: 'native' },
     renderer: { anchorLinks: false },
-    build: { markdown: { toc: { depth: 3 } } },
+    build: {
+      markdown: {
+        toc: { depth: 3 },
+        highlight: { theme: 'github-dark-dimmed' },
+      },
+    },
   },
   compatibilityDate: '2026-11-24',
   nitro: {
