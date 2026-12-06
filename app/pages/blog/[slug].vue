@@ -59,6 +59,9 @@ useSeoMeta({
           {{ post.category }}
         </NuxtLink>
       </nav>
+      <p v-if="post.description" class="mt-0 mb-4 text-base/relaxed text-muted-foreground">
+        {{ post.description }}
+      </p>
     </template>
     <template #after-title>
       <div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">

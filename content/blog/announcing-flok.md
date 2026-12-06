@@ -1,6 +1,6 @@
 ---
 title: "Introducing flok: Unsupervised Coding Agents in the Cloud"
-description: TODO
+description: An open-source platform for running coding agents in isolated Kubernetes pods.
 date: '2026-12-05'
 category: updates
 ---
