@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 1100 744" role="img" aria-labelledby="sdlc-architecture-title sdlc-architecture-desc" width="1100" height="744">
+<svg id="flok-architecture" xmlns="http://www.w3.org/2000/svg" viewBox="0 30 1100 744" role="img" aria-labelledby="sdlc-architecture-title sdlc-architecture-desc" width="1100" height="744">
 <title id="sdlc-architecture-title">Flok’s target Kubernetes architecture</title>
 <desc id="sdlc-architecture-desc"> Target design. The webhook trigger and automated reviewer are planned. One Kubernetes cluster with four namespaces: platform with the workflow service and artifact service; argo with Argo Workflows; agents with planner, coder and reviewer pods, each with its own ServiceAccount; and github-broker with the GitHub token broker. 1: GitHub sends webhooks to the workflow service. 2: The workflow service submits runs to Argo Workflows. 3: Argo runs each step as an agent pod. 4: Agents get scoped GitHub tokens from the broker. 5: Agents call models through the Vercel AI Gateway. 6: Agents push and comment on GitHub. 7: Agents update status and store artifacts through the platform services. Below the cluster are the supporting services: PostgreSQL, object storage, a container registry and a secret store. </desc>
 <style><![CDATA[
-:root { background-color: var(--ui-bg); }
-svg {
-  --font-sans: "Source Sans 3", Helvetica, Arial, sans-serif;
-  --font-mono: "Roboto Mono", Courier, monospace;
+#flok-architecture {
+  background-color: var(--ui-bg);
+  --font-sans: "Space Grotesk", Helvetica, Arial, sans-serif;
+  --font-mono: "Space Mono", Courier, monospace;
   --ui-bg: #ffffff;
   --ui-bg-elevated: #f1f5f9;
   --ui-border-accented: #cbd5e1;
@@ -23,41 +23,41 @@ svg {
   --coder: #006d62;
   --reviewer: #9c467e;
 }
-.t-mono { font-family: var(--font-mono); }
-.t-sans { font-family: var(--font-sans); }
-.t-heading { fill: var(--ui-text-highlighted); font-size: 16px; font-weight: 700; }
-.t-label { font-size: 14px; }
-.t-label, .t-label-support { fill: var(--ui-text-highlighted); font-weight: 600; }
-.t-label-support { font-size: 12px; }
-.t-body { fill: var(--ui-text); font-size: 14px; }
-.t-ns { font-size: 12px; }
-.t-ns, .t-small { fill: var(--ui-text-muted); }
-.t-arrow, .t-small { font-size: 13px; }
-.t-arrow { fill: var(--ui-text-toned); }
-.t-step { fill: var(--step-text); font-size: 12px; font-weight: 700; }
-.box-ext { fill: var(--ui-bg-elevated); }
-.box-ext, .box-support { stroke: var(--ui-border-accented); stroke-width: 1.5px; }
-.box-support { fill: var(--ui-bg); }
-.box-cluster { fill: var(--cluster-bg); stroke: var(--platform); stroke-width: 1.5px; }
-.box-ns { fill: var(--ui-bg); stroke: var(--ui-border-accented); stroke-width: 1px; stroke-dasharray: 5, 4; }
-.box-platform { fill: var(--platform-bg); stroke: var(--platform); }
-.arrow, .box-agent, .box-platform, .link, .link-dot { stroke-width: 1.5px; }
-.box-agent { fill: color-mix(in srgb, var(--role) 10%, var(--ui-bg)); stroke: var(--role); }
-.planner { --role: var(--planner); }
-.coder { --role: var(--coder); }
-.reviewer { --role: var(--reviewer); }
-.arrow { fill: none; stroke: var(--ui-text-muted); }
-.head { fill: var(--ui-text-muted); }
-.arrow-agent { stroke: var(--agent-arrow); }
-.head-agent { fill: var(--agent-arrow); }
-.link { stroke-dasharray: 3, 3; }
-.link, .link-dot { stroke: var(--ui-border-accented); }
-.link-dot { fill: var(--ui-bg); }
-.step { fill: var(--step); }
-.ic-mono { color: var(--ui-text-highlighted); }
-.ic-k8s { color: rgb(50, 108, 229); }
+#flok-architecture .t-mono { font-family: var(--font-mono); }
+#flok-architecture .t-sans { font-family: var(--font-sans); }
+#flok-architecture .t-heading { fill: var(--ui-text-highlighted); font-size: 16px; font-weight: 700; }
+#flok-architecture .t-label { font-size: 14px; }
+#flok-architecture .t-label, #flok-architecture .t-label-support { fill: var(--ui-text-highlighted); font-weight: 700; }
+#flok-architecture .t-label-support { font-size: 12px; }
+#flok-architecture .t-body { fill: var(--ui-text); font-size: 14px; }
+#flok-architecture .t-ns { font-size: 12px; }
+#flok-architecture .t-ns, #flok-architecture .t-small { fill: var(--ui-text-muted); }
+#flok-architecture .t-arrow, #flok-architecture .t-small { font-size: 13px; }
+#flok-architecture .t-arrow { fill: var(--ui-text-toned); }
+#flok-architecture .t-step { fill: var(--step-text); font-size: 12px; font-weight: 700; }
+#flok-architecture .box-ext { fill: var(--ui-bg-elevated); }
+#flok-architecture .box-ext, #flok-architecture .box-support { stroke: var(--ui-border-accented); stroke-width: 1.5px; }
+#flok-architecture .box-support { fill: var(--ui-bg); }
+#flok-architecture .box-cluster { fill: var(--cluster-bg); stroke: var(--platform); stroke-width: 1.5px; }
+#flok-architecture .box-ns { fill: var(--ui-bg); stroke: var(--ui-border-accented); stroke-width: 1px; stroke-dasharray: 5, 4; }
+#flok-architecture .box-platform { fill: var(--platform-bg); stroke: var(--platform); }
+#flok-architecture .arrow, #flok-architecture .box-agent, #flok-architecture .box-platform, #flok-architecture .link, #flok-architecture .link-dot { stroke-width: 1.5px; }
+#flok-architecture .box-agent { fill: color-mix(in srgb, var(--role) 10%, var(--ui-bg)); stroke: var(--role); }
+#flok-architecture .planner { --role: var(--planner); }
+#flok-architecture .coder { --role: var(--coder); }
+#flok-architecture .reviewer { --role: var(--reviewer); }
+#flok-architecture .arrow { fill: none; stroke: var(--ui-text-muted); }
+#flok-architecture .head { fill: var(--ui-text-muted); }
+#flok-architecture .arrow-agent { stroke: var(--agent-arrow); }
+#flok-architecture .head-agent { fill: var(--agent-arrow); }
+#flok-architecture .link { stroke-dasharray: 3, 3; }
+#flok-architecture .link, #flok-architecture .link-dot { stroke: var(--ui-border-accented); }
+#flok-architecture .link-dot { fill: var(--ui-bg); }
+#flok-architecture .step { fill: var(--step); }
+#flok-architecture .ic-mono { color: var(--ui-text-highlighted); }
+#flok-architecture .ic-k8s { color: rgb(50, 108, 229); }
 @media (prefers-color-scheme: dark) {
-  svg {
+  #flok-architecture {
     --ui-bg: #191d29;
     --ui-bg-elevated: #283142;
     --ui-border-accented: #64748b;

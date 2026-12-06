@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import architectureSvg from '~~/public/images/diagrams/architecture.svg?raw';
+
 const { data: architecture, error } = await useAsyncData('architecture-content', async () => {
   const section = await queryCollection('architecture').first();
   if (!section) {
@@ -33,13 +35,8 @@ if (error.value) {
 
     <div class="grid grid-cols-1 items-start gap-6 min-[901px]:grid-cols-[minmax(0,3fr)_minmax(220px,1fr)]">
       <UiCard as="figure" class="m-0 p-2 sm:p-3 lg:p-4">
-        <img
-          class="block h-auto w-full"
-          src="/images/diagrams/architecture.svg"
-          :alt="architecture.diagram.description"
-          width="1100"
-          height="744"
-        >
+        <!-- eslint-disable-next-line vue/no-v-html -- Local, checked-in SVG artwork. -->
+        <div class="[&>svg]:block [&>svg]:h-auto [&>svg]:w-full" v-html="architectureSvg" />
         <figcaption class="mt-3 flex justify-center">
           <UiButton as-child variant="outline" size="action">
             <NuxtLink to="/images/diagrams/architecture.svg" external>

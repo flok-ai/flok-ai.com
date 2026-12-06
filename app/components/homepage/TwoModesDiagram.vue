@@ -197,9 +197,9 @@
 <style scoped>
 @reference "../../assets/tailwind.css";
 
-.t-mono { font-family: "Roboto Mono", Courier, monospace; }
-.t-sans { font-family: "Source Sans 3", Helvetica, Arial, sans-serif; }
-.t-label { @apply fill-foreground text-sm font-semibold; }
+.t-mono { font-family: "Space Mono", Courier, monospace; }
+.t-sans { font-family: "Space Grotesk", Helvetica, Arial, sans-serif; }
+.t-label { @apply fill-foreground text-sm font-bold; }
 .t-body { @apply fill-foreground text-[15px]; }
 .t-muted { @apply fill-muted-foreground text-sm; }
 .t-small { @apply fill-muted-foreground text-[13px]; }

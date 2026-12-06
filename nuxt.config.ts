@@ -47,12 +47,10 @@ export default defineNuxtConfig({
         subsets: ['latin'],
       },
       {
-        name: 'Roboto Mono',
-        provider: 'none',
-      },
-      {
-        name: 'Source Sans 3',
-        provider: 'none',
+        name: 'Space Mono',
+        weights: [400, 700],
+        styles: ['normal'],
+        subsets: ['latin'],
       },
     ],
   },
