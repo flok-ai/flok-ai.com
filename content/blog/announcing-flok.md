@@ -43,7 +43,7 @@ An agent loop on one laptop keeps everything the agent learned and produced on t
 Design and scoping stay interactive: a developer and an agent at a desk. Implementation runs unsupervised in the cloud. GitHub issues are the handoff.
 
 <figure>
-  <!-- images/two-modes.svg from the flok repo -->
+  <two-modes-diagram></two-modes-diagram>
   <figcaption>Two modes: interactive design and scoping on a laptop, unsupervised implementation in the cloud. GitHub issues are the handoff.</figcaption>
 </figure>
 

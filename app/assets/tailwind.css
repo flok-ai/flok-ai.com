@@ -100,6 +100,9 @@
 @utility document-shell {
   @apply min-h-screen bg-white text-factory;
   color-scheme: light;
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-factory);
+  --color-card: var(--color-white);
   --color-accent: var(--color-teal-ink);
   --color-muted-foreground: var(--color-slate-600);
   --color-border: var(--color-gray-200);
