@@ -24,7 +24,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 
 | Path | Purpose |
 | --- | --- |
-| [content/legal/](./content/legal/) | Impressum and privacy copy, rendered by the shared Markdown route |
+| [content/pages/](./content/pages/) | Markdown pages served at their file paths, so `privacy.md` appears at `/privacy` |
 | [content/index.md](./content/index.md) | Hero and Factory Field copy, hero link, and page metadata |
 | [content/homepage/principles.md](./content/homepage/principles.md) | Principles heading, introduction, and cards |
 | [content/homepage/workflow.yml](./content/homepage/workflow.yml) | Workflow stage labels, descriptions, example artifacts, and status messages |

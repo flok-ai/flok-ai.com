@@ -1,13 +1,13 @@
 <script setup lang="ts">
-defineOptions({ name: 'LegalContentPage' });
+defineOptions({ name: 'MarkdownContentPage' });
 
 definePageMeta({
   key: route => route.path,
 });
 
 const path = useRoute().path.replace(/\/+$/, '');
-const { data: page, error } = await useAsyncData(`legal-page:${path}`, () =>
-  queryCollection('legal').path(path).first(),
+const { data: page, error } = await useAsyncData(`page:${path}`, () =>
+  queryCollection('page').path(path).first(),
 );
 
 if (error.value) {

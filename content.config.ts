@@ -28,13 +28,13 @@ export default defineContentConfig({
         }),
       }),
     }),
-    legal: defineCollection({
+    page: defineCollection({
       type: 'page',
       source: {
-        include: 'legal/*.md',
+        include: 'pages/**/*.md',
         prefix: '/',
       },
-      schema: z.object({ lang: z.enum(['de', 'en']) }),
+      schema: z.object({ lang: z.string().optional() }),
     }),
     workflow: defineCollection({
       type: 'data',
