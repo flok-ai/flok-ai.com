@@ -36,6 +36,14 @@ export default defineContentConfig({
       },
       schema: z.object({ lang: z.string().optional() }),
     }),
+    blog: defineCollection({
+      type: 'page',
+      source: 'blog/*.md',
+      schema: z.object({
+        date: z.string().date(),
+        category: z.enum(['updates', 'articles']),
+      }),
+    }),
     workflow: defineCollection({
       type: 'data',
       source: 'homepage/workflow.yml',

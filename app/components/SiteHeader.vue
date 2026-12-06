@@ -33,6 +33,9 @@ defineProps<{ homepage: boolean }>();
           <NuxtLink v-else class="hover:text-accent" to="/">
             Home
           </NuxtLink>
+          <NuxtLink class="hover:text-accent" to="/blog">
+            Blog
+          </NuxtLink>
         </nav>
         <a class="border-0 hover:text-accent md:border-l md:border-solid md:border-border md:pl-8" href="https://github.com/flok-ai">GitHub <span class="ml-2 max-md:hidden" aria-hidden="true">↗</span></a>
       </div>

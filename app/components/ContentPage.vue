@@ -2,12 +2,13 @@
 defineProps<{
   title: string
   lang?: string
+  centered?: boolean
 }>();
 </script>
 
 <template>
   <div class="page-shell py-12 md:py-18">
-    <article :lang="lang" class="max-w-3xl">
+    <article :lang="lang" class="max-w-3xl" :class="{ 'mx-auto': centered }">
       <h1 class="section-title">
         {{ title }}
       </h1>

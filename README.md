@@ -45,6 +45,10 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 
 Before publishing the legal pages, confirm the contact details, the applicable legal bases, and the hosting and analytics retention disclosures against the live Vercel setup.
 
+## Blog
+
+Add Markdown posts in `content/blog/`. Set `title`, `description`, an ISO date (`YYYY-MM-DD`), and a `category` of `updates` or `articles` in the frontmatter. Start body sections with H2 and use H3 for subsections. Markdown headings generate the article’s table of contents.
+
 ## Quality checks
 
 ```sh
