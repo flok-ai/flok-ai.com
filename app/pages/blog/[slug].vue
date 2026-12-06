@@ -59,11 +59,11 @@ useSeoMeta({
           {{ post.category }}
         </NuxtLink>
       </nav>
-      <p v-if="post.description" class="mt-0 mb-4 text-base/relaxed text-muted-foreground">
-        {{ post.description }}
-      </p>
     </template>
     <template #after-title>
+      <p v-if="post.description" class="my-3 text-2xl text-muted-foreground">
+        {{ post.description }}
+      </p>
       <div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
         <div class="flex flex-wrap items-center gap-x-2">
           <img
@@ -73,7 +73,7 @@ useSeoMeta({
             alt=""
             class="size-6 shrink-0 rounded-full object-cover"
           >
-          <span class="font-medium text-factory">By Julie Ng</span>
+          <span class="font-medium">Julie Ng</span>
           <span>Founder, flok</span>
         </div>
         <span class="max-sm:hidden" aria-hidden="true">·</span>

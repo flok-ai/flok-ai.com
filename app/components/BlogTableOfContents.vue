@@ -12,7 +12,7 @@ defineProps<{ headings: TocLink[] }>();
     <ul class="mt-2 mb-0 list-none space-y-1 p-0">
       <li v-for="heading in headings" :key="heading.id">
         <a :href="`#${heading.id}`">{{ heading.text }}</a>
-        <ul v-if="heading.children?.length" class="m-0 list-none space-y-1 pl-4">
+        <ul v-if="heading.children?.length" class="mt-1 mb-0 list-none space-y-1 pl-4">
           <li v-for="child in heading.children" :key="child.id">
             <a :href="`#${child.id}`">{{ child.text }}</a>
           </li>
