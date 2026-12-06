@@ -1,4 +1,6 @@
 <script setup lang="ts">
+defineOptions({ name: 'HomePage' });
+
 const { data: landing, error } = await useAsyncData('landing-content', async () => {
   const [homepage, principles] = await Promise.all([queryCollection('homepage').path('/').first(), queryCollection('principles').first()]);
 

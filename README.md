@@ -24,6 +24,7 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 
 | Path | Purpose |
 | --- | --- |
+| [content/legal/](./content/legal/) | Impressum and privacy copy, rendered by the shared Markdown route |
 | [content/index.md](./content/index.md) | Hero and Factory Field copy, hero link, and page metadata |
 | [content/homepage/principles.md](./content/homepage/principles.md) | Principles heading, introduction, and cards |
 | [content/homepage/workflow.yml](./content/homepage/workflow.yml) | Workflow stage labels, descriptions, example artifacts, and status messages |
@@ -41,6 +42,8 @@ The build produces `.output/public/`. The standalone `flok-preview.html`, when a
 [app/pages/index.vue](./app/pages/index.vue) defines which homepage sections ship. Just-in-time access follows Architecture. Principles, the [isolation illustration](./app/components/homepage/IsolationSection.vue), and the [interactive SDLC workflow](./app/components/homepage/WorkflowSection.vue) remain available for future use. The [workflow board](./app/components/homepage/WorkflowBoard.vue) owns stage order, playback, and the explicit human Review checkpoint. Editorial routes and the broader julie.io migration are deferred.
 
 [DESIGN.md](./DESIGN.md) documents the visual system and motion patterns. The animation briefs link to the current source for each scene. [VERIFICATION.md](./VERIFICATION.md) contains the browser review checklist and historical test results.
+
+Before publishing the legal pages, confirm the contact details, the applicable legal bases, and the hosting and analytics retention disclosures against the live Vercel setup.
 
 ## Quality checks
 
