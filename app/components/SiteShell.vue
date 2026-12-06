@@ -10,6 +10,6 @@ defineProps<{ homepage: boolean }>();
     <main id="main">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter :homepage="homepage" />
   </div>
 </template>
