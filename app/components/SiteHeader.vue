@@ -6,7 +6,7 @@ import { goosePaths } from '~/utils/goose-sprite.mjs';
   <div id="top" class="dark:bg-slate-800">
     <header class="page-shell flex h-28 items-center justify-between max-md:h-21">
       <a
-        class="inline-flex items-center gap-3 text-5xl/none font-extrabold tracking-[-3.5px] max-md:text-[39px] max-md:tracking-[-2.7px]"
+        class="inline-flex items-center gap-3 text-5xl/none font-bold tracking-[-3.5px] max-md:text-[39px] max-md:tracking-[-2.7px]"
         href="#top"
         aria-label="Flok home"
       >

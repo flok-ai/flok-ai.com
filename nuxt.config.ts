@@ -2,7 +2,11 @@ import tailwindcss from '@tailwindcss/vite';
 import { workflowSchema } from './app/features/workflow/content-schema';
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/content', '@nuxt/eslint'],
+  modules: [
+    '@nuxt/content',
+    '@nuxt/eslint',
+    '@nuxt/fonts',
+  ],
   devtools: { enabled: false },
   app: {
     head: {
@@ -33,4 +37,23 @@ export default defineNuxtConfig({
     },
   },
   eslint: { config: { stylistic: true } },
+  fonts: {
+    provider: 'google',
+    families: [
+      {
+        name: 'Space Grotesk',
+        weights: ['400 700'],
+        styles: ['normal'],
+        subsets: ['latin'],
+      },
+      {
+        name: 'Roboto Mono',
+        provider: 'none',
+      },
+      {
+        name: 'Source Sans 3',
+        provider: 'none',
+      },
+    ],
+  },
 });
