@@ -6,6 +6,8 @@ description: The visual and interaction design of the Flok software factory webs
 
 # Flok design system
 
+Follow the [DESIGN.md specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) when editing this guide.
+
 ## Overview
 
 Flok is a public site about an open-source software factory. Explain how people decide what to build and how agents carry out bounded steps. Give readers enough information to follow the workflow, understand its boundaries, and find the architecture.
@@ -60,9 +62,9 @@ colors:
 - **Dark mode.** The header starts in slate and the hero fades into factory navy. Slate cards stand apart from the navy page. Bright coder teal is the accent. Follow the system preference across the page, including embedded diagrams.
 - **Factory colors.** Preserve the fixed demo palettes through theme changes. Use role colors for goose bodies, occupied enclosures, and keys carried by agents. Use gold for the Kubernetes coin and blue for the generic GitHub key in the legend. Pair grant and denial colors with a symbol or narration.
 - **Brand details.** The wordmark dot stays orange. Reuse the [shared goose silhouette](./app/utils/goose-sprite.mjs) in the header, favicon, and demos. In the header, use the theme accent for the body and belly. Give the bright teal [favicon](./public/favicon.svg) padding inside its navy tile. When changing the silhouette, check the header and favicon together at their displayed sizes.
-- **Illustrations and assets.** In the architecture diagram, distinguish agent roles with appropriate tints and keep vendor logo colors. Record the source and license of imported artwork alongside the asset. See [NOTICE](./NOTICE) for asset provenance.
+- **Illustrations and assets.** In the architecture diagram, distinguish agent roles with appropriate tints and keep vendor logo colors.
 
-Use the Tailwind theme and standard slate utilities for ordinary UI. The runtime theme is in `@app/assets/tailwind.css`.
+The runtime theme is in `@app/assets/tailwind.css`.
 
 ## Typography
 
@@ -140,7 +142,6 @@ spacing:
 ```
 
 - Use `page-shell` to align headings, copy, art, and controls. Let the Factory Field and arcade navy surfaces span the viewport. Keep their art within the page container.
-- Prefer the Tailwind spacing scale and shared utilities. Keep custom dimensions for pixel geometry, readable diagrams, or a layout breakpoint with a concrete need.
 - Keep introductions short. Place the arcade rationale beside the description from the medium breakpoint and stack it below on mobile.
 - Preserve the minimum readable width of each demo and give its drawing area a local horizontal scrollbar on narrow screens. Keep the legend and playback controls in the page layout so they remain within reach.
 - Place the shared thin divider between the animation and controls. The arcade divider sits at the canvas edge with breathing room below it.
@@ -267,4 +268,3 @@ components:
 - Keep the arcade staging spare. Use an implied baseline, a compact entrance, and clear space before the permission doors. Leave out room walls, floor lines, and a persistent permissions matrix.
 - Keep the two tokens distinct in the scene, legend, and narration. Avoid language or choreography that suggests the identity token is surrendered.
 - Keep technical diagrams crisp at their intended size in both color schemes. Use the arcade style for the moving illustrations and small brand details.
-- Check keyboard focus, readable contrast, reduced motion, narrow-screen scrolling, and playback controls before review. Compare a static layout first when the scene composition changes.

@@ -6,6 +6,11 @@
 - **Audience:** people who want to understand flok, its ideas, how it works and where it stands, without reading the design history.
 - Read [README.md](./README.md) for setup, checks, and source locations and [DESIGN.md](./DESIGN.md) for the visual system and motion patterns. Don't change accepted visual decisions without asking.
 
+## Design and assets
+
+- Follow the upstream specification linked at the top of [DESIGN.md](./DESIGN.md) when updating its sections or tokens.
+- Record the source and license of imported artwork alongside the asset. See [NOTICE](./NOTICE) for the site’s asset provenance.
+
 ## Nuxt and Vue
 
 Read the [Nuxt and Vue conventions](./.agents/rules/nuxt-vue.md) and use the [Vue components skill](./.agents/skills/vue-components/SKILL.md) when adding or extracting a section.

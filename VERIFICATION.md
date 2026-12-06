@@ -2,11 +2,11 @@
 
 ## Before review
 
-Run the [quality checks](./README.md#quality-checks) and use `npm run preview` to inspect the generated page and assets. For changed layouts and interactions, check desktop and mobile widths, keyboard focus, readable labels, and accessible status updates. Verify that narrow screens scroll within each drawing area.
+Run the [quality checks](./README.md#quality-checks) and use `npm run preview` to inspect the generated page and assets. For changed layouts and interactions, check desktop and mobile widths, keyboard focus, label legibility, contrast, and accessible status updates. Verify that narrow screens scroll within each drawing area.
 
 - **Factory Field:** Check startup, reserved sandbox handoffs, the review and rework loop, and hover, focus, and tap inspection.
 - **Just-in-time access:** Check conveyor entry, coin retention, separate key issuance, planner write denial, coder PR access, and completion. When the broker diagrams change, check their layout in short and narrow viewports and confirm focus returns to the opener.
-- **Both animations:** For changed playback or lifecycle behavior, exercise Play/Pause, Next beat or Next scene, Replay, end state, reduced motion, offscreen and hidden-tab pauses, and cleanup on unmount.
+- **Both animations:** Review a static layout before animating changes to scene composition. For changed playback or lifecycle behavior, exercise Play/Pause, Next beat or Next scene, Replay, end state, reduced motion, offscreen and hidden-tab pauses, and cleanup on unmount.
 - **Dormant SDLC workflow:** Preserve explicit human approval at the Review checkpoint. Exercise it when changing workflow behavior.
 
 ## Current Nuxt baseline
