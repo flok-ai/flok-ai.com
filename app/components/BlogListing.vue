@@ -59,9 +59,11 @@ useSeoMeta({
       <li v-for="post in visiblePosts" :key="post.path" class="border-0 border-b border-solid border-border py-6 first:pt-0">
         <div class="flex flex-wrap gap-x-3 font-mono text-xs text-muted-foreground">
           <time :datetime="post.date">{{ formatBlogDate(post.date) }}</time>
-          <span class="capitalize">{{ post.category }}</span>
+          <NuxtLink class="text-slate-500! capitalize no-underline! hover:underline!" :to="`/blog/${post.category}`">
+            {{ post.category }}
+          </NuxtLink>
         </div>
-        <h2 class="my-1 text-xl font-semibold">
+        <h2 class="mt-2! text-xl font-semibold">
           <NuxtLink :to="post.path">
             {{ post.title }}
           </NuxtLink>
