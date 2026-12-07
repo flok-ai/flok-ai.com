@@ -18,7 +18,7 @@ const panels = [
 </script>
 
 <template>
-  <figure class="grid gap-3 md:grid-cols-2">
+  <figure class="grid max-w-150 gap-3 md:grid-cols-2">
     <svg
       v-for="panel in panels"
       :key="panel.title"

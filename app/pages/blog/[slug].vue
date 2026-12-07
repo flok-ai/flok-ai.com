@@ -90,7 +90,7 @@ useSeoMeta({
     <ContentRenderer
       :value="post"
       :components="{ 'agent-boundaries': BlogAgentBoundaries, 'pre': BlogProsePre, 'table': BlogProseTable, 'two-modes-diagram': TwoModesDiagram }"
-      class="[&_figure]:mx-0 [&_figure]:my-8 [&_figure>svg]:mx-auto [&_figcaption]:mt-3 [&_figcaption]:text-center [&_figcaption]:text-sm [&_figcaption]:text-muted-foreground [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-factory"
+      class="[&_figure]:mx-auto [&_figure]:my-8 [&_figure>svg]:mx-auto [&_figcaption]:mt-3 [&_figcaption]:text-center [&_figcaption]:text-sm [&_figcaption]:text-muted-foreground [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-factory"
     />
   </ContentPage>
 </template>
