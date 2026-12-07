@@ -29,7 +29,7 @@ Coding agents are trained to complete their task. When a task is poorly scoped, 
 
 Sandboxes and harnesses have improved since then. The incentive to finish the task hasn't changed, and a sandbox on a developer's machine is still configuration, not a security boundary. flok runs agents in the cloud instead, in containers with their own identities and no access to a developer's files or credentials.
 
-::agent-boundaries
+::agent-boundaries{caption="Settings guide what an agent does. A container or VM boundary limits what files it can reach."}
 ::
 
 ### One laptop doesn't scale to a team

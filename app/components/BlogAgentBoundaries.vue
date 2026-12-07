@@ -1,4 +1,6 @@
 <script setup lang="ts">
+defineProps<{ caption?: string }>();
+
 const panels = [
   {
     title: 'Soft guardrail',
@@ -138,5 +140,8 @@ const panels = [
         </g>
       </g>
     </svg>
+    <figcaption v-if="caption" class="md:col-span-2">
+      {{ caption }}
+    </figcaption>
   </figure>
 </template>
