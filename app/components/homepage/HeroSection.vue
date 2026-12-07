@@ -15,14 +15,12 @@ defineProps<{ hero: Collections['homepage']['hero'] }>();
       <div>
         <h1
           id="hero-title"
-          class="m-0 mb-8 text-[clamp(4.125rem,6.5vw,5.75rem)] leading-none font-semibold tracking-tighter
-          max-[1101px]:text-7xl/none
-          max-md:text-[clamp(3.5625rem,10vw,4.6875rem)]"
+          class="m-0 mb-8 text-5xl/none font-semibold tracking-tighter lg:text-6xl/none xl:text-7xl/none 2xl:text-7xl/none"
         >
           {{ hero.heading[0] }}<br><span class="text-accent">{{ hero.heading[1] }}</span>
         </h1>
-        <p class="m-0 mb-8 text-lg/relaxed text-muted-foreground max-[1101px]:text-base/relaxed max-md:max-w-md">
-          {{ hero.description[0] }}<br class="max-[1101px]:hidden"> {{ hero.description[1] }}<br class="max-[1101px]:hidden"> {{ hero.description[2] }}
+        <p class="m-0 mb-8 text-base/relaxed text-muted-foreground max-md:max-w-md xl:text-lg/relaxed">
+          {{ hero.description[0] }}<br class="max-xl:hidden"> {{ hero.description[1] }}<br class="max-xl:hidden"> {{ hero.description[2] }}
         </p>
         <UiButton
           as-child
