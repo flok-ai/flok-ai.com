@@ -1,6 +1,5 @@
+---
 heading: High-level architecture
-introduction: |-
-  Session-based coding tools give individual developers a useful loop. Scaling that loop across teams calls for shared infrastructure with clear security boundaries. Leveraging my experience as an enterprise architect, I designed Flok around isolated Kubernetes pods and short-lived GitHub credentials scoped to each agent’s role and repository.
 currentStatus: Argo Workflows orchestrates each Flok run. A trusted foreman step registers it, then the planner and coder run in separate pods. The webhook trigger and automated reviewer shown in the diagram are planned.
 diagram:
   description: Flok’s target architecture on Kubernetes, showing GitHub, four namespaces, the AI gateway, and supporting cloud services. The adjacent list explains the seven arrows.
@@ -18,3 +17,6 @@ sequence:
 designLink:
   label: Read the architecture and implementation status
   href: https://github.com/flok-ai/flok/blob/main/architecture/02-architecture.md
+---
+
+Session-based coding tools give _individual developers_ a useful loop. Scaling that loop across teams calls for shared infrastructure with clear security boundaries. Leveraging my experience as an enterprise architect, I designed Flok around isolated Kubernetes pods and short-lived GitHub credentials scoped to each agent’s role and repository.

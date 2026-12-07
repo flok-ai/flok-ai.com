@@ -50,11 +50,10 @@ export default defineContentConfig({
       schema: workflowSchema,
     }),
     architecture: defineCollection({
-      type: 'data',
-      source: 'homepage/architecture.yml',
+      type: 'page',
+      source: 'homepage/architecture.md',
       schema: z.object({
         heading: z.string(),
-        introduction: z.string(),
         currentStatus: z.string(),
         diagram: z.object({
           description: z.string(),

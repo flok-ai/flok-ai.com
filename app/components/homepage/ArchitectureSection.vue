@@ -28,9 +28,10 @@ if (error.value) {
       <h2 id="architecture-title" class="section-title">
         {{ architecture.heading }}
       </h2>
-      <p class="section-copy mt-3 mb-0 max-w-[72ch] whitespace-pre-line">
-        {{ architecture.introduction }}
-      </p>
+      <ContentRenderer
+        :value="architecture"
+        class="section-copy mt-3 max-w-[72ch] [&>p]:mt-0 [&>p]:mb-4 [&>p:last-child]:mb-0"
+      />
     </div>
 
     <div class="grid grid-cols-1 items-start gap-6 min-[901px]:grid-cols-[minmax(0,3fr)_minmax(220px,1fr)]">
