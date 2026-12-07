@@ -28,7 +28,7 @@ if (error.value) {
       <h2 id="architecture-title" class="section-title">
         {{ architecture.heading }}
       </h2>
-      <p class="section-copy mt-3 mb-0 max-w-[72ch]">
+      <p class="section-copy mt-3 mb-0 max-w-[72ch] whitespace-pre-line">
         {{ architecture.introduction }}
       </p>
     </div>

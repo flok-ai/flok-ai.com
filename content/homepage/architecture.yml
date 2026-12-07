@@ -1,6 +1,7 @@
 heading: High-level architecture
-introduction: The diagram follows one workflow run from GitHub issue to pull request in Flok’s target design. The proof of concept runs on Azure Kubernetes Service. The supporting services are named by what they do so the same design can be mapped to other clouds.
-currentStatus: Today, you submit a run manually to Argo Workflows. A trusted foreman step registers it, then the planner and coder run in separate pods. The webhook trigger and automated reviewer shown in the diagram are planned.
+introduction: |-
+  Session-based coding tools give individual developers a useful loop. Scaling that loop across teams calls for shared infrastructure with clear security boundaries. Leveraging my experience as an enterprise architect, I designed Flok around isolated Kubernetes pods and short-lived GitHub credentials scoped to each agent’s role and repository.
+currentStatus: Argo Workflows orchestrates each Flok run. A trusted foreman step registers it, then the planner and coder run in separate pods. The webhook trigger and automated reviewer shown in the diagram are planned.
 diagram:
   description: Flok’s target architecture on Kubernetes, showing GitHub, four namespaces, the AI gateway, and supporting cloud services. The adjacent list explains the seven arrows.
   linkLabel: Open full-size diagram
